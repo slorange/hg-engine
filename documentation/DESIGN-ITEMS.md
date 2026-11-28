@@ -288,13 +288,6 @@ Colours signal ball identity rather than vanilla Apricorn associations. **Grey**
 </tbody>
 </table>
 
-## Other potential ball ideas
-
-- **Precision Ball** — increased catch rate when the target has exactly **1 HP** remaining.
-- **Weather Ball** — increased catch rate during active weather (rain, sun, hail, sandstorm).
-- **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
-- **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
-
 ## Balls removed from the roster
 
 Heal Ball, Luxury Ball, Nest Ball, Dive Ball, Lure Ball

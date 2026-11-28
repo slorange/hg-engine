@@ -70,7 +70,7 @@ Open-world intro replaces the vanilla opening: [Story-1](DESIGN-STORY.md#story-1
 
 ## Route Cut on travel routes — remove
 
-Players should reach cities and dungeons without **story-gated Cut** on main through-routes when HMs come from Gym Leaders ([World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves)). Gym-adjacent Cut trees (Surge, Erika) and selected travel paths (Ilex Forest main path, Route 35) follow the same policy. Optional side areas may still use Cut until audited.
+Players should reach cities and gyms without Cut on main through-routes when HMs come from Gym Leaders ([World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves)). Gym-adjacent Cut trees (Surge, Erika) and selected travel paths (Ilex Forest main path, Route 35) are removed. Optional side areas still use Cut.
 
 ## Team Rocket — remove
 

@@ -56,7 +56,7 @@ For **every valid starting city** ([Story-1](DESIGN-STORY.md#story-1-starting-ci
 | Swarms | **Hooked** when using normal wild tables |
 | Roamers / rare table | **Vanilla levels** (not distance-scaled) |
 | Safari Zone | **Not yet** |
-| Bug Catching Contest | **Hooked** — shares National Park cap; needs in-game verification |
+| Bug Catching Contest | **Hooked** — shares National Park cap; |
 | Scripted wild battles | **Not hooked** (script levels unchanged) |
 
 ## Edge costs
@@ -192,8 +192,6 @@ Count **families**, not species (Poliwag + Poliwrath = 1). Use Pokédex caught f
 **Status: DECIDED (release scope)**
 
 **Ship scope:** Gen I–IV plus the Volcarona line and Sylveon, Kleavor, Wyrdeer, Ursaluna, Annihilape, Farigiraf, and Dudunsparce. No broad Gen V+ rollout planned.
-
-Every included family must have an acquisition source.
 
 Evolution methods and item acquisition: [Items-3](DESIGN-ITEMS.md#items-3-evolution-methods-trade--stones).
 

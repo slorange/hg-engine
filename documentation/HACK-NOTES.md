@@ -1456,7 +1456,11 @@ Dusk uses the encounter map ID. Its explicit map list covers cave-background hea
 
 Level Ball uses the ratio `r = wild level / active Pokémon level`. The multiplier is `7 − 6r` from equal level to half level and `12 − 16r` from half level to quarter level, with 1× and 8× caps at the outer ends. Each segment computes the increment from its lower multiplier anchor in Q4.12 using integer division.
 
-Dream Ball’s capture bonus is 4× for sleep or Comatose. Its Bag icon is wired independently of the throw and capture graphics. The overlay 7 graphics lookup at **0x0223251C** accepts IDs **1–24** and **1000–1027**. Dream Ball item **576** falls through to graphics index **3**, the regular Poké Ball. The Dream Ball battle art and lookup entry still need verification and integration.
+Dream Ball’s capture bonus is 4× for sleep or Comatose. Its Bag icon is wired independently of the throw graphics.
+
+The regular ROM build packs the four separate files in [rawdata/dream_ball](../rawdata/dream_ball) into battle graphics NARC **a/0/0/8** at members **369–372** in sprite, palette, cell, animation order. Edit the NCGR and NCLR for sprite and palette changes, or the NCER and NANR for changes to the poses and motion. The current sprite uses the Poké Ball’s layout and motion with a Dream Ball palette.
+
+[The Dream Ball hooks](../armips/asm/dream_ball.s) preserve Dream Ball item ID **576** in the capture task at **0x0223EBC6**. The original `ItemToBallId` call converted it to Poké Ball ID **4** before the renderer saw it. The sprite member lookup at **0x02232658** uses the four Dream Ball members for ID **576** and delegates other balls to the original lookup. A DeSmuME playtest confirmed the recolor.
 
 For catch-rate verification, inspect `ballCaptureRatio` in `CalculateBallShakesInternal` before the catch formula combines it with HP, status, and other modifiers. The value is Q4.12, with `0x1000` representing 1×. This lets you check Dream Ball’s multiplier independently of the separate sleep modifier and check every ball independently of catch RNG.
 

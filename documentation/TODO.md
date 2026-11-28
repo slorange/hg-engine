@@ -31,9 +31,16 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
+## Needs a design pass
+
+- **Pickup ability** — Decide what items Pickup can find and how its rewards fit the existing item economy. See [Items-1](DESIGN-ITEMS.md#items-1-item-acquisition-channels).
+
+---
+
 ## Battles ([DESIGN-BATTLES.md](DESIGN-BATTLES.md))
 
 - Default the battle style to **Set** for new games.
+- **Bottle Caps** — Implement Hyper Training for Silver and Gold Bottle Caps. See [Items-1](DESIGN-ITEMS.md#mints-bottle-caps-ability-capsules-and-patches).
 
 ---
 
@@ -52,7 +59,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 | ---- | ------ | ----- |
 | **Unown roamer map markers** | [World-6](DESIGN-WORLD.md#world-6-unown-collection-quest) | Show the current routes of Unown `!` in Johto and Unown `?` in Kanto on the Pokégear map using the same marker behavior as other roamers. |
 | **Remove dev badge gate (Route 29 → 46)** | [World-2](DESIGN-WORLD.md#world-2-routes-and-content-gating) | PoC **2-badge** gatehouse must go before release |
-| **Endgame badge guards** | [World-2](DESIGN-WORLD.md#world-2-routes-and-content-gating) | Ship **Route 26** (13 badges / Waterfall tier), **Route 23** + Victory Road / League, **Route 28** + Mt. Silver |
+| **Endgame badge guards** | [World-2](DESIGN-WORLD.md#world-2-routes-and-content-gating) | Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver. |
 | **Dark Cave & Rock Tunnel (Flash)** | [World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves) | Entrance message until Flash (1 badge). |
 | **Post-battle party heal timing** | [Battle-1](DESIGN-BATTLES.md#recovery) | Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field. Verify that the party and follower recover immediately when turning in place or going straight into another trainer battle. |
 
@@ -67,6 +74,12 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 | **Pokéathlon prizes** | [Items-1](DESIGN-ITEMS.md#items-1-item-acquisition-channels) | Update the prize exchange to stock the planned Pokéathlon rewards. |
 | **Additional Apricorn tree locations** | [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) | Add trees at new locations beyond the existing 60. |
 | **Apricorn regrowth clock** | [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) | Tie tree regrowth to the accelerated clock so harvested trees refresh once per in-game day. |
+
+---
+
+## Postgame
+
+- **Battle Frontier prizes** — Add renewable, effort-gated access to rare items shops don’t sell. Curate the held-item and TM prizes around top-tier options. See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
 
 ---
 

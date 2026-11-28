@@ -528,6 +528,9 @@ BATTLEGFX_TARGET := $(FILESYS)/a/0/0/8
 BATTLEGFX_DEPENDENCIES_DIR := rawdata/battle_gfx
 BATTLEWEATHERGFX_DEPENDENCIES_DIR := rawdata/weather_icons
 BATTLEGFX_DEPENDENCIES := $(wildcard $(BATTLEGFX_DEPENDENCIES_DIR)/*) $(wildcard $(BATTLEWEATHERGFX_DEPENDENCIES_DIR)/*)
+DREAM_BALL_GFX_DIR := rawdata/dream_ball
+DREAM_BALL_GFX := $(addprefix $(DREAM_BALL_GFX_DIR)/dream_ball.,ncgr nclr ncer nanr)
+DREAM_BALL_GFX_STAGER := scripts/build/stage_dream_ball_graphics.py
 
 ITEM_STYLE_DEPENDENCIES := $(wildcard $(BATTLEWEATHERGFX_DEPENDENCIES_DIR)/*_hud.png)
 
@@ -535,7 +538,7 @@ ITEM_STYLE_DEPENDENCIES := $(wildcard $(BATTLEWEATHERGFX_DEPENDENCIES_DIR)/*_hud
 TERRAIN_DEPENDENCIES := $(wildcard $(BATTLEWEATHERGFX_DEPENDENCIES_DIR)/*_terrain.png)
 BATTLEGFX_NOITEM_DEPENDENCIES := $(filter-out $(wildcard $(BATTLEGFX_DEPENDENCIES_DIR)/*),$(filter-out $(ITEM_STYLE_DEPENDENCIES) $(TERRAIN_DEPENDENCIES),$(BATTLEGFX_DEPENDENCIES)))
 
-$(BATTLEGFX_NARC): $(BATTLEGFX_DEPENDENCIES)
+$(BATTLEGFX_NARC): $(BATTLEGFX_DEPENDENCIES) $(DREAM_BALL_GFX) $(DREAM_BALL_GFX_STAGER) $(BASE)/arm9.bin
 	$(NARCHIVE) extract $(BATTLEGFX_TARGET) -o $(BATTLEGFX_DIR) -nf
 	find $(BATTLEGFX_DIR) -maxdepth 1 -type f -name '8_*' \
 	| awk -F'[/_-]' '{n=$$NF; sub(/[^0-9].*/,"",n); if (n >= 346) print $$0}' \
@@ -551,6 +554,7 @@ $(BATTLEGFX_NARC): $(BATTLEGFX_DEPENDENCIES)
 		$(GFX) $(BATTLEGFX_DIR)/$$(basename $$file .png)-00.NCGR $(BATTLEGFX_DIR)/$$(basename $$file .png)-00.NCGR.lz; \
 		rm $(BATTLEGFX_DIR)/$$(basename $$file .png)-00.NCGR; \
 	done
+	$(PYTHON) $(DREAM_BALL_GFX_STAGER) $(DREAM_BALL_GFX_DIR) $(BATTLEGFX_DIR)
 	$(NARCHIVE) create $@ $(BATTLEGFX_DIR) -nf
 
 NARC_FILES += $(BATTLEGFX_NARC)

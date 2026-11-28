@@ -519,6 +519,10 @@ def writeall():
             rom.seek(OFFSET_START_IN_129)
             rom.write(binary.read())
             binary.close()
+        # armips/asm/dream_ball.s uses the last 0x100 bytes of the overlay allocation.
+        if rom.tell() > 0x9F00:
+            raise ValueError("Overlay 129 code overlaps the Dream Ball graphics hooks")
+        rom.truncate(0xA000)
         with open("base/overarm9.bin", "rb+") as y9Table:
             # update overlay 129 entry
             # determine insertion location
