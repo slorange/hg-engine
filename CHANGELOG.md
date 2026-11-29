@@ -101,6 +101,7 @@ Behavior inherited from HG-Engine.
 - **Early Stone Evolutions** — For Pokémon that evolve by level up, a matching typed stone can be used to evolve them a few levels early. Example Quilava & fire stone at lv30+
 - **Rock Smash drops** — Increased item chance and reworked loot table.
 - **Ground and hidden pickups** — Items are randomized per save file. Available items are treasures, type boosters, evolution stones, TMs, Pokémon upgrades, and bundles of Balls and Apricorns.
+- **Pickup ability** — Reworked rewards shift from supplies such as Berries, Apricorns, and Balls at lower levels to Pokémon upgrades at level 100.
 
 ### Trainers
 

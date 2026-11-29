@@ -27,13 +27,8 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 | **Gym ecology hints above the catch cap** | [Battle-3 § Pokémon hints](DESIGN-BATTLES.md#pokémon-hints) | Choose a wild hint whose lowest ordinary encounter level exceeds the current catch cap. Verify that the Leader gives the correct minimum badge count. After reaching that count, request the same hint on a rematch and verify that the badge warning is gone. |
 | **Power Plant / Machine Part** | | Verify that the Power Plant is in the expected state when the Magnet Train is available without the quest. |
 | **Ruins of Alph and roaming Unown** | [World-6](DESIGN-WORLD.md#world-6-unown-collection-quest) | On a fresh run, solve all four picture puzzles and verify each records completion. Check that neither roamer appears before the fourth puzzle and that it unlocks both. Find level 45 `!` in Johto and `?` in Kanto. Verify fleeing, HP and status persistence, the catch cap, and that a knocked-out roamer returns after the next League clear while a caught one stays gone. |
-| **Poké Ball catch rates** | [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) | Test changed balls. Cover Fast and Heavy bracket boundaries, Fast’s legendary beast bonus, Level’s anchors and intermediate ratios, Dusk’s cave floors and outdoor day/night rates, Love’s gender and Egg Group cases, Friend’s family bonus and 200 friendship, Dream’s sleep. Include non-qualifying controls. |
-
----
-
-## Needs a design pass
-
-- **Pickup ability** — Decide what items Pickup can find and how its rewards fit the existing item economy. See [Items-1](DESIGN-ITEMS.md#items-1-item-acquisition-channels).
+| **Poké Ball catch rates** | [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) | Test changed balls. Cover Fast and Heavy bracket boundaries, Fast’s legendary beast bonus, Level’s anchors and intermediate ratios, Dusk’s cave floors and outdoor day/night rates, Love’s gender and Egg Group cases, Friend’s family bonus and 200 friendship, Dream’s sleep. Include non-qualifying controls. Try Using Save States, repeated attempts and comparable balls with known outcomes. Eg Dream -> Pokeball & Dusk @ night | 
+| **Pickup ability** | [Items-1](DESIGN-ITEMS.md#items-1-item-acquisition-channels) | After battles, verify that Pickup can grant one held item to a Pokémon with an empty slot and preserves any item already held. Check the reward cutoffs at levels 40 and 80 and verify that level 100 yields only Pokémon upgrades. |
 
 ---
 

@@ -15,6 +15,7 @@
 #include "constants/weather_numbers.h"
 
 #include "battle.h"
+#include "field_pickups.h"
 #include "mega.h"
 #include "message.h"
 #include "nitro.h"
@@ -3979,14 +3980,11 @@ u32 LoadCaptureSuccessSPANumEmitters(u32 id)
     }
 }
 
-extern const u16 sPickupTable1[18];
-extern const u16 sPickupTable2[11];
-extern const u8 sPickupWeightTable[9];
 extern const u8 sHoneyGatherChanceTable[10];
 
 BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct *sp)
 {
-    int rnd, i, j, k;
+    int i, j, k;
     u16 species, item;
     u8 ability, lvl;
     struct PartyPokemon *mon;
@@ -4004,22 +4002,11 @@ BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct
             && species != SPECIES_EGG
             && item == ITEM_NONE
             && (BattleRand(bw) % 10) == 0) {
-            rnd = BattleRand(bw) % 100;
-            lvl = (GetMonData(mon, MON_DATA_LEVEL, 0) - 1) / 10;
-            if (lvl >= 10) {
-                lvl = 9;
-            }
-            for (j = 0; j < 9; j++) {
-                if (sPickupWeightTable[j] > rnd) {
-                    item = sPickupTable1[lvl + j];
-                    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-                    break;
-                } else if (rnd >= 98 && rnd <= 99) {
-                    item = sPickupTable2[lvl + (99 - rnd)];
-                    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-                    break;
-                }
-            }
+            lvl = GetMonData(mon, MON_DATA_LEVEL, 0);
+            u32 seed = (u32)BattleRand(bw) << 16;
+            seed |= BattleRand(bw);
+            item = PickupAbility_Roll(lvl, seed);
+            SetMonData(mon, MON_DATA_HELD_ITEM, &item);
             quantityPickedUp++;
             partyIndex = i;
             itemPickedUp = item;

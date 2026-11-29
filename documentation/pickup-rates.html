@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickup rate simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0c111b; color: #eef3fb; font: 16px/1.5 system-ui, sans-serif; color-scheme: dark; }
+  main { max-width: 1320px; margin: auto; padding: clamp(16px, 4vw, 48px); }
+  h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.04em; }
+  p { margin: 6px 0 0; color: #b2bfd2; }
+  .layout { display: grid; grid-template-columns: minmax(340px, .9fr) minmax(0, 1.35fr); gap: 20px; margin-top: 24px; align-items: start; }
+  section { background: #151e2d; padding: 16px; border: 1px solid #33425a; border-radius: 14px; }
+  .chart { position: sticky; top: 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  h2 { font-size: 18px; margin: 0; }
+  button, select, input[type=number] { font: inherit; color: inherit; background: #0c1421; border: 1px solid #51627d; border-radius: 6px; padding: 4px 8px; }
+  button, select, input[type=checkbox] { cursor: pointer; }
+  :focus-visible { outline: 2px solid #77d5ff; outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { text-align: left; padding: 5px 3px; border-bottom: 1px solid #2c394d; }
+  th[scope=row] { font-weight: 500; }
+  th label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  input[type=number] { width: 100%; min-width: 0; }
+  .number { width: 22%; }
+  .rate { text-align: right; width: 18%; font-variant-numeric: tabular-nums; }
+  canvas { display: block; width: 100%; height: 365px; margin-top: 12px; }
+  .slider { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  .slider input { flex: 1; min-width: 0; }
+  .hint, output { font-size: 14px; }
+  #warning { color: #ffd18c; }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .chart { position: static; grid-row: 1; }
+    canvas { height: 290px; }
+  }
+</style>
+<main>
+  <h1>Pickup rate simulator</h1>
+  <p>Wandering Heart · Tune reward odds from level 1 to 100.</p>
+  <div class="layout">
+    <section aria-labelledby="weights-title">
+      <div class="toolbar">
+        <h2 id="weights-title">Reward weights</h2>
+        <button id="reset" type="button">Reset examples</button>
+      </div>
+      <p class="hint">Dropoff applies from level 1. Use a negative dropoff to increase weight. A reward disappears when its weight reaches zero.</p>
+      <table>
+        <thead><tr><th scope="col">Reward</th><th scope="col" class="number">Weight</th><th scope="col" class="number">Dropoff</th><th scope="col" class="rate" id="rate-heading">Lv. 50</th></tr></thead>
+        <tbody id="rewards"></tbody>
+      </table>
+    </section>
+    <section class="chart" aria-labelledby="chart-title">
+      <div class="toolbar">
+        <h2 id="chart-title">Chance by Pokémon level</h2>
+        <select id="mode" aria-label="Chance shown">
+          <option value="1">After Pickup activates</option>
+          <option value="0.1">Per eligible battle (10% activation)</option>
+        </select>
+      </div>
+      <p class="hint">Uncheck a reward to hide its line. Its weight still counts toward the total.</p>
+      <canvas id="graph" role="img" aria-label="Pickup reward chances by Pokémon level. Use the level slider to read exact values in the reward table."></canvas>
+      <label class="slider">Level <input type="range" id="level" min="1" max="100" value="50"><output id="selected">50</output></label>
+      <p class="hint" id="warning" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+  const rewards = [
+    ['Berries', 20, .5, '#78e59b'], ['Apricorns', 15, .188, '#62dbdc'],
+    ['Balls', 10, .125, '#69b8ff'], ['Held items', 10, .25, '#bea3ff'],
+    ['Treasures', 15, .188, '#ffd166'], ['Evolution items', 10, .125, '#f5a36b'],
+    ['TMs', 5, .045, '#ee9ac9'], ['Vitamins', 5, .045, '#a9d36e'],
+    ['Rare Candy', 4, .035, '#ff8f9a'], ['Mints', 2, .015, '#abd4ff'],
+    ['PP Up', 2, .02, '#eae5a0'], ['Bottle Cap', 1, .01, '#d0dde8'],
+    ['Ability Capsule', .4, 0, '#e5aaff'], ['PP Max', .3, 0, '#77b38e'],
+    ['Gold Bottle Cap', .2, 0, '#eaa837'], ['Ability Patch', .1, 0, '#ff7580'],
+  ];
+  const levels = Array.from({ length: 100 }, (_, index) => index + 1);
+  const levelInput = document.querySelector('#level');
+  const mode = document.querySelector('#mode');
+  const graph = document.querySelector('#graph');
+  const context = graph.getContext('2d');
+  const rows = rewards.map(([name, weight, dropoff, color]) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<th scope="row"><label style="color:${color}"><input type="checkbox" checked style="accent-color:${color}">${name}</label></th>
+      <td><input type="number" min="0" step="any" aria-label="${name} starting weight" value="${weight}"></td>
+      <td><input type="number" step="any" aria-label="${name} dropoff per level" value="${dropoff}"></td>
+      <td class="rate"></td>`;
+    document.querySelector('#rewards').append(row);
+    const [visible, startInput, dropoffInput] = row.querySelectorAll('input');
+    return { visible, startInput, dropoffInput, rate: row.lastElementChild, color };
+  });
+
+  function calculateRates(settings, multiplier) {
+    return levels.map(level => {
+      const weights = settings.map(([start, dropoff]) => Math.max(0, start - dropoff * level));
+      const total = weights.reduce((sum, weight) => sum + weight, 0);
+      return total > 0 && Number.isFinite(total)
+        ? weights.map(weight => weight / total * multiplier * 100)
+        : null;
+    });
+  }
+
+  function render() {
+    const level = Number(levelInput.value);
+    const multiplier = Number(mode.value);
+    const settings = rows.map(({ startInput, dropoffInput }) => [
+      Math.max(0, startInput.valueAsNumber || 0), dropoffInput.valueAsNumber || 0,
+    ]);
+    const rates = calculateRates(settings, multiplier);
+    const selectedRates = rates[level - 1];
+    rows.forEach(({ rate }, index) => {
+      const chance = selectedRates?.[index];
+      rate.textContent = chance == null ? '—' : chance > 0 && chance < .001 ? '<0.001%' : `${Number(chance.toFixed(3))}%`;
+    });
+    document.querySelector('#selected').value = level;
+    document.querySelector('#rate-heading').textContent = `Lv. ${level}`;
+    const empty = levels.filter((_, index) => rates[index] === null);
+    document.querySelector('#warning').textContent = empty.length
+      ? `No usable total weight at ${empty.length} of 100 levels. First affected level ${empty[0]}.` : '';
+    drawChart(rates, level);
+  }
+
+  function drawChart(rates, level) {
+    const { width, height } = graph.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    graph.width = Math.round(width * scale);
+    graph.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    const left = 49, right = width - 15, top = 15, bottom = height - 34;
+    const visibleRows = rows.map((row, index) => ({ ...row, index })).filter(row => row.visible.checked);
+    let maxRate = 0;
+    for (const point of rates) {
+      if (!point) continue;
+      for (const { index } of visibleRows) maxRate = Math.max(maxRate, point[index]);
+    }
+    const axisMax = Math.max(maxRate || 1, .00001);
+    const roughStep = axisMax / 5;
+    const unit = 10 ** Math.floor(Math.log10(roughStep));
+    const step = ([1, 2, 5, 10].find(value => value * unit >= roughStep) || 10) * unit;
+    const ticks = Math.ceil(axisMax / step);
+    const x = value => left + (value - 1) / 99 * (right - left);
+    const y = value => bottom - value / (ticks * step) * (bottom - top);
+
+    context.font = '12px system-ui';
+    context.fillStyle = '#b2bfd2';
+    context.strokeStyle = '#34435a';
+    context.textAlign = 'right';
+    context.textBaseline = 'middle';
+    for (let tick = 0; tick <= ticks; tick++) {
+      const py = y(tick * step);
+      context.beginPath();
+      context.moveTo(left, py);
+      context.lineTo(right, py);
+      context.stroke();
+      context.fillText(`${Number((tick * step).toPrecision(3))}%`, left - 7, py);
+    }
+    context.textAlign = 'center';
+    for (const tick of [1, 20, 40, 60, 80, 100]) context.fillText(tick, x(tick), bottom + 16);
+    context.strokeStyle = '#aebbd0';
+    context.setLineDash([4, 4]);
+    context.beginPath();
+    context.moveTo(x(level), top);
+    context.lineTo(x(level), bottom);
+    context.stroke();
+    context.setLineDash([]);
+    context.lineWidth = 2;
+    for (const { color, index } of visibleRows) {
+      context.strokeStyle = color;
+      context.beginPath();
+      let connected = false;
+      rates.forEach((point, offset) => {
+        if (!point) {
+          connected = false;
+          return;
+        }
+        if (connected) context.lineTo(x(offset + 1), y(point[index]));
+        else context.moveTo(x(offset + 1), y(point[index]));
+        connected = true;
+      });
+      context.stroke();
+      if (rates[level - 1]) {
+        context.fillStyle = color;
+        context.beginPath();
+        context.arc(x(level), y(rates[level - 1][index]), 3, 0, 2 * Math.PI);
+        context.fill();
+      }
+    }
+  }
+
+  document.querySelector('#rewards').addEventListener('input', render);
+  mode.addEventListener('change', render);
+  levelInput.addEventListener('input', render);
+  document.querySelector('#reset').addEventListener('click', () => {
+    rows.forEach(({ startInput, dropoffInput, visible }, index) => {
+      startInput.value = rewards[index][1];
+      dropoffInput.value = rewards[index][2];
+      visible.checked = true;
+    });
+    render();
+  });
+  new ResizeObserver(render).observe(graph);
+  render();
+</script>
+</html>
