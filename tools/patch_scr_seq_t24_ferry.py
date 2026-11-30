@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Patch Cianwood → Route 40 ferry script into scr_seq member 875."""
+"""Patch Cianwood â†’ Route 40 ferry script into scr_seq member 875."""
 
 from __future__ import annotations
 
@@ -35,50 +35,21 @@ def find_scrdef_end(data: bytes) -> tuple[int, int]:
     raise ValueError("scrdef_end not found")
 
 
-def script_offset(data: bytes, index: int) -> int:
-    word_pos = index * 4
-    rel = struct.unpack_from("<i", data, word_pos)[0]
-    return word_pos + 4 + rel
+def append_ferry(vanilla: bytes, ferry: bytes) -> bytearray:
+    table_end, count = find_scrdef_end(vanilla)
+    if count != VANILLA_SCRIPT_COUNT:
+        raise ValueError(f"expected {VANILLA_SCRIPT_COUNT} vanilla scripts, got {count}")
 
-
-def extract_scripts(data: bytes) -> list[bytes]:
-    fd_pos, count = find_scrdef_end(data)
-    scripts: list[bytes] = []
-    for i in range(count):
-        start = script_offset(data, i)
-        if i + 1 < count:
-            end = script_offset(data, i + 1)
-        else:
-            end = len(data)
-        scripts.append(data[start:end])
-    return scripts
-
-
-def scrdef_word(data: bytes) -> int:
-    fd_pos, _ = find_scrdef_end(data)
-    return struct.unpack_from("<I", data, fd_pos)[0]
-
-
-def build_scr_seq(script_bodies: list[bytes], scrdef: int) -> bytes:
-    n = len(script_bodies)
-    table_bytes = (n + 1) * 4
-    script_start = table_bytes - 2
-
-    abs_starts: list[int] = []
-    pos = script_start
-    for body in script_bodies:
-        abs_starts.append(pos)
-        pos += len(body)
-
-    out = bytearray(table_bytes)
-    for i in range(n):
-        rel = abs_starts[i] - (i * 4 + 4)
-        struct.pack_into("<i", out, i * 4, rel)
-    struct.pack_into("<I", out, n * 4, scrdef)
-
-    body = b"".join(script_bodies)
-    out[script_start : script_start + len(body)] = body
-    return bytes(out)
+    # Some scripts share tails or point backward in the file. Move the
+    # complete body as a unit to preserve all of its relative branches.
+    data = bytearray(vanilla[:table_end])
+    for slot in range(count):
+        relative, = struct.unpack_from("<i", data, slot * 4)
+        struct.pack_into("<i", data, slot * 4, relative + 4)
+    data.extend(struct.pack("<i", len(vanilla) - table_end))
+    data.extend(vanilla[table_end:])
+    data.extend(ferry)
+    return data
 
 
 def load_vanilla_member() -> bytearray:
@@ -155,13 +126,7 @@ def main(argv: list[str]) -> int:
     vanilla = load_vanilla_member()
     ferry_patch = PATCH_SOURCES[0][1].read_bytes()
 
-    scripts = extract_scripts(vanilla)
-    if len(scripts) != VANILLA_SCRIPT_COUNT:
-        raise ValueError(f"expected {VANILLA_SCRIPT_COUNT} vanilla scripts, got {len(scripts)}")
-
-    scripts.append(ferry_patch)
-    data = build_scr_seq(scripts, scrdef_word(vanilla))
-
+    data = append_ferry(vanilla, ferry_patch)
     if len(data) > MAX_HEALTHY_SIZE:
         raise ValueError(f"patched scr_seq member is unexpectedly large ({len(data)} bytes)")
 

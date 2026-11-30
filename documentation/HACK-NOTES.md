@@ -932,7 +932,7 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 | Rescale levels | `TRAINER_LEVEL_SCALING` | `MakeTrainerPokemonParty()` in `src/field/enemy_party.c` — `CountPlayerBadges()`, `PickTrainerLevelInBand()` |
 | Level-up moves | `TRAINER_LEVEL_APPROPRIATE_MOVES` | Same — skips NARC move sets when set; **`ClearMonMoves`** then **`InitBoxMonMoveset()`** after stage adjust ([KB-16](#kb-16--encounter-moves-not-rebuilt-after-specieslevel-change)) |
 | Stage adjust | `TRAINER_SPECIES_STAGE_ADJUST` | Same — `AdjustEncounterSpeciesForLevel()` in `include/encounter_species_stage.h` (requires level scaling): walk **prevos** (level-up + synthetic), then **forward** to the stage for scaled level. Tables: `gen_level_up_evo_tables.py` + `gen_synthetic_evo_edges.py`; `patch_level_up_evo_addrs.py` patches overlay 129 (shared with [wild stage adjust](#runtime-pipeline)). Docker/Linux check: `python3 scripts/dev/verify_encounter_stage.py` (compiles actual shared C) |
-| Stronger trainer cap | `STRONGER_TRAINER_CAP_LEVEL` | `IsStrongerTrainer()` covers all 16 Gym Leaders, Elder Li, the Elite Four, Champion, Kimono Girls, and Silver. Requires level scaling. |
+| Stronger trainer cap | `STRONGER_TRAINER_CAP_LEVEL` | `IsStrongerTrainer()` covers all 16 Gym Leaders, Elder Li, the Elite Four, Champion, Kimono Girls, Silver, and Eusine. Requires level scaling. |
 
 **Dependencies:** moves and stage adjust require `TRAINER_LEVEL_SCALING`; Gym Leader cap requires level scaling.
 

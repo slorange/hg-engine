@@ -17,7 +17,7 @@
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
-    npc_msg 22
+    npc_msg 23
     yesno VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 1
     goto_if_eq _decline
@@ -25,7 +25,7 @@
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _nomoney
     submoneyimmediate 200
-    npc_msg 23
+    npc_msg 24
     closemsg
     fade_screen 6, 1, 0, RGB_BLACK
     wait_fade
@@ -35,13 +35,13 @@
     releaseall
     end
 _decline:
-    npc_msg 24
+    npc_msg 25
     wait_button_or_walk_away
     closemsg
     releaseall
     end
 _nomoney:
-    npc_msg 25
+    npc_msg 26
     wait_button_or_walk_away
     closemsg
     releaseall
