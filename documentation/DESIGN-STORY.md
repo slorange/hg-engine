@@ -80,6 +80,10 @@ Rocket grunts, hideouts, Radio Tower arc, and related roadblocks must not gate t
 
 Newbarktown storyline and rocket encounters are removed. But all other encounter locations remain, and additional ones are to be added in Kanto. Encounters can be done in any order and dialogue is reworked to handle that.
 
+## Safari Zone — open from the start
+
+The Safari Zone should be open from the start. Remove Baoba’s Route 39 introduction, Safari Zone interactions, and Pokégear registration and calls. Safari Zone access and features should be available without his quests or callbacks.
+
 ## Gyms — access and story policy
 
 **Rules (all Leaders):**

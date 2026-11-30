@@ -1389,7 +1389,7 @@ FLAG_UNK_54A                                              equ 1354
 FLAG_UNK_54B                                              equ 1355
 FLAG_UNK_54C                                              equ 1356
 FLAG_UNK_54D                                              equ 1357
-FLAG_UNK_54E                                              equ 1358
+FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE                   equ 1358
 FLAG_HIDE_UNION_CAVE_SPLASH_PLATE                         equ 1359
 
 
