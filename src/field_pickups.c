@@ -23,7 +23,7 @@ typedef struct {
 #define BUNDLE(item, weight, min, max) RANGE(item, item, weight, min, max)
 #define SINGLE(item) BUNDLE(item, 1, 1, 1)
 #define CATEGORY(entries, weight) { entries, sizeof(entries) / sizeof((entries)[0]), weight }
-#define FLAG_HIDE_UNION_CAVE_SPLASH_PLATE 1359
+#define FLAG_HIDE_UNION_CAVE_INSECT_PLATE 1359
 #define FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE 1358
 #define FLAG_HIDE_ITEMBALL_D15R0103_ESCAPE_ROPE 1064
 
@@ -232,8 +232,8 @@ void FieldPickup_Run(SCRIPTCONTEXT *ctx, u16 action)
             if (target != NULL && *target != NULL)
                 flag = (*target)->evFlagId;
         }
-        if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_UNION_CAVE_SPLASH_PLATE) {
-            *item = ITEM_SPLASH_PLATE;
+        if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_UNION_CAVE_INSECT_PLATE) {
+            *item = ITEM_INSECT_PLATE;
             *quantity = 1;
         } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE) {
             *item = ITEM_IRON_PLATE;

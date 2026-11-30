@@ -39,12 +39,13 @@ def patch_karate_king(path: Path) -> None:
     # This entry is reached after the first victory and on later reward attempts.
     give = data.index(bytes.fromhex("2d 00 01 4c 01 05 80"), script_offset(data, 0))
     struct.pack_into("<Hi", data, give, 22, len(data) - give - 6)
-    finish = words(49, 35, 97, 2)
+    close_message = words(53)
+    finish = words(49) + close_message + words(97, 2)
     capacity = words(127, 303, 1, 0x800C, 17, 0x800C, 0)
     grant = words(41, 0x8004, 303, 41, 0x8005, 1, 20, 2033, 30, 268)
-    success = grant + words(35) + struct.pack("<HB", 45, 3) + finish
+    success = grant + close_message + struct.pack("<HB", 45, 3) + finish
     full = struct.pack("<HB", 45, 4) + finish
-    opening = struct.pack("<HB", 45, 1) + words(49, 35)
+    opening = struct.pack("<HB", 45, 1) + words(49) + close_message
     data.extend(opening + capacity + struct.pack("<HBi", 28, 1, len(success)) + success + full)
     path.write_bytes(data)
 

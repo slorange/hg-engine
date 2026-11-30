@@ -346,15 +346,15 @@ All **17 plates**, including the Pixie Plate, are distributed across Johto and K
 
 Proposed locations
 
-- **Meadow** — Sprout Tower reward
-- **Insect** — Lapras's spot in Union Cave
-- **Pixie** — Route 34 trainer trio
-- **Iron** — top of Olivine Lighthouse
-- **Fist** — Replace tyrogue reward in mt mortar
+- **Meadow** — Sprout Tower reward (done)
+- **Insect** — Lapras's spot in Union Cave or Farfetch'd quest (done, Lapras)
+- **Pixie** — Route 34 trainer trio or Copycat quest (done, Route 34 trio)
+- **Iron** — top of Olivine Lighthouse (done)
+- **Fist** — Replace tyrogue reward in mt mortar (done)
+- **Splash** — Red Gyarados (done)
 - **Icicle** — Ice Path or Seafoam
 - **Draco** — Dragon's Den quiz reward
-- **Splash** — Red Gyarados
-- **Mind** — Copycat quest
+- **Mind** — Whirl Islands or Copycat quest
 - **Sky** — Outside Mt. Silver
 - **Spooky** — Lavender Town
 - **Zap** — Power Plant

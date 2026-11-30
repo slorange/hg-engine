@@ -1,0 +1,11 @@
+The Lake of Rage is actually a crater\nmade by rampaging GYARADOS.\rThe crater filled up with rainwater,\nand the lake was formed.\rThat’s the story passed on from my\ngrandpa’s great-great-grandpa.\r
+People come from all over to fish\nat the Lake of Rage.\r
+I dream of seeing the world’s\nlargest MAGIKARP.\rDo you have a Rod?\nPlease help me if you do.\r
+Ah, you have a MAGIKARP!\nLet’s see how big that baby is.\r\r
+{STRVAR_1 52, 0, 0}.{STRVAR_1 50, 1, 0} inches!\nA MAGIKARP of {STRVAR_1 52, 0, 0}.{STRVAR_1 50, 1, 0} inches!\rWow! This one is outstanding!\nI tip my hat to you!\rTake this as a memento!\r\r
+The record is the important thing.\nThink of that as a bonus!\r
+{STRVAR_1 52, 0, 0}.{STRVAR_1 50, 1, 0} inches!\rThat’s wonderful!\n...Or not.\fI’ve seen a MAGIKARP\fof the same size before.\r
+This MAGIKARP is {STRVAR_1 52, 0, 0}.{STRVAR_1 50, 1, 0} inches.\rBut I’ve already seen a MAGIKARP that\nwas {STRVAR_1 52, 2, 0}.{STRVAR_1 50, 3, 0} inches.\r
+What? That’s not a MAGIKARP!\r
+...Your Bag is too full!\nNothing will fit...\r
+Oh... So you didn’t get one good\nenough to show me?\fMaybe next time.\r

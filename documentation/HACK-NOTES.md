@@ -1265,6 +1265,13 @@ Vanilla scr_seq for recovery: `build/a012_vanilla/2_<NNN>` (extracted from `rom.
 - **Sign overlap:** bg-event signs and object NPCs on the same tile fight for interaction; offset NPC one tile from sign.
 - **land_data ≠ ferry:** walking on water still needs terrain edits; ferries only skip the gap via warp. **`scripts/dev/apply_changed_maps.py`** runs before ROM pack (`Makefile` `all` target): replaces `base/root/a/0/6/5` members from `rawdata/changed_maps/**/*.bin` (filename must start with **NARC member index**). Skips paths containing **`failed`** (Route 42 bridge experiments stay archived only). **DSPRE:** `map{col}_{row}c` in the export name is matrix cell coords; the numeric prefix is the land_data member (e.g. Cinnabar **`205`** = `map32_15c`). **Do not** confuse `MAP_R42` header id **44** with land_data members **082–084**.
 
+### Mt. Mortar and Lake of Rage story scripts
+
+- **Kiyo’s Fist Plate:** Mt. Mortar B1F uses script member **098** and text bank **121**. The reward entry handles both the first win and retries after a full Bag. Keep flag **269** for the win and **268** for the claimed reward. A first-reward crash at **PC 0x0500014C** came from encoding `closemsg` as decimal **35**. The command is decimal **53**, written as `35 00` in little-endian hex. Opcode **35** consumes two halfword operands, so the interpreter read into following commands. Check opcode numbers and operand widths against `armips/include/scriptmacros.s` when translating a hex dump into a Python patch.
+- **Lake of Rage:** Script member **938** and event member **085**. The Red Gyarados paths contain both show and hide commands for Lance and Dragonite. Skip both actor-command blocks before removing their records. The reward is now a **Splash Plate** (item **299**). Keep flag **201** and the other state writes because the lake’s load script uses them. Pryce’s Lake phone encounter is separate from his Gym rematch.
+- **Union Cave B2F:** The item ball at Lapras’s former spot keeps flag **1359**. The field pickup handler in `src/field_pickups.c` uses that flag to award a fixed **Insect Plate** and bypass the random reward picker.
+- **Route 43 gate and Fishing Guru:** The eastern gate runs the toll from script member **256**, IDs **2–3**, even if flag **506** hides the Rockets. Header member **501** starts the initializer and checks variable **0x410F** for the frame trigger. Clear that header, end both toll entries, and remove the Rocket objects from event member **231**. The guard uses script ID **4**, text bank **403**, and reward flag **206** for Sludge Bomb. Removing his hide flag keeps the reward accessible on existing saves. The Fishing Guru’s size contest uses script member **940** and text bank **628**. Preserve text indices, including the gate bank’s placeholder at index 5.
+
 ### Route 42 bridges (abandoned)
 
 **Status:** abandoned in favour of ferry NPCs above. Bridge metatile/collision experiments archived under `rawdata/changed_maps/route_42/failed attempt at bridge/` (members 082–084). See pret `041_R42.json` for vanilla sign/warp coords during recon.
@@ -1753,13 +1760,15 @@ Vanilla **`InitMartUI`** drops **`ITEM_POKE_BALL` (4)** from buy lists while Gre
 
 **Verified (Sep 2026):** **`FLAG_UNK_09A` (154)** alone restores shop Poké Balls. Mom intro sets it with Pokégear / UI unlocks (`scr_seq_t20_mom_script0.s`). Not **`FLAG_MET_PASSERBY_BOY` (153)**, **`FLAG_UNK_0B5` (181)**, or **`FLAG_UNK_15D` (349)** alone. Found via [story flag sweep](#story-flag-range-sweep-dev) (151–156 bracket). Pret name only — vanilla trigger still TBD; index [HGSS-STORY-FLAGS.md](HGSS-STORY-FLAGS.md).
 
-**Price:** `ITEM_SECRET_MEDICINE` buy price **¥500** in `data/itemdata/itemdata.c`. Cianwood pharmacy still gives it free via `giveitem`.
+**Price:** `ITEM_SECRET_MEDICINE` buy price **¥500** in `data/itemdata/itemdata.c`. The Cianwood pharmacy now goes straight to its shop. `patch_cianwood_rewards.py` skips the free medicine handoff in script member **881**.
 
 **Lighthouse gate:** Vanilla `scr_seq` member **66** (`D27R0107`) only offers the medicine scene when **`FLAG_GOT_SECRETPOTION`** (185) is set — buying the item alone is not enough. **`Bag_AddItem`** sets that flag when `ITEM_SECRET_MEDICINE` (464) is added (mart purchase or pharmacy).
 
 **IDs:** map header `MAP_D27R0107` = 225; scr_seq member **66**; Olivine mart scr_seq **912** (`T26FS0101`).
 
 **Verify in-game:** Olivine Mart → second clerk → buy Secret Medicine → Lighthouse top → Jasmine uses medicine on Ampharos → Gym.
+
+**Iron Plate:** The Lighthouse exterior ledge uses zone_event member **207**. `patch_olivine_story.py` replaces its existing pickup with flag **1358** and standard pickup script **7058**. The patch sets item **313** in member **141**, slot **58**. Keep the plate on this ledge for the stair route through the Lighthouse. An earlier attempt to deliver it from Amphy crashed during interaction.
 
 **Text:** Lighthouse dialogue in `data/text/094.txt` (msg bank **094**, map `D27R0107`). Edits lines 0–1 (local mart hint) and 3 (item name).
 

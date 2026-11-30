@@ -1,4 +1,4 @@
-"""Replace Union Cave's Lapras with a one-time visible Splash Plate pickup."""
+"""Replace Union Cave's Lapras with a one-time visible Insect Plate pickup."""
 
 import struct
 import sys
