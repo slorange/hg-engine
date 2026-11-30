@@ -363,21 +363,21 @@ Using a plate on a Pokémon sets its Hidden Power to the plate's type. The plate
 
 The three research tracks contribute to a shared progress total. Plates account for **34%**, Unown forms for **28%**, and Pokédex entries for **38%**. Each plate adds **2 percentage points**, each Unown form adds **1 percentage point**, and roughly **13 Pokédex entries** add **1 percentage point**.
 
-Players earn prize tickets at progress milestones. The milestone thresholds are undecided.
+Players earn prize tickets every 2%. In total they get 12 Tier 1 prizes, 11 Tier 2, 10 Tier 3, 9 Tier 4, and 8 Tier 5. Exact distribution TBD.
 
 ## Tiered Rewards
 
-Players redeem tickets for Pokémon or items in five reward tiers. Each prize can be claimed once. When redeeming another ticket, the player sees only the remaining options.
+Players redeem tickets for Pokémon or items in five reward tiers. Pokemon are removed from the list if they are already registered in the pokedex. Items can only be claimed the listed number of times
 
 | Tier | Pokémon rewards |
 | ---- | --------------- |
-| 1 | Kecleon, Delibird, Spinda, Chatot |
-| 2 | 12 starter Pokémon |
-| 3 | Togepi, Wynaut, Riolu, Eevee |
-| 4 | Lapras, Munchlax, Spiritomb |
-| 5 | Six Mythical Pokémon opportunities |
+| 1 | Kecleon, Delibird, Spinda, Chatot, 3x apricorn bundle, 3x rare candies, 2x evo item bundle |
+| 2 | 12 starter Pokémon, evo item bundle, bottle cap bundle |
+| 3 | Togepi, Wynaut, Riolu, Lapras, Munchlax, Spiritomb, evo item bundle, bottle cap bundle, mint bundle, Ability Capsule |
+| 4 | Ability Patch x3, Gold Bottle cap x3, mint bundle x3 |
+| 5 | Six Mythical Pokémon opportunities, Masterball x2 |
 
-Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs. The other Pokémon in tiers 1–4 are awarded directly. See [Items-1](DESIGN-ITEMS.md#items-1-item-acquisition-channels) for possible item rewards. Their tiers are undecided.
+Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs. The other Pokémon in tiers 1–4 are awarded directly. Exact item bundle counts / distribution TBD.
 
 ### Mythical Pokémon
 

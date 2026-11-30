@@ -48,9 +48,9 @@ The matrix below is the target for **where** each item category may appear. **Be
 <tr><td><strong>Bottle Caps</strong></td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
 <tr><td><strong>Mints</strong></td><td>—</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
 <tr><td><strong>Ability Capsules / Patches</strong></td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
-<tr><td><strong>Shop and Apricorn Balls</strong></td><td>Shop balls</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td><strong>Shop and Apricorn Balls</strong></td><td>Shop balls</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr>
 <tr><td><strong>Master Balls</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr>
-<tr><td><strong>Pokémon</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td><strong>Pokémon</strong></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
 <tr><td><strong>Apricorns</strong></td><td>—</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
 </tbody>
 </table>

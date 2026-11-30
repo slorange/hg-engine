@@ -167,9 +167,9 @@
 // Generate opponent species from the Wandering Heart dex. Requires trainer scaling and stage adjustment.
 #define TRAINER_RANDOM_SPECIES
 
-// TRAINER_GYM_LEADER_CAP_LEVEL sets every Gym Leader party mon to the badge level cap exactly
-// requires TRAINER_LEVEL_SCALING; ordinary trainers still use the [cap-4, cap] band
-#define TRAINER_GYM_LEADER_CAP_LEVEL
+// STRONGER_TRAINER_CAP_LEVEL sets stronger trainers to the badge level cap exactly.
+// Requires TRAINER_LEVEL_SCALING. Ordinary trainers use the [cap-4, cap] band.
+#define STRONGER_TRAINER_CAP_LEVEL
 
 // IMPLEMENT_WILD_DISTANCE_LEVEL_CAPS replaces vanilla wild encounter levels with
 // distance-from-start-city caps precomputed from scripts/dev/Route Levels/.

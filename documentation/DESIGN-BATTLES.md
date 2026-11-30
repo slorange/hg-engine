@@ -63,7 +63,7 @@ Formula (badges 0–15): `cap = 10 + 4 × badges_earned`
 - **16 badges → cap 80** — a **+10** step.
 - **Champion → player cap removed** (progression toward 100). Regular trainers still capped at 80
 
-| Badges earned | Player cap | Ordinary trainers | Gym Leaders |
+| Badges earned | Player cap | Ordinary trainers | Stronger trainers |
 | ------------- | ---------- | ----------------- | ----------- |
 | 0 | 10 | 6–10 | 10 |
 | 1 | 14 | 10–14 | 14 |
@@ -72,7 +72,7 @@ Formula (badges 0–15): `cap = 10 + 4 × badges_earned`
 | 15 | 70 | 66–70 | 70 |
 | 16 | 80 | 76–80 | 80 |
 
-Ordinary trainers: uniform random level in **`[cap − 4, cap]`**. Gym Leaders: **every slot at cap** ([Battle-3](#battle-3-gyms)).
+Ordinary trainers: uniform random level in **`[cap − 4, cap]`**. Stronger trainers fight at **cap** and use the stronger evolution-stage rules. This includes Gym Leaders and their rematches, Elder Li, the Elite Four, the Champion, the Kimono Girls, and Silver.
 
 ## Trainer scaling
 
@@ -188,9 +188,9 @@ If selection yields zero moves, use up to four level-up moves available at the P
 
 ## EVs, IVs, nature, and ability
 
-Ordinary trainers get **51 EVs per badge** and Gym Leaders get **102 EVs per badge**, with a total cap of **510**. Distribute the total as evenly as possible across all six stats. Ordinary trainers max out at **10 badges**, and Gym Leaders max out at **5**.
+Ordinary trainers get **51 EVs per badge** and stronger trainers get **102 EVs per badge**, with a total cap of **510**. Distribute the total as evenly as possible across all six stats. Ordinary trainers max out at **10 badges**, and stronger trainers max out at **5**.
 
-Roll all six **IVs** independently for every generated Pokémon. Then spend a team-wide budget to raise the lowest remaining imperfect IV to **31**, breaking ties randomly. Ordinary trainers get their first upgrade at **8 badges**, then gain one per badge up to **9** at badge 16. Gym Leaders start with **2** and gain one per badge, reaching **18** at badge 16.
+Roll all six **IVs** independently for every generated Pokémon. Then spend a team-wide budget to raise the lowest remaining imperfect IV to **31**, breaking ties randomly. Ordinary trainers get their first upgrade at **8 badges**, then gain one per badge up to **9** at badge 16. Stronger trainers start with **2** and gain one per badge, reaching **18** at badge 16.
 
 For now, nature comes from the rolled personality value. That value also selects between the species’ regular ability slots when it has two. Generated trainers use regular abilities.
 

@@ -75,6 +75,10 @@ static void FindGymPokemonHint(u16 species)
 {
     struct EcologyHint hint;
     BOOL owned;
+#ifdef IMPLEMENT_ECOLOGY_GENERATION
+    // A Gym hint can be the first ecology lookup after a ROM update.
+    EcologyRefreshForEncounter();
+#endif
     const struct EncounterOverlayApi *api = EncounterOverlay_Open(&owned);
     SetScriptVar(0x800C, 0);
     if (api == NULL)

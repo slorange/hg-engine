@@ -87,9 +87,9 @@ static u16 PickTrainerLevelInBand(u8 floor, u8 ceiling)
 }
 
 /**
- *  @brief true for Johto/Kanto Gym Leader trainer classes
+ *  @brief true for trainers that use the stronger scaling rules
  */
-static BOOL IsGymLeaderTrainerClass(u8 trainerClass)
+static BOOL IsStrongerTrainer(u8 trainerClass, u32 trainerId)
 {
     switch (trainerClass) {
     case TRAINERCLASS_LEADER_FALKNER:
@@ -108,29 +108,16 @@ static BOOL IsGymLeaderTrainerClass(u8 trainerClass)
     case TRAINERCLASS_LEADER_SABRINA:
     case TRAINERCLASS_LEADER_BLAINE:
     case TRAINERCLASS_LEADER_BLUE:
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
-
-
-
-// Class identity is shared by original fights and rematches.
-static u8 TrainerEncounterStageContext(u8 trainerClass, BOOL usesLeaderRules)
-{
-    if (usesLeaderRules) {
-        return ENCOUNTER_STAGE_LEADER;
-    }
-    switch (trainerClass) {
     case TRAINERCLASS_ELITE_FOUR_WILL:
     case TRAINERCLASS_ELITE_FOUR_KAREN:
     case TRAINERCLASS_ELITE_FOUR_KOGA:
     case TRAINERCLASS_ELITE_FOUR_BRUNO:
     case TRAINERCLASS_CHAMPION:
-        return ENCOUNTER_STAGE_LEADER;
+    case TRAINERCLASS_KIMONO_GIRL:
+    case TRAINERCLASS_RIVAL:
+        return TRUE;
     default:
-        return ENCOUNTER_STAGE_TRAINER;
+        return trainerId == TRAINER_ID_ELDER_LI;
     }
 }
 
@@ -139,10 +126,10 @@ static u8 TrainerEncounterStageContext(u8 trainerClass, BOOL usesLeaderRules)
 #include "encounter_species_stage.h"
 
 #ifdef TRAINER_RANDOM_SPECIES
-static void SetGeneratedTrainerEVs(struct PartyPokemon *mon, u8 badgeCount, BOOL gymLeader)
+static void SetGeneratedTrainerEVs(struct PartyPokemon *mon, u8 badgeCount, BOOL strongerTrainer)
 {
     const int statCount = MON_DATA_SPDEF_EV - MON_DATA_HP_EV + 1;
-    int total = (gymLeader ? 102 : 51) * badgeCount;
+    int total = (strongerTrainer ? 102 : 51) * badgeCount;
     if (total > 510) {
         total = 510;
     }
@@ -153,10 +140,10 @@ static void SetGeneratedTrainerEVs(struct PartyPokemon *mon, u8 badgeCount, BOOL
     }
 }
 
-static void UpgradeGeneratedTrainerIVs(struct PartyPokemon **party, int count, u8 badgeCount, BOOL gymLeader)
+static void UpgradeGeneratedTrainerIVs(struct PartyPokemon **party, int count, u8 badgeCount, BOOL strongerTrainer)
 {
     enum { statCount = MON_DATA_SPDEF_IV - MON_DATA_HP_IV + 1 };
-    int upgrades = gymLeader ? 2 + badgeCount : (int)badgeCount - 7;
+    int upgrades = strongerTrainer ? 2 + badgeCount : (int)badgeCount - 7;
     if (upgrades <= 0) {
         return;
     }
@@ -631,13 +618,12 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
     u32 additionalflags = 0;
 
 #ifdef TRAINER_LEVEL_SCALING
-#if defined(TRAINER_GYM_LEADER_CAP_LEVEL) || defined(TRAINER_SPECIES_STAGE_ADJUST)
-    BOOL usesLeaderRules = IsGymLeaderTrainerClass(bp->trainer_data[num].tr_type)
-        || bp->trainer_id[num] == TRAINER_ID_ELDER_LI;
+#if defined(STRONGER_TRAINER_CAP_LEVEL) || defined(TRAINER_SPECIES_STAGE_ADJUST)
+    BOOL strongerTrainer = IsStrongerTrainer(bp->trainer_data[num].tr_type, bp->trainer_id[num]);
 #endif
     u8 trainerLevelCap;
     u8 trainerLevelFloor;
-    BOOL gymLeaderUsesCap;
+    BOOL usesExactCap;
     {
         void *saveData = SaveBlock2_get();
         struct PlayerProfile *profile = saveData != NULL ? Sav2_PlayerData_GetProfileAddr(saveData) : NULL;
@@ -661,10 +647,10 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 #endif
         trainerLevelCap = GetPlayerLevelCapForBadges(badgeCount);
         trainerLevelFloor = trainerLevelCap - 4;
-#if defined(TRAINER_GYM_LEADER_CAP_LEVEL)
-        gymLeaderUsesCap = usesLeaderRules;
+#if defined(STRONGER_TRAINER_CAP_LEVEL)
+        usesExactCap = strongerTrainer;
 #else
-        gymLeaderUsesCap = FALSE;
+        usesExactCap = FALSE;
 #endif
     }
 #endif
@@ -722,11 +708,11 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
     for (i = 0; i < pokecount; i++) {
 #if defined(TRAINER_RANDOM_SPECIES) && defined(TRAINER_LEVEL_SCALING) && defined(TRAINER_SPECIES_STAGE_ADJUST)
         if (generateSpecies) {
-            level = gymLeaderUsesCap ? trainerLevelCap : PickTrainerLevelInBand(trainerLevelFloor, trainerLevelCap);
+            level = usesExactCap ? trainerLevelCap : PickTrainerLevelInBand(trainerLevelFloor, trainerLevelCap);
             encounterBranchRoll = gf_rand();
             encounterBranchRoll |= (u32)gf_rand() << 16;
             gLastPokemonLevelForMoneyCalc = level;
-            u8 stageContext = TrainerEncounterStageContext(trainerClass, usesLeaderRules);
+            u8 stageContext = strongerTrainer ? ENCOUNTER_STAGE_LEADER : ENCOUNTER_STAGE_TRAINER;
             if (hasSproutTowerSignature && i == 0) {
                 species = AdjustEncounterSpeciesForLevel(SPECIES_BELLSPROUT, (u8)level, encounterBranchRoll,
                     stageContext, FALSE);
@@ -755,7 +741,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             ApplyEncounterGenderAfterStageAdjust(mons[i]);
             ResetPartyPokemonAbility(mons[i]);
             ChangeToBattleForm(mons[i]);
-            SetGeneratedTrainerEVs(mons[i], generatedBadgeCount, usesLeaderRules);
+            SetGeneratedTrainerEVs(mons[i], generatedBadgeCount, strongerTrainer);
             RecalcPartyPokemonStats(mons[i]);
             continue;
         }
@@ -773,7 +759,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
         // level field
         level = buf[offset] | (buf[offset + 1] << 8);
 #ifdef TRAINER_LEVEL_SCALING
-        if (gymLeaderUsesCap) {
+        if (usesExactCap) {
             level = trainerLevelCap;
         } else {
             level = PickTrainerLevelInBand(trainerLevelFloor, trainerLevelCap);
@@ -998,7 +984,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 
 #if defined(TRAINER_LEVEL_SCALING) && defined(TRAINER_SPECIES_STAGE_ADJUST)
         ApplyEncounterStageAdjustToMon(mons[i], (u8)level, encounterBranchRoll,
-            TrainerEncounterStageContext(bp->trainer_data[num].tr_type, usesLeaderRules), FALSE);
+            strongerTrainer ? ENCOUNTER_STAGE_LEADER : ENCOUNTER_STAGE_TRAINER, FALSE);
         ResetPartyPokemonAbility(mons[i]);
 #endif
 
@@ -1059,7 +1045,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             swap(&partyOrder[signatureSlot], &partyOrder[gf_rand() % pokecount]);
         }
         BuildGeneratedTrainerMovesets(mons, partyOrder, pokecount, generatedBadgeCount);
-        UpgradeGeneratedTrainerIVs(mons, pokecount, generatedBadgeCount, usesLeaderRules);
+        UpgradeGeneratedTrainerIVs(mons, pokecount, generatedBadgeCount, strongerTrainer);
         for (i = 0; i < pokecount; i++) {
             TrainerMonHandleFrustration(mons[i]);
             SetGeneratedTrainerHeldItem(mons[i], generatedBadgeCount);
