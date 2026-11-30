@@ -852,6 +852,7 @@ ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route34_story.py tools/patch_zon
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_ilex_kimono.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_ecruteak_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route39_baoba.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_cliff_edge_gate.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_olivine_story.py
 ZONE_EVENT_DEPENDENCIES := tools/zone_event_enc.py tools/extract_zone_event_vanilla.py include/config.h $(ZONE_EVENT_JSONS) $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/events/*) $(ZONE_EVENT_PATCH_SCRIPTS)
 
@@ -866,6 +867,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) -m scripts.build.patch_ilex_kimono events $(ZONE_EVENT_DIR)/2_114
 	$(PYTHON) -m scripts.build.patch_ecruteak_story events $(ZONE_EVENT_DIR)/2_083
 	$(PYTHON) -m scripts.build.patch_route39_baoba $(ZONE_EVENT_DIR)/2_040
+	$(PYTHON) -m scripts.build.patch_cliff_edge_gate $(ZONE_EVENT_DIR)/2_250
 	$(PYTHON) -m scripts.build.patch_olivine_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) tools/patch_zone_event_r35_cut_tree.py $(ZONE_EVENT_DIR)/2_036
 	$(PYTHON) tools/patch_zone_event_blackthorn_gym_clair.py $(ZONE_EVENT_DIR)/2_137

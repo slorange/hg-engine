@@ -25,6 +25,7 @@ typedef struct {
 #define CATEGORY(entries, weight) { entries, sizeof(entries) / sizeof((entries)[0]), weight }
 #define FLAG_HIDE_UNION_CAVE_SPLASH_PLATE 1359
 #define FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE 1358
+#define FLAG_HIDE_ITEMBALL_D15R0103_ESCAPE_ROPE 1064
 
 static const PickupEntry sTreasures[] = {
     SINGLE(ITEM_TINY_MUSHROOM), SINGLE(ITEM_BIG_MUSHROOM), SINGLE(ITEM_PEARL),
@@ -236,6 +237,9 @@ void FieldPickup_Run(SCRIPTCONTEXT *ctx, u16 action)
             *quantity = 1;
         } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE) {
             *item = ITEM_IRON_PLATE;
+            *quantity = 1;
+        } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_ITEMBALL_D15R0103_ESCAPE_ROPE) {
+            *item = ITEM_ESCAPE_ROPE;
             *quantity = 1;
         } else if (flag != 0) {
             PickReward(Sav2_PlayerData_GetProfileAddr(save)->id, flag, item, quantity);

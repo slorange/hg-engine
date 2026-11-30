@@ -36,14 +36,9 @@ def main() -> None:
         raise ValueError("Unexpected Violet City frame script table")
     state_two = struct.pack("<3H", 0x4074, 2, 1)
 
-    # Call both grants before resuming the original completion flags and dialogue.
     reward = struct.pack("<8H", 41, 0x8004, 397, 41, 0x8005, 1, 20, 2033)
     offset = tower.index(reward, script_offset(tower, 2))
-    call = struct.pack("<Hi", 26, len(tower) - (offset + 6))
-    tower[offset:offset + len(reward)] = call.ljust(len(reward), b"\0")
-    for item, quantity in ((50, 5), (78, 1)):  # Rare Candy, Escape Rope
-        tower.extend(struct.pack("<8H", 41, 0x8004, item, 41, 0x8005, quantity, 20, 2033))
-    tower.extend(struct.pack("<H", 27))  # Return
+    struct.pack_into("<H", tower, offset + 4, 301)  # Meadow Plate
 
     city_path.write_bytes(city)
     header_path.write_bytes(header[:12] + state_two + header[12:])
