@@ -142,6 +142,23 @@ def patch_matrix(data: bytearray) -> None:
     print(f"043: removed matrix middleman, objects {len(objects)}->{len(new_objects)}")
 
 
+def patch_hideout_access(shop: Path, basement: Path) -> None:
+    bgs, objects, warps, coords = parse_zone_event(bytearray(shop.read_bytes()))
+    stairs = struct.pack("<6H", 6, 3, 247, 0, 0, 0)
+    if warps != struct.pack("<6H", 5, 9, 87, 5, 0, 0) + stairs:
+        raise ValueError("Unexpected Mahogany shop warp layout")
+
+    exit_bgs, exit_objects, exit_warps, exit_coords = parse_zone_event(bytearray(basement.read_bytes()))
+    exit_upstairs = struct.pack("<6H", 51, 4, 116, 1, 0, 0)
+    if not exit_warps.startswith(exit_upstairs):
+        raise ValueError("Unexpected Rocket Hideout exit warp")
+
+    # The old exit returned to the removed stair warp. Use the shop door instead.
+    shop.write_bytes(rebuild(bgs, objects, warps[:12], coords))
+    exit_warps = struct.pack("<6H", 51, 4, 116, 0, 0, 0) + exit_warps[12:]
+    basement.write_bytes(rebuild(exit_bgs, exit_objects, exit_warps, exit_coords))
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
         print(f"usage: {argv[0]} <build/a032>", file=sys.stderr)
@@ -161,6 +178,8 @@ def main(argv: list[str]) -> int:
     matrix_data = bytearray(matrix.read_bytes())
     patch_matrix(matrix_data)
     matrix.write_bytes(matrix_data)
+
+    patch_hideout_access(zone_dir / "2_113", zone_dir / "2_233")
 
     print(f"patched Mahogany zone_event in {zone_dir}")
     return 0

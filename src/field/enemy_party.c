@@ -69,7 +69,11 @@ void BuildGeneratedTrainerMovesets(struct PartyPokemon **party, const int *order
 void SetGeneratedTrainerHeldItem(struct PartyPokemon *mon, u8 badgeCount);
 
 #ifdef TRAINER_LEVEL_SCALING
-enum { TRAINER_ID_ELDER_LI = 290, TRAINER_ID_EUSINE = 498 };
+enum {
+    TRAINER_ID_KIYO = 158,
+    TRAINER_ID_ELDER_LI = 290,
+    TRAINER_ID_EUSINE = 498,
+};
 
 /**
  *  @brief pick a uniform random level in [floor, ceiling] inclusive
@@ -117,7 +121,8 @@ static BOOL IsStrongerTrainer(u8 trainerClass, u32 trainerId)
     case TRAINERCLASS_RIVAL:
         return TRUE;
     default:
-        return trainerId == TRAINER_ID_ELDER_LI || trainerId == TRAINER_ID_EUSINE;
+        return trainerId == TRAINER_ID_KIYO || trainerId == TRAINER_ID_ELDER_LI
+            || trainerId == TRAINER_ID_EUSINE;
     }
 }
 

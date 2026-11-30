@@ -342,16 +342,27 @@ The Society tracks Arceus Plates, [Unown forms](DESIGN-WORLD.md#world-6-unown-co
 
 ## Plate research
 
-All **17 plates**, including the Pixie Plate, are distributed across Johto and Kanto. Some are reserved for the postgame to gate the final reward. The researcher registers each plate and returns it to the player.
+All **17 plates**, including the Pixie Plate, are distributed across Johto and Kanto. Some are reserved for the postgame to gate the final reward. The researcher registers each plate and returns it to the player. Locations either replace unused vanilla quests and locations or encourage exploration in unnecessary caves.
 
 Proposed locations
 
-- **Pixie Plate** — Route 34 trainer trio
-- **Splash Plate** — Lapras's spot in Union Cave
-- **Meadow Plate** — Sprout Tower reward
-- **Iron Plate** — top of Olivine Lighthouse
-- **Icicle Plate** — Ice Path replacing HM07 Waterfall
-- **Draco Plate** — Dragon's Den quiz reward
+- **Meadow** — Sprout Tower reward
+- **Insect** — Lapras's spot in Union Cave
+- **Pixie** — Route 34 trainer trio
+- **Iron** — top of Olivine Lighthouse
+- **Fist** — Replace tyrogue reward in mt mortar
+- **Icicle** — Ice Path or Seafoam
+- **Draco** — Dragon's Den quiz reward
+- **Splash** — Red Gyarados
+- **Mind** — Copycat quest
+- **Sky** — Outside Mt. Silver
+- **Spooky** — Lavender Town
+- **Zap** — Power Plant
+- **Earth** — Diglett's Cave
+- **Stone** — Rock Tunnel
+- **Flame** — Burned Tower or Seafoam
+- **Dread** — Dark Cave
+- **Toxic** — Route 13/14
 
 Plates will be boosted to grant a larger damage bonus than ordinary type-boosting items.
 

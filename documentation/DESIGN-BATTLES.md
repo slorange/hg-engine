@@ -72,7 +72,7 @@ Formula (badges 0–15): `cap = 10 + 4 × badges_earned`
 | 15 | 70 | 66–70 | 70 |
 | 16 | 80 | 76–80 | 80 |
 
-Ordinary trainers: uniform random level in **`[cap − 4, cap]`**. Stronger trainers fight at **cap** and use the stronger evolution-stage rules. This includes Gym Leaders and their rematches, Elder Li, the Elite Four, the Champion, the Kimono Girls, Silver, and Eusine.
+Ordinary trainers: uniform random level in **`[cap − 4, cap]`**. Stronger trainers fight at **cap** and use the stronger evolution-stage rules. This includes Gym Leaders and their rematches, Elder Li, the Elite Four, the Champion, the Kimono Girls, Silver, Eusine, and Kiyo.
 
 ## Trainer scaling
 
