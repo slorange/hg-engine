@@ -2,7 +2,7 @@ Yo! Champ in the making!\rThe Gym has unstable footing.\nKeep your Pokémon in t
 Hey!\nYou were great to beat Clair!\rWhat she says is one thing, but you are\nalready quite the Trainer. I think...\rI’d still do what Clair wants you to\ndo, though.
 Yo! Champ in the making!\rThe Gym has unstable footing.\nKeep your Pokémon in their Poké Balls.\rNow, Clair uses the mythical and sacred\nDragon-type Pokémon.\rYou can’t damage them very easily.\rBut you know, they’re supposed\nto be weak against Ice-type moves.\r
 Clair: I am Clair.\rThe world’s best Dragon-type master.\rI can hold my own against even the\nPokémon League’s Elite Four.\rDo you still want to take me on?\r...Fine.\nLet’s do this!\rAs a Gym Leader, I will use my full\npower against any opponent!\r
-Clair: ...Fine. I admit it.\rYou’ve earned the Rising Badge.\rTake it.\r
+Clair: ...Fine. I admit it.\rYou’ve earned the Rising Badge.\rTake it.\rShow it to the guard behind the Gym.\nHe’ll let you into the Dragon’s Den.\r
 Clair: What’s the matter?\rIs it too much to expect of you?
 Clair: You’ve kept me waiting!\rHere! Take this!\r
 Clair: That contains Dragon Pulse.\rWell, Dragon Pulse is a kind of...umm...\nNever mind!\rIt’s a huge energy of some kind.\nIf you don’t want it, you don’t\fhave to take it.\r

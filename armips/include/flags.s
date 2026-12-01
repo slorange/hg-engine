@@ -1142,7 +1142,7 @@ FLAG_HIDE_ITEMBALL_D35R0104_FULL_HEAL                     equ 1107
 FLAG_HIDE_ITEMBALL_D35R0104_PROTEIN                       equ 1108
 FLAG_HIDE_ITEMBALL_D35R0104_X_SPECIAL                     equ 1109
 FLAG_HIDE_ITEMBALL_D39R0103_TM72                          equ 1110
-FLAG_HIDE_ITEMBALL_D39R0101_HM07                          equ 1111
+FLAG_HIDE_ITEMBALL_D39R0101_ICICLE_PLATE                  equ 1111
 FLAG_HIDE_ITEMBALL_D44R0102_DRAGON_FANG                   equ 1112
 FLAG_HIDE_ITEMBALL_D42R0101_TM54                          equ 1113
 FLAG_HIDE_ITEMBALL_D42R0101_REVIVE                        equ 1114
@@ -1388,7 +1388,7 @@ FLAG_UNK_549                                              equ 1353
 FLAG_UNK_54A                                              equ 1354
 FLAG_UNK_54B                                              equ 1355
 FLAG_UNK_54C                                              equ 1356
-FLAG_UNK_54D                                              equ 1357
+FLAG_GOT_DRACO_PLATE_FROM_MASTER                           equ 1357
 FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE                   equ 1358
 FLAG_HIDE_UNION_CAVE_INSECT_PLATE                         equ 1359
 

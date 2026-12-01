@@ -138,7 +138,7 @@ See [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties) for th
 |--------|--------------------------------|--------------|--------|
 | Whitney | Normal + Fairy | Jasmine | Mareep line |
 | Morty | Ghost + Dark | Misty | Togepi line |
-| Clair | Dragon + Water | Blaine | Rhyhorn line |
+| Clair | Dragon + water family shortlist | Blaine | Rhyhorn line |
 | Brock | Rock + Ground | Brock | Vulpix line |
 | Blue | **All Types** | Pryce | Seel line |
 | Lance | Dragon | Sabrina | Venonat line |
@@ -148,7 +148,7 @@ See [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties) for th
 
 ### Clair and Lance roster filters
 
-- **Clair** draws from Dragon types and the Tentacool, Horsea, Magikarp, Lapras, Totodile, and Feebas families. Blackthorn Gym trainers draw from Dragon and Water types.
+- **Clair, Blackthorn Gym trainers, and the regular Dragon’s Den trainers** draw from Dragon types and the Tentacool, Horsea, Magikarp, Lapras, Totodile, and Feebas families.
 - **Champion Lance** draws from Dragon types and the Charmander, Aerodactyl, Magikarp, Gligar, Skarmory, Yanma, and Zubat families.
 
 ## Trainer class type pools

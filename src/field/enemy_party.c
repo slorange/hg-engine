@@ -257,6 +257,9 @@ static u8 GetTrainerGymClass(int trainerId, u8 trainerClass)
     case 112:
     case 117:
     case 119:
+    case 500: // Ace Trainer Kobe, Dragon's Den
+    case 501: // Ace Trainer Piper, Dragon's Den
+    case 502: // Twins Clea & Gil, Dragon's Den
         return TRAINERCLASS_LEADER_CLAIR;
     case 308:
     case 685:
@@ -321,7 +324,7 @@ static u32 GetTrainerTypeMask(u8 trainerClass)
     case TRAINERCLASS_LEADER_CHUCK:
         return (1u << TYPE_FIGHTING);
     case TRAINERCLASS_LEADER_CLAIR:
-        return (1u << TYPE_DRAGON) | (1u << TYPE_WATER);
+        return (1u << TYPE_DRAGON);
     case TRAINERCLASS_LEADER_BROCK:
         return (1u << TYPE_ROCK) | (1u << TYPE_GROUND);
     case TRAINERCLASS_LEADER_MISTY:
@@ -677,11 +680,9 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
     BOOL hasSproutTowerSignature = generateSpecies && IsSproutTowerTrainer(bp->trainer_id[num]);
     u8 profileClass = GetTrainerGymClass(bp->trainer_id[num], trainerClass);
     u32 typeMask = GetTrainerTypeMask(profileClass);
-    // Gym subordinates borrow the type filter but none of the class exceptions.
-    u8 exceptionClass = profileClass == trainerClass ? trainerClass : 0;
-    if (exceptionClass == TRAINERCLASS_LEADER_CLAIR) {
-        typeMask = 1u << TYPE_DRAGON;
-    }
+    // Blackthorn Gym and Dragon's Den trainers also share Clair's family exceptions.
+    u8 exceptionClass = (profileClass == trainerClass || profileClass == TRAINERCLASS_LEADER_CLAIR)
+        ? profileClass : 0;
 #endif
 
     int partyOrder[pokecount];

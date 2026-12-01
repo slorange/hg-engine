@@ -733,9 +733,9 @@ Vanilla Violet Gym uses **six scr_seq slots**, not just the leader. Open-world p
 
 ### Blackthorn Gym — Clair (Rising Badge)
 
-**Status (Nov 2026):** Verified — open-world Leader battle with **0** prior Johto badges; post-win **Rising Badge**, badge fanfare, shared level-cap / shop-hint block, **TM59 (Dragon Pulse)** with item fanfare. Dragon’s Den shrine trial is **not** required for the badge (Den scripts unchanged).
+**Status (Nov 2026):** Open-world Leader battle verified with **0** prior Johto badges. Clair awards the **Rising Badge** in the Gym and tells the player it admits them to Dragon’s Den. The shrine trial is a separate side quest.
 
-**Design:** [Story-3 Gyms](DESIGN-STORY.md#gyms--access-and-story-policy) — drop 7-badge / Goldenrod Rocket gates; grant Rising Badge in-gym without Dragon’s Den trial (Den / HM follow-ups still open).
+**Design:** [Story-3 Gyms](DESIGN-STORY.md#gyms--access-and-story-policy) — drop 7-badge / Goldenrod Rocket gates and grant the Rising Badge in the Gym.
 
 **Map IDs (retail):** interior `MAP_T30GYM0101` — zone_event member **137** (`137_T30GYM0101.json`), scr_seq member **943** (not **938**, which is a different map). Clair is zone **obj 0**, sprite **359** (`SPRITE_GSLEADER8`), **script 1**. Script IDs are **1-based**: script 1 = slot **0**. Slot **1** (script 2) is the on-transition script (level scripts member **716**) — patching it crashes / hangs on gym entry.
 
@@ -752,6 +752,10 @@ Vanilla Violet Gym uses **six scr_seq slots**, not just the leader. Open-world p
 **Flow (shipped):** pre-battle (**631** **3**) → Morty-style `trainer_battle` + `check_battle_won` → post-win (**631** **4**) → `GiveJohtoBadgeOpenWorld` + midgame badge var → `SEQ_ME_BADGE` → `gym_badge_hm_reward.inc` (level cap; badge **1** → Flash mart line) → TM choice. Below **8** badges only Dragon Claw is legal, so the menu is skipped. At **8+** the menu is Dragon Claw + Dragon Pulse. Rematch trainer **719**; decline uses index **9**. Loss: **631** **5** then `white_out`.
 
 **Pitfalls:** Do not use **631** file line numbers as script indices (duplicate Yo! lines at **2–3** shift Clair intro to **3**). Vanilla slot **0** ended at msg **5** with no badge (Den trial design). Wrong scr_seq member (**938**) patches a non-playable gym map.
+
+**Dragon’s Den:** `scripts/build/patch_blackthorn_story.py` runs after the Blackthorn ferry script patch because that patch reseeds member **941**. Blackthorn’s map initializer checks the **Rising Badge** and selects the blocking or side-position guard (flags **514/515**). The shrine uses script **112**, event **259**, and text **130**. The quiz retains its original questions. Flag **234** records completion and permits a reward retry if the Bag is full. Flag **1357** tracks the Draco Plate grant.
+
+**Silver’s Den double battle:** Script **111**, event **239**, and text **129**. The Den’s initializer and coordinate trigger use **0x415E** for this encounter. The initializer recognizes the old completed state (**0x40FC = 2**) for existing saves. The Den writes both states after a win. Mt. Moon can still write the old variable without rearming the Den battle. Clair’s photo starts at message **29** after skipping the phone branch.
 
 ### Pewter Gym — Brock + Gym TM choice pool (prototype)
 
@@ -950,7 +954,7 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 
 **Gym subordinate IDs:** Falkner 29, 50 · Bugsy 10, 67–69 · Whitney 5, 22, 70, 71 · Morty 46, 89, 493, 494 · Chuck 156, 157, 159, 251 · Pryce 480–484 · Clair 110–112, 117, 119 · Brock 308, 685 · Misty 297, 298, 676–678 · Lt. Surge 232, 337, 396 · Erika 326, 336, 346, 356 · Janine 83, 84, 136, 183 · Sabrina 230, 368, 369, 415 · Blaine 689–694 · Blue 681–684. Jasmine has no subordinate battles.
 
-**Class filters:** `GetTrainerTypeMask()` in `src/field/enemy_party.c` holds the mapping. Unmapped classes and Blue use All. Juggler accepts Psychic and the Voltorb line outside Gym overrides. Clair and Champion Lance use Dragon plus their respective [family exceptions](DESIGN-DATA.md#clair-and-lance-roster-filters). Blackthorn Gym trainers use Dragon/Water.
+**Class filters:** `GetTrainerTypeMask()` in `src/field/enemy_party.c` holds the mapping. Unmapped classes and Blue use All. Juggler accepts Psychic and the Voltorb line outside Gym overrides. Blackthorn Gym trainers and Dragon’s Den trainers **500–502** share Clair’s Dragon filter and [family exceptions](DESIGN-DATA.md#clair-and-lance-roster-filters). Champion Lance uses the Dragon filter with his own family exceptions.
 
 **Phase 4:** Family exceptions expand the eligible pool for the named opponent and their rematches. They use the ordinary level-based stage selector, and Gym subordinates inherit only the Gym type filter. Brock allows Vulpix, Jasmine allows Mareep, Misty allows Togepi, Blaine allows Rhyhorn, Pryce allows Seel, and Sabrina allows Venonat. Karen allows Oddish (including Bellossom) and Gastly, Koga allows Pineco, and Bruno allows Onix. Juggler's Voltorb exception uses the same family check. Misty can roll Togepi itself at low levels even though ordinary trainer stage adjustment skips babies.
 
@@ -1270,6 +1274,7 @@ Vanilla scr_seq for recovery: `build/a012_vanilla/2_<NNN>` (extracted from `rom.
 - **Kiyo’s Fist Plate:** Mt. Mortar B1F uses script member **098** and text bank **121**. The reward entry handles both the first win and retries after a full Bag. Keep flag **269** for the win and **268** for the claimed reward. A first-reward crash at **PC 0x0500014C** came from encoding `closemsg` as decimal **35**. The command is decimal **53**, written as `35 00` in little-endian hex. Opcode **35** consumes two halfword operands, so the interpreter read into following commands. Check opcode numbers and operand widths against `armips/include/scriptmacros.s` when translating a hex dump into a Python patch.
 - **Lake of Rage:** Script member **938** and event member **085**. The Red Gyarados paths contain both show and hide commands for Lance and Dragonite. Skip both actor-command blocks before removing their records. The reward is now a **Splash Plate** (item **299**). Keep flag **201** and the other state writes because the lake’s load script uses them. Pryce’s Lake phone encounter is separate from his Gym rematch.
 - **Union Cave B2F:** The item ball at Lapras’s former spot keeps flag **1359**. The field pickup handler in `src/field_pickups.c` uses that flag to award a fixed **Insect Plate** and bypass the random reward picker.
+- **Ice Path 1F:** The former Waterfall ball is object **0** in event member **117**, using flag **1111** and pickup script **7149**. The field pickup handler uses that flag to award a fixed **Icicle Plate**. The nearby hiker checks the same pickup flag in script member **099**, so his post-pickup dialogue at index **2** in text bank **122** avoids naming the item.
 - **Route 43 gate and Fishing Guru:** The eastern gate runs the toll from script member **256**, IDs **2–3**, even if flag **506** hides the Rockets. Header member **501** starts the initializer and checks variable **0x410F** for the frame trigger. Clear that header, end both toll entries, and remove the Rocket objects from event member **231**. The guard uses script ID **4**, text bank **403**, and reward flag **206** for Sludge Bomb. Removing his hide flag keeps the reward accessible on existing saves. The Fishing Guru’s size contest uses script member **940** and text bank **628**. Preserve text indices, including the gate bank’s placeholder at index 5.
 
 ### Route 42 bridges (abandoned)

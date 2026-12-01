@@ -352,17 +352,17 @@ Proposed locations
 - **Iron** — top of Olivine Lighthouse (done)
 - **Fist** — Replace tyrogue reward in mt mortar (done)
 - **Splash** — Red Gyarados (done)
-- **Icicle** — Ice Path or Seafoam
-- **Draco** — Dragon's Den quiz reward
+- **Icicle** — Ice Path or Seafoam (done)
+- **Draco** — Dragon's Den quiz reward (done)
+- **Dread** — Dark Cave
 - **Mind** — Whirl Islands or Copycat quest
-- **Sky** — Outside Mt. Silver
 - **Spooky** — Lavender Town
 - **Zap** — Power Plant
 - **Earth** — Diglett's Cave
 - **Stone** — Rock Tunnel
 - **Flame** — Burned Tower or Seafoam
-- **Dread** — Dark Cave
 - **Toxic** — Route 13/14
+- **Sky** — Outside Mt. Silver
 
 Plates will be boosted to grant a larger damage bonus than ordinary type-boosting items.
 
