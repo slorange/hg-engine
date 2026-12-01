@@ -5,12 +5,15 @@
 #include "../include/game_clock.h"
 #include "../include/constants/file.h"
 #include "../include/constants/item.h"
+#include "../include/constants/save_arrays.h"
+#include "../include/constants/species.h"
 #include "../include/ecology/ecology_script.h"
 #include "../include/encounter_overlay.h"
 #include "../include/field_pickups.h"
 #include "../include/fishing_rod.h"
 #include "../include/pokedex.h"
 #include "../include/pokemon.h"
+#include "../include/pokemon_storage_system.h"
 #include "../include/repel.h"
 #include "../include/roamer.h"
 #include "../include/save.h"
@@ -28,10 +31,49 @@
 #define SCRIPT_NEW_CMD_FIELD_PICKUP           8
 #define SCRIPT_NEW_CMD_APRICORN_TREE          9
 #define SCRIPT_NEW_CMD_UNOWN_RESEARCH       10
+#define SCRIPT_NEW_CMD_FOSSIL_RESTORATION   26
 #define SCRIPT_NEW_CMD_MAX 256
+#define FOSSIL_RESTORATION_FEE             500
 
 extern BOOL LONG_CALL FieldSystem_ApricornTree_HasFruit(FieldSystem *, LocalMapObject *);
 extern int LONG_CALL FieldSystem_ApricornTree_GetApricorn(FieldSystem *, LocalMapObject *);
+
+// Indexed by the seven consecutive fossil item IDs, starting at Root Fossil.
+static const u16 sFossilSpecies[] = {
+    SPECIES_LILEEP, SPECIES_ANORITH, SPECIES_OMANYTE, SPECIES_KABUTO,
+    SPECIES_AERODACTYL, SPECIES_SHIELDON, SPECIES_CRANIDOS,
+};
+
+static u16 RestoreFossil(void *save, u16 item)
+{
+    struct PlayerProfile *profile = Sav2_PlayerData_GetProfileAddr(save);
+    struct Party *party = SaveData_GetPlayerPartyPtr(save);
+    BAG_DATA *bag = Sav2_Bag_get(save);
+
+    if (item < ITEM_ROOT_FOSSIL || item > ITEM_SKULL_FOSSIL)
+        return 0;
+    if (profile->money < FOSSIL_RESTORATION_FEE)
+        return 3;
+    if (party->count >= party->maxPossibleCount
+        && PCStorage_CountEmptySpotsInAllBoxes(SaveArray_Get(save, SAVE_PC_STORAGE)) == 0)
+        return 4;
+
+    BAG_DATA *trial = sys_AllocMemory(HEAPID_WORLD, sizeof(*trial));
+    if (trial == NULL)
+        return 0;
+    Sav2_Bag_copy(bag, trial);
+    int delivery = 0;
+    if (Bag_TakeItem(trial, item, 1, HEAPID_WORLD)) {
+        delivery = GiveMonWithStorage(HEAPID_WORLD, save, sFossilSpecies[item - ITEM_ROOT_FOSSIL],
+                                      20, ITEM_POKE_BALL, 0);
+        if (delivery) {
+            Sav2_Bag_copy(trial, bag);
+            profile->money -= FOSSIL_RESTORATION_FEE;
+        }
+    }
+    sys_FreeMemoryEz(trial);
+    return delivery;
+}
 
 static void CheckApricornHarvest(FieldSystem *field)
 {
@@ -73,6 +115,25 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_FOSSIL_RESTORATION: {
+        void *save = ctx->fsys->savedata;
+        if (arg0 != 0) {
+            SetScriptVar(0x800C, RestoreFossil(save, VarGet(ctx->fsys, arg0)));
+            break;
+        }
+        BAG_DATA *bag = Sav2_Bag_get(save);
+        u16 count = 0;
+        u16 found = ITEM_NONE;
+        for (u16 item = ITEM_ROOT_FOSSIL; item <= ITEM_SKULL_FOSSIL; item++) {
+            if (Bag_HasItem(bag, item, 1, HEAPID_WORLD)) {
+                found = item;
+                count++;
+            }
+        }
+        SetScriptVar(0x8000, found);
+        SetScriptVar(0x800C, count);
+        break;
+    }
     case SCRIPT_NEW_CMD_UNOWN_RESEARCH: {
         void *save = ctx->fsys->savedata;
         u8 count = Pokedex_CountCaughtUnown(SaveData_GetDexPtr(save));

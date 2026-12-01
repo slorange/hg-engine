@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
-from patch_zone_event_r32pc_rod_guru import parse_zone_event
+from patch_zone_event_r32pc_rod_guru import pack_object, parse_zone_event
 sys.path.insert(0,str(ROOT/'scripts/build'))
 from patch_r32_outdoor_rod_guru import write_events
 
@@ -26,10 +26,10 @@ def researcher_objects(objects):
 def patch_scripts(path):
     data=path.read_bytes()
     assert struct.unpack_from('<H',data,32)[0]==0xFD13,'run after rest/Abra'
-    out=bytearray(44)
+    out=bytearray(48)
     for slot in range(8):
-        struct.pack_into('<i',out,slot*4,struct.unpack_from('<i',data,slot*4)[0]+12)
-    start=len(data)+12
+        struct.pack_into('<i',out,slot*4,struct.unpack_from('<i',data,slot*4)[0]+16)
+    start=len(data)+16
     scripts=[]
     for slot,message in zip(range(8,11),range(46,49)):
         if slot == 8:
@@ -41,6 +41,9 @@ def patch_scripts(path):
         scripts.append(body)
         struct.pack_into('<i',out,slot*4,start-(slot*4+4))
         start+=len(body)
+    subprocess.check_call([str(ROOT/'tools/armips'),'armips/scr_seq/scr_seq_center_fossils.s'],cwd=ROOT)
+    scripts.append((ROOT/'build/center_fossils.bin').read_bytes())
+    struct.pack_into('<i',out,44,start-48)
     out.extend(data[32:])
     for body in scripts:out.extend(body)
     path.write_bytes(out)
@@ -49,7 +52,13 @@ def patch_scripts(path):
 def patch_events(path):
     bg,objects,warps,coords=parse_zone_event(path.read_bytes())
     assert {struct.unpack_from('<H',o)[0] for o in objects}>={0,1,2}
-    write_events(path,bg,researcher_objects(objects),warps,coords)
+    objects = researcher_objects(objects)
+    assert all(struct.unpack_from('<H', obj)[0] != 9 for obj in objects)
+    assert all(struct.unpack_from('<HH', obj, 24) != (3, 15) for obj in objects)
+    fossil_fan = bytearray(pack_object(9, 12, 1, 3, 15))
+    struct.pack_into('<H', fossil_fan, 2, 338)  # SPRITE_GSASSISTANTM, used by Super Nerds such as Sam.
+    objects.append(bytes(fossil_fan))
+    write_events(path,bg,objects,warps,coords)
 
 
 if __name__=='__main__':

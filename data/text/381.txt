@@ -51,3 +51,27 @@ Try bringing an Unown in the lead.\nIts kind show up more often.\rLook for Q on 
 You found all 28 forms!\rI have a supply of TM10, Hidden\nPower. Would you like a copy?
 Here’s a copy of TM10.\nCome back whenever you need more!
 Your Bag is full.\nMake room and come back for TM10.
+Do you have any fossils??\nI freakin’ love fossils!
+No? Oh dude, you don’t even have\nRock Smash!\rYou gotta get out there and earn\nthree badges!
+No? Oh dude, you gotta get out\nthere and do some Rock Smashin’.\rCome back when you’ve got\nsome fossils, bro!
+Root Fossil
+Claw Fossil
+Helix Fossil
+Dome Fossil
+Old Amber
+Armor Fossil
+Skull Fossil
+Cancel
+OMG! Is that {STRVAR_1 8, 0, 0}?!\rYooo, for $500 I can take it to Pewter\nand bring this baby back to life!
+Here it is! Your new Lileep!\rIt used to pretend to be seaweed\nso it could grab passing prey.\rImagine losing a fight to a salad.
+Here it is! Your new Anorith!\rIt swims by waving those eight\nlittle wings on its sides.\rDude, it’s got eight arms\nand still went with swimming.
+Here it is! Your new Omanyte!\rDid you know this thing has like\na cult following online?\rThey think it’s like God or something.
+Here it is! Your new Kabuto!\rDid you know Kabuto shed their\nshells every three days?\rAnd every new shell is even harder!
+Here it is! Your new Aerodactyl!\rThose teeth could rip through\nSteel-type Pokémon.\rDude. Through STEEL.
+Here it is! Your new Shieldon!\rIt used to polish its face\nagainst tree trunks.\rImagine being a tree and finding\nout you’re a face towel.
+Here it is! Your new Cranidos!\rIt used to knock down trees\nwith its head, bro.\rI hit my head on a cabinet once\nand had to sit down.
+Your party’s full, so I sent\nyour new Pokémon to the PC!
+Aw, dude. You need $500\nfor the trip to Pewter.
+Your party and PC Boxes are full!\rMake a little room and bring that\nfossil back, okay?
+Aw, dude. I couldn’t revive it.\rYou still have your fossil\nand your money.
+Dude... why tease me like that?

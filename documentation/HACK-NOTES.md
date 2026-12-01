@@ -2499,13 +2499,23 @@ After a successful confirmation/exchange, the script closes the quote window, fa
 
 ### Hub Move Relearner
 
-The Move Relearner stands at local **(4, 15)** in Route 32 1F (zone_event **163**, object **4**, sprite **332**, scriptId **5**). `scripts/build/patch_center_relearner.py` runs after the fisherman relocation and appends slot **4** to script member **233**, preserving the original bytecode and relative branches. Dialogue is appended at messages **17–24** in bank **381**. The Blackthorn service retains its existing behavior.
+The Move Relearner stands at local **(5, 19)** facing north in Route 32 1F (zone_event **163**, object **4**, sprite **332**, scriptId **5**). `scripts/build/patch_center_relearner.py` runs after the fisherman relocation and appends slot **4** to script member **233**, preserving the original bytecode and relative branches. Dialogue is appended at messages **17–24** in bank **381**. The Blackthorn service retains its existing behavior.
 
 `armips/scr_seq/scr_seq_center_relearner.s` uses the existing party picker, eligibility command **466**, relearner application **467**, and result command **469**. Cost is **$300**, checked before opening the party picker and deducted only when the relearner returns success (**0**). Declining, cancelling either screen, selecting an Egg, having no eligible moves, or lacking money never charges the player. Existing expanded-learnset support in `armips/asm/levelup.s` remains in use.
 
 After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearner.py` to check event/script preservation and exercise the compiled bytecode's success/cancellation/payment paths. In-game testing still needs to verify party and move-selection screens, the taught move, and the money balance. Leave and re-enter the Center when loading an existing save inside it to refresh NPCs.
 
 **Party-selection freeze:** the first hub script called `CloseMsg` again after returning from the party picker without creating another message window. Native `ScrCmd_CloseMsg` at **0x02041168** unconditionally clears/removes the window; it does not guard against a second close. Match the original Blackthorn sequence: print **message 24** after the eligibility check, then close it and fade to the move-learning screen. The bytecode verifier now tracks message-window state and rejects the old sequence before rebuilding. The existing ARM learnset patch also has a duplicate-filter issue observed in an isolated probe; that is separate from this window-lifecycle fix and was not changed here.
+
+### Hub fossil restoration
+
+**Design:** [World-5](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). The fossil fanatic uses lab-coat sprite **338** at local **(3, 15)** in Route 32 Center 1F. `scripts/build/patch_center_researchers.py` appends object **9** to zone_event **163** and script ID **12** to member **233**. The script body is `armips/scr_seq/scr_seq_center_fossils.s` and uses bank **381**, messages **53–76**.
+
+**Transaction.** New script command **26** scans the Bag for the seven Gen 1–4 fossils and restores the selected one at level **20** for **$500**. It removes the fossil from a temporary Bag copy before trying delivery, then commits the Bag and fee only if the Pokémon reaches the party or PC. A full party falls back to the first available PC slot, starting with the current box. Successful delivery updates the Pokédex in either case. Declining the offer displays a separate line and leaves the transaction untouched.
+
+**Rock Smash order.** The packed field code tries the map's wild encounter first and calls the item check only if no battle starts. The item check has **80%** base odds, and the shared pool in `src/field/rock_smash_item.c` has **7 fossil slots out of 40**. With a 20% encounter rate and no modifiers, the chance of a fossil is **11.2% per rock**.
+
+**Verification.** `python scripts/dev/verify_center_relearner.py` checks the fossil NPC and compiled script slot alongside the existing Center checks. The $500 offer and decline branch were verified in the packed ROM. In-game verification should cover canceling, exact funds, and delivery with a full party. The revised Gym Leader line pointing to the Center fanatic or Pewter Museum is in source and awaits the next ROM build.
 
 ## Fishing Rod guru NPCs
 

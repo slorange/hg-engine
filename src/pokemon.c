@@ -3,6 +3,7 @@
 #include "types.h"
 
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "stone_level_evolution.h"
 #include "evolution_overlay.h"
 
@@ -13,6 +14,7 @@
 #include "constants/hold_item_effects.h"
 #include "constants/item.h"
 #include "constants/moves.h"
+#include "constants/save_arrays.h"
 #include "constants/sndseq.h"
 #include "constants/species.h"
 #include "constants/weather_numbers.h"
@@ -1377,18 +1379,20 @@ u32 LONG_CALL OverworldModelLookupHasFemaleForm(u32 species)
  *  @param encounterType encounter type
  *  @return TRUE if successful; FALSE otherwise
  */
-BOOL LONG_CALL GiveMon(int heapId, void *saveData, int species, int level, int forme, u8 ability, u16 heldItem, int ball, int encounterType)
+static int GiveMonInternal(int heapId, void *saveData, int species, int level, int forme, u8 ability, u16 heldItem, int ball, int encounterType, BOOL allowStorage)
 {
     struct Party *party;
     struct PartyPokemon *pokemon;
     void *profile;
     u32 sp1C;
-    BOOL result;
+    int result = 0;
 
     profile = Sav2_PlayerData_GetProfileAddr(saveData);
     party = SaveData_GetPlayerPartyPtr(saveData);
 
     pokemon = AllocMonZeroed(heapId);
+    if (pokemon == NULL)
+        return 0;
     ZeroMonData(pokemon);
     PokeParaSet(pokemon, species, level, 32, FALSE, 0, 0, 0); // CreateMon
     sub_020720FC(pokemon, profile, ITEM_POKE_BALL, ball, encounterType, heapId);
@@ -1414,13 +1418,28 @@ BOOL LONG_CALL GiveMon(int heapId, void *saveData, int species, int level, int f
     } else {
         ResetPartyPokemonAbility(pokemon); // with the flag set, the hidden ability should be set
     }
-    result = PokeParty_Add(party, pokemon);
+    if (PokeParty_Add(party, pokemon)) {
+        result = 1;
+    } else if (allowStorage && PCStorage_PlaceMonInFirstEmptySlotInAnyBox(
+                   SaveArray_Get(saveData, SAVE_PC_STORAGE), &pokemon->box)) {
+        result = 2;
+    }
     if (result) {
         UpdatePokedexWithReceivedSpecies(saveData, pokemon);
     }
     sys_FreeMemoryEz(pokemon);
 
     return result;
+}
+
+BOOL LONG_CALL GiveMon(int heapId, void *saveData, int species, int level, int forme, u8 ability, u16 heldItem, int ball, int encounterType)
+{
+    return GiveMonInternal(heapId, saveData, species, level, forme, ability, heldItem, ball, encounterType, FALSE) != 0;
+}
+
+int GiveMonWithStorage(int heapId, void *saveData, int species, int level, int ball, int encounterType)
+{
+    return GiveMonInternal(heapId, saveData, species, level, 0, 0, ITEM_NONE, ball, encounterType, TRUE);
 }
 
 extern u32 space_for_setmondata;

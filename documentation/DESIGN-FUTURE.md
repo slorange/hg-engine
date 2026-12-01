@@ -336,7 +336,7 @@ Investigate map-level trainer generation, movement, placement, location-weighted
 
 # Future-11. Pokémon Research Society
 
-The Pokémon Research Society has representatives in every [Pokémon Center hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). Players can register discoveries, claim rewards, and revive Fossil Pokémon at any Center.
+The Pokémon Research Society has representatives in every [Pokémon Center hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). Players can register discoveries and claim rewards there.
 
 The Society tracks Arceus Plates, [Unown forms](DESIGN-WORLD.md#world-6-unown-collection-quest), and Pokédex entries. Its rewards include items and Pokémon unavailable through regular ecology, including additional starters and, eventually, legendary or mythical Pokémon.
 
@@ -368,7 +368,7 @@ Plates will be boosted to grant a larger damage bonus than ordinary type-boostin
 
 ### Hidden Power
 
-Using a plate on a Pokémon sets its Hidden Power to the plate's type. The plate is not consumed.
+Using a plate on a Pokémon sets its Hidden Power to the plate's type. The plate is not consumed. (done)
 
 ## Progress tracking
 

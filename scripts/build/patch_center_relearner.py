@@ -11,12 +11,12 @@ from patch_zone_event_r32pc_rod_guru import parse_zone_event
 from patch_r32_outdoor_rod_guru import write_events
 
 OBJECT_ID, SCRIPT_ID = 4, 5
-X, Z = 4, 15
+X, Z = 5, 19
 
 
 def relearner_object():
-    # Match the actual Blackthorn Move Maniac sprite; stand facing south.
-    return struct.pack("<14HI", OBJECT_ID, 332, 15, 0, 0, SCRIPT_ID,
+    # Match the Blackthorn Move Maniac sprite, with stationary north-facing movement.
+    return struct.pack("<14HI", OBJECT_ID, 332, 14, 0, 0, SCRIPT_ID,
                        0, 0, 0, 0, 0, 0, X, Z, 0)
 
 

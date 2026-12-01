@@ -1728,6 +1728,8 @@ u32 LONG_CALL OverworldModelLookupHasFemaleForm(u32 species);
  *  @return TRUE if successful; FALSE otherwise
  */
 BOOL LONG_CALL GiveMon(int heapId, void *saveData, int species, int level, int forme, u8 ability, u16 heldItem, int ball, int encounterType);
+// Returns 1 for party delivery, 2 for PC delivery, or 0 on failure.
+int GiveMonWithStorage(int heapId, void *saveData, int species, int level, int ball, int encounterType);
 
 // BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, struct PartyPokemon *encounterPartyPokemon, struct BATTLE_PARAM *encounterBattleParam);
 

@@ -110,9 +110,15 @@ def main():
     assert simulate(body, money=299)[:3] == (299, 0, [])
     original = parse_zone_event((ROOT / "build/a032_vanilla/2_163").read_bytes())
     events = parse_zone_event((ROOT / "build/a032/2_163").read_bytes())
-    assert events[1] == researcher_objects(craft_objects([o for o in original[1] if struct.unpack_from("<H", o)[0] not in (4, 5)] + [relearner_object()]) + abra_objects())
+    assert events[1][:-1] == researcher_objects(craft_objects([o for o in original[1] if struct.unpack_from("<H", o)[0] not in (4, 5)] + [relearner_object()]) + abra_objects())
+    relearner = next(struct.unpack("<14HI", obj) for obj in events[1] if struct.unpack_from("<H", obj)[0] == 4)
+    assert (relearner[2], relearner[6], *relearner[12:14]) == (14, 0, 5, 19)
+    fossil_fan = struct.unpack("<14HI", events[1][-1])
+    assert fossil_fan[:6] == (9, 338, 15, 0, 0, 12)
+    assert fossil_fan[12:14] == (3, 15)
+    assert slot_body(current, 11) == (ROOT / "build/center_fossils.bin").read_bytes()
     assert (events[0], events[2], events[3]) == (original[0], original[2], original[3])
-    assert len((ROOT / "data/text/381.txt").read_text(encoding="utf-8").splitlines()) == 49
+    assert len((ROOT / "data/text/381.txt").read_text(encoding="utf-8").splitlines()) == 77
     print("OK: Center relearner NPC; message-window lifecycle; original scripts/warps preserved; $300 only on success; exact funds, insufficient funds, refusal, party/move cancellation, Egg and no-moves paths")
 
 

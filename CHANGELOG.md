@@ -45,10 +45,12 @@ Behavior inherited from HG-Engine.
 - **Snorlax removed** — Outside Vermilion
 
 ### Pokémon Centers
-- **Move relearner** — available in the shared Center for **$300 per move**
-- **Apricorn crafting** — exchange all carried Apricorns for their corresponding Poké Balls immediately. The fee is **$100 per 10 Apricorns, rounded up** across the whole batch.
-- **Abra transportation** — a Psychic and Abra offer travel to visited destinations in **either Johto or Kanto** for **$400**, without needing Fly.
-- **Time Skip** — Nurse Joy gives options to reset until Morning, Day, or Night
+All Pokémon Centers have the following:
+- **Move relearner**
+- **Apricorn crafting** — No delay
+- **Abra transportation** — Travel to visited destinations in either Johto or Kanto, without needing Fly.
+- **Time Skip** — Rest until Morning, Day, or Night
+- **Fossil restoration**
 
 ### Apricorns & Poké Balls
 

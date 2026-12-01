@@ -10,5 +10,6 @@
 #define SAVE_LOCAL_FIELD_DATA   5
 #define SAVE_POKEDEX            6
 #define SAVE_APRICORN_BOX       38
+#define SAVE_PC_STORAGE         41
 
 #endif // CONSTANTS_SAVE_ARRAYS_H

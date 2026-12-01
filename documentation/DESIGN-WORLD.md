@@ -153,6 +153,7 @@ Pokémon Centers are **optional convenience hubs**, not required stops for heali
 | **Move Relearner** | Relearn moves for $300 per successfully learned move. | Implemented |
 | **Rest / pass time** | Nurse Joy offers free rest until morning (4:00 AM), daytime (10:00 AM), or night (8:00 PM), replacing her healing interaction. The time shift lasts for the current session and resets on a fresh game start; the calendar date stays unchanged. | Implemented |
 | **Apricorn crafting** | Instantly exchange eligible Apricorns in the Bag for specialty balls, one per Apricorn, for $100 per ten Apricorns rounded up. The eight recipes follow [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance). | Implemented |
+| **Fossil restoration** | A fossil enthusiast revives any of the seven Gen 1–4 fossils for $500. The restored Pokémon is level 20 and goes straight to the PC if the party is full. If both the party and PC are full, the player keeps the fossil and the fee. | Implemented |
 
 [Future-11](DESIGN-FUTURE.md#future-11-pokémon-research-society) plans to add researchers to the shared hub so players can register Arceus Plates and claim plate and Pokédex rewards.
 
