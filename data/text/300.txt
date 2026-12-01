@@ -242,3 +242,22 @@ Hidden Power is now Psychic-type!
 Hidden Power is now Ice-type!
 Hidden Power is now Dragon-type!
 Hidden Power is now Dark-type!
+Which IV should reach 31?
+HP {STRVAR_1 0, 0, 0}
+Attack {STRVAR_1 0, 0, 0}
+Defense {STRVAR_1 0, 0, 0}
+Sp. Atk {STRVAR_1 0, 0, 0}
+Sp. Def {STRVAR_1 0, 0, 0}
+Speed {STRVAR_1 0, 0, 0}
+Max all IVs
+Current IVs
+The HP IV rose to 31!
+The Attack IV rose to 31!
+The Defense IV rose to 31!
+The Sp. Atk IV rose to 31!
+The Sp. Def IV rose to 31!
+The Speed IV rose to 31!
+All six IVs are now 31!
+That IV is already 31.
+All six IVs are already 31.
+Cancel

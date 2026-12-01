@@ -124,6 +124,23 @@ bl PartyMenu_ItemUseFunc_ReuseItem
 ldr r3, =0x02081398 | 1
 bx r3
 
+// The native context input routine keeps its PartyMenu pointer in r6.
+.global PartyMenu_FindContextMenuTouch_hook
+.thumb_func
+PartyMenu_FindContextMenuTouch_hook:
+mov r1, r6
+push {r4, lr}
+bl PartyMenu_FindContextMenuTouch
+pop {r4, pc}
+
+.global PartyMenu_MoveContextMenuSelectionHorizontally_hook
+.thumb_func
+PartyMenu_MoveContextMenuSelectionHorizontally_hook:
+mov r3, r6
+push {r4, lr}
+bl PartyMenu_MoveContextMenuSelectionHorizontally
+pop {r4, pc}
+
 .global Bag_RenderMachineMoveSlot_hook
 Bag_RenderMachineMoveSlot_hook:
 ldr r3, [sp, #0x28]

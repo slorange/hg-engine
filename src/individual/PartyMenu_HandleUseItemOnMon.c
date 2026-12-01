@@ -35,7 +35,6 @@ void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu);
 
 extern const u16 sButtonFrameTileOffsets[];
 extern const u8 sButtonRects[][4];
-extern const WindowTemplate sButtonWindowTemplates[];
 
 // mirrors the button layout
 extern u32 partyMenuSignal;
@@ -423,27 +422,5 @@ void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu)
 
     String_Delete(s);
 
-    struct PartyMenuContextMenu contextMenu;
-    contextMenu.items = partyMenu->listMenuItems;
-    contextMenu.window = &partyMenu->windows[36];
-    contextMenu.unk_08 = 0;
-    contextMenu.unk_09 = 1;
-    contextMenu.numItems = numItems;
-    contextMenu.unk_0B_0 = 0;
-    contextMenu.unk_0B_4 = 0;
-    contextMenu.scrollEnabled = numItems > 4;
-
-    partyMenu->contextMenuCursor = PartyMenu_CreateContextMenuCursor(partyMenu, &contextMenu, 0, HEAP_ID_PARTY_MENU, /*state=*/0);
-
-    // reframe the window to line up the columns. remove the first 3 windows and recreate one tile down
-    for (int i = 0; i < 3; i++) {
-        WindowTemplate template = sButtonWindowTemplates[i];
-        RemoveWindow(&partyMenu->contextMenuButtonWindows[i]);
-        template.top -= 1;
-        AddWindow(partyMenu->bgConfig, &partyMenu->contextMenuButtonWindows[i], &template);
-        FillWindowPixelBuffer(&partyMenu->contextMenuButtonWindows[i], 4);
-    }
-
-    sub_0207E54C(partyMenu, numItems, 0, /*state=*/0);
-    sub_0207E358(partyMenu, &contextMenu, numItems, 0, 0);
+    PartyMenu_OpenItemContextMenu(partyMenu, numItems, TRUE);
 }

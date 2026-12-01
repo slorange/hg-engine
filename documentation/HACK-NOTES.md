@@ -1823,6 +1823,16 @@ Vanilla **`InitMartUI`** still hides **`ITEM_POKE_BALL`** until **`FLAG_UNK_09A`
 
 ---
 
+## Hidden Power type from Plates
+
+**Design** [Hidden Power](DESIGN-FUTURE.md#hidden-power) and [Unown collection](DESIGN-WORLD.md#world-6-unown-collection-quest). The Bag’s **Use** action sets Hidden Power’s type on the selected Pokémon. All 17 typed Plates work, including Pixie Plate, and remain in the Bag. Press **A** on the result to return to the Bag. A later Plate replaces the previous choice.
+
+- **Bag and messages.** Plate entries in `data/itemdata/itemdata.c` use field-use slot 33, the party picker shared with Mints. `src/individual/PartyMenu_HandleUseItemOnMon.c` maps Plate IDs to types before generic item consumption. In `src/party_menu.c`, `PartyMenu_WaitForItemResult` also covers the shared “It won’t have any effect” message, including failed Protein use. `PartyMenu_ItemUseFunc_ReuseItem` exits the picker for Plates. Ability Capsule and Patch confirmations wait through the separate overlay 94 hook at `0x021E5AB6`. Successful Protein, Mint, Pomeg Berry, PP Up, and Rare Candy retain their existing message timing.
+- **Saved Pokémon.** `PokemonDataBlockA` stores `MON_DATA_HIDDEN_POWER_TYPE` in five bits of the existing experience word. Zero selects the IV formula. The normal boxed data accessors handle encryption and the checksum. The party and boxed record sizes are unchanged.
+- **Battle and type displays.** `CalcHiddenPowerParams` supplies the battle script’s type and keeps the Unown-based 60–100 base power. `GetDynamicMoveType` reads the same saved override for battle calculations. The Fight menu uses that resolver for its bitmap and sprite type icons through the overlay 12 hooks at `0x022688D8` and `0x02268B2C`. The bitmap cache refreshes Hidden Power even when the move ID is unchanged, since two Pokémon can have different types for the same move. The battle party screen and regular summary use the boxed type reader, and field command 670 uses the override when its native type check applies.
+
+**Verification.** The Dec 1 ROM build passed compiled checks for all 17 Plate types and the IV fallback, including the packed Fight-menu hooks, the Bag return after A, and retention through a boxed-record copy. Still to check in-game are the rendered icon, switching between two Pokémon with different Hidden Power types, and applying a Plate on an older save followed by a save and reload.
+
 ## Trade-item evolution (use on Pokémon)
 
 **Design:** [Items-3 § Trade evolutions — with held item](DESIGN-ITEMS.md#with-a-held-item) — use the held item **on** the Pokémon (like a stone), no trade required.
