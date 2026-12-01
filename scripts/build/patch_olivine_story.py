@@ -35,6 +35,17 @@ def patch_baoba_call(path: Path) -> None:
     path.write_bytes(data)
 
 
+def patch_city_header(path: Path) -> None:
+    header = path.read_bytes()
+    expected = bytes.fromhex(
+        "02 0d 00 00 00 01 01 00 00 00 00 34 41 04 00 03 00 a5 40 02 00 04 00 00 00 00 00 00"
+    )
+    if header != expected:
+        raise ValueError("Unexpected Olivine city script header")
+    # Remove the Rocket frame trigger and retain the initializer and Baoba skip.
+    path.write_bytes(header[:11] + header[17:] + bytes(6))
+
+
 def write_events(path: Path, bgs, objects, warps, coords) -> None:
     path.write_bytes(
         struct.pack("<I", len(bgs)) + b"".join(map(pack_bg, bgs))
@@ -71,6 +82,7 @@ if __name__ == "__main__":
     if mode == "scripts":
         patch_iron_plate_script(path / "2_141")
         patch_baoba_call(path / "2_911")
+        patch_city_header(path / "2_684")
     elif mode == "events":
         patch_gym(path / "2_134")
         patch_lighthouse_events(path / "2_207")

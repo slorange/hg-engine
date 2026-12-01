@@ -16,7 +16,6 @@ VANILLA_MEMBER = ROOT / f"build/a012_vanilla/2_{MEMBER_INDEX:03d}"
 ONLOAD_OFFSET = 38
 SLOT0_OFFSET = 101
 PATCH_ASM_FULL = ROOT / "armips/scr_seq/scr_seq_t28_005_patch.s"
-PATCH_ASM_ONLOAD = ROOT / "armips/scr_seq/scr_seq_t28_005_onload.s"
 PATCH_BIN = ROOT / "build/t28_005_patch.bin"
 CONFIG = ROOT / "include/config.h"
 
@@ -116,13 +115,23 @@ def main(argv: list[str]) -> int:
         return 1
 
     target = Path(argv[1])
+    vanilla = load_vanilla_member()
+    if openworld_story_skip_and_starting_items():
+        header = target.with_name("2_703")
+        expected = bytes.fromhex("01 01 00 00 00 00 34 41 04 00 06 00 00 00 00 00")
+        if header.read_bytes() != expected or script_offset(vanilla, 5) != ONLOAD_OFFSET:
+            raise ValueError("Unexpected Mahogany Rocket frame trigger")
+        # With the Rocket arc already resolved, the frame trigger never advanced.
+        # The old scene actors are also gone from the event bank.
+        header.write_bytes(bytes(len(expected)))
+        target.write_bytes(vanilla[:ONLOAD_OFFSET] + b"\x02\x00" + vanilla[ONLOAD_OFFSET + 2:])
+        print(f"Removed Mahogany Rocket frame trigger in {target}")
+        return 0
 
     PATCH_BIN.parent.mkdir(parents=True, exist_ok=True)
-    patch_asm = PATCH_ASM_ONLOAD if openworld_story_skip_and_starting_items() else PATCH_ASM_FULL
-    subprocess.check_call([str(ARMIPS), str(patch_asm)])
+    subprocess.check_call([str(ARMIPS), str(PATCH_ASM_FULL)])
     patch = PATCH_BIN.read_bytes()
 
-    vanilla = load_vanilla_member()
     patched = patch_member(vanilla, patch)
 
     if script_offset(patched, 0) != SLOT0_OFFSET:

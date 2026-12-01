@@ -1223,7 +1223,7 @@ See [Future-7](DESIGN-FUTURE.md#future-7-trainer-party-improvements) for the tra
 
 **Route 36 Sudowoodo (Mom intro):** `FLAG_HIDE_ROUTE_36_SUDOWOODO` (**450**) in the same block (see [Remove Sudowoodo block](#remove-sudowoodo-block-route-36--verified)).
 
-**Vanilla cleanup (Mom intro):** with `OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS`, `armips/include/openworld_story_skip_flags.inc` sets early-route hide flags, rival/Elm skips, Azalea + Mahogany rocket flags, and **`FLAG_BOAT_ARRIVED` (235)** + **`FLAG_UNK_0F2` (242)** / pret S.S. Ticket from Elm for SS Aqua repeat-travel (ticket item already granted). Pier/gangplank scr_seq patches: [§ SS Aqua](#ss-aqua-olivine--vermilion). Mahogany rocket **story flags** are not duplicated on map load when the define is on — `tools/patch_scr_seq_t28_rocket.py` uses `scr_seq_t28_005_onload.s` (`hide_person` only). **Kanto Fly map** uses `SavePokegear.mapUnlockLevel`, not `gameClear` — see [Fly map](#fly-map--kanto-destinations).
+**Vanilla cleanup (Mom intro):** with `OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS`, `armips/include/openworld_story_skip_flags.inc` sets early-route hide flags, rival/Elm skips, Azalea + Mahogany rocket flags, and **`FLAG_BOAT_ARRIVED` (235)** + **`FLAG_UNK_0F2` (242)** / pret S.S. Ticket from Elm for SS Aqua repeat-travel (ticket item already granted). Pier/gangplank scr_seq patches: [§ SS Aqua](#ss-aqua-olivine--vermilion). Mahogany Rocket **story flags** are not duplicated on map load when the define is on — `tools/patch_scr_seq_t28_rocket.py` removes the old Mahogany frame trigger. **Kanto Fly map** uses `SavePokegear.mapUnlockLevel`, not `gameClear` — see [Fly map](#fly-map--kanto-destinations).
 
 ### SS Aqua (Olivine ↔ Vermilion)
 
@@ -1303,15 +1303,15 @@ Water walkability is **`land_data.narc`** (`a/0/6/5`), not scr_seq. hg-engine re
 |------|-------------|
 | Map header | `MAP_T28` = **87** |
 | scr_seq member | **930** — patched via `tools/patch_scr_seq_t28_rocket.py` |
-| scr_seq init header | **703** — OnLoad → scriptId **6** (slot **5**) |
+| scr_seq init header | **703** — vanilla frame trigger for script ID **6** (slot **5**) |
 | zone_event member | **084** |
 | Scene var | `VAR_SCENE_ROCKET_TAKEOVER` (`0x4077`) → **5** (post-clear) |
 
-Vanilla OnLoad (`scr_seq_T28_005`) **starts** the takeover (`VAR_SCENE_ROCKET_TAKEOVER = 2`, sets rocket flags). **`tools/patch_scr_seq_t28_rocket.py`** replaces the first bytes at OnLoad entry (**38**) with `call` → appended patch blob (preserves overlapping script layout — **do not** rebuild the offset table).
+Vanilla OnLoad (`scr_seq_T28_005`) **starts** the takeover (`VAR_SCENE_ROCKET_TAKEOVER = 2`, sets rocket flags). **`tools/patch_scr_seq_t28_rocket.py`** ends that entry (**38**) immediately in open-world mode and clears the frame trigger (preserves overlapping script layout — **do not** rebuild the offset table).
 
-**Flags set:** hide rocket town NPCs (439–444), shady salesman (498), Lance in shop (504), Route 43 gate rockets (506); restore normal shopkeeper (`clearflag` 487), gate guard (`clearflag` 507); hide hideout interior NPCs if entered. **`clearflag FLAG_ROCKET_TAKEOVER_ACTIVE`** (2459), **`clearflag FLAG_UNK_0C5`** (197), **`setflag FLAG_BEAT_RADIO_TOWER_ROCKETS`** (198), **`setflag FLAG_ROCKET_HIDEOUT_CLEARED`** (202, Route 43 toll). With **`OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS`**, the same flag/var block runs at **Mom intro** (`openworld_story_skip_flags.inc`); Mahogany OnLoad patch is **`hide_person` only** (`scr_seq_t28_005_onload.s`).
+**Flags set:** hide rocket town NPCs (439–444), shady salesman (498), Lance in shop (504), Route 43 gate rockets (506); restore normal shopkeeper (`clearflag` 487), gate guard (`clearflag` 507); hide hideout interior NPCs if entered. **`clearflag FLAG_ROCKET_TAKEOVER_ACTIVE`** (2459), **`clearflag FLAG_UNK_0C5`** (197), **`setflag FLAG_BEAT_RADIO_TOWER_ROCKETS`** (198), **`setflag FLAG_ROCKET_HIDEOUT_CLEARED`** (202, Route 43 toll). With **`OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS`**, the same flag/var block runs at **Mom intro** (`openworld_story_skip_flags.inc`); Mahogany no longer schedules the Rocket scene.
 
-**Gym blocker:** hide flag **439** on obj1. **East exit:** remove middleman obj0 `(540,175)` from zone_event **084** *and* matrix duplicate **043** (script 65535 — visible from Route 44); remove exit coord script 2; remove bigman obj2 `(523,184)`. **Route 44:** remove all three junction NPCs from **046** (incl. sprite 325 blocker) plus matrix duplicates in **090**. OnLoad sets `VAR_UNK_407A=1`, flags **505/517**, `hide_person 0/2`.
+**Gym blocker:** hide flag **439** on obj1. **East exit:** remove middleman obj0 `(540,175)` from zone_event **084** *and* matrix duplicate **043** (script 65535 — visible from Route 44); remove exit coord script 2; remove bigman obj2 `(523,184)`. **Route 44:** remove all three junction NPCs from **046** (incl. sprite 325 blocker) plus matrix duplicates in **090**.
 
 **Build note:** `tools/extract_scr_seq_vanilla.py` seeds `build/a012` from `rom.nds` every scr_seq rebuild. Do not extract scr_seq from `base/root` after a bad build — member files can get shuffled/corrupted.
 
@@ -1320,10 +1320,12 @@ Vanilla OnLoad (`scr_seq_T28_005`) **starts** the takeover (`VAR_SCENE_ROCKET_TA
 | File | Role |
 |------|------|
 | `armips/scr_seq/scr_seq_t28_005_patch.s` | OnLoad replacement bytecode |
-| `tools/patch_scr_seq_t28_rocket.py` | Append patch; `call` from OnLoad entry **38** (keep slot 0 @ **101**) |
+| `tools/patch_scr_seq_t28_rocket.py` | Clear header **703** and end entry **38** in open-world mode (keep slot 0 @ **101**) |
 | `tools/patch_zone_event_t28_rocket.py` | zone_event **084** (town) + **043** (outdoor matrix) |
 | `tools/patch_zone_event_r44_rocket.py` | zone_event **046** (Route 44) + **090** (outdoor matrix) |
 | `narcs.mk` | Hook after scr_seq / zone_event extract |
+
+**KB-9 / KB-23 regression:** Header **684** in Olivine and header **703** in Mahogany both scheduled the old Rocket scene every frame while **0x4134 = 4**. The skipped scenes left that value unchanged, so script scheduling could starve field input. Remove both frame conditions. Olivine keeps its transition initializer and the separate **0x40A5** Baoba-skip condition.
 
 **Test checklist:** load Mahogany (new + existing save) → no rocket grunts, gym enterable, shop normal, Route 44 reachable, Lake of Rage red Gyarados still present.
 

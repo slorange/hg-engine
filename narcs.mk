@@ -733,6 +733,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_route34_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_ilex_kimono.py
 $(SCR_SEQ_NARC): scripts/build/patch_ecruteak_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_olivine_story.py
+$(SCR_SEQ_NARC): tools/patch_scr_seq_t28_rocket.py
 $(SCR_SEQ_NARC): scripts/build/patch_cianwood_rewards.py tools/patch_scr_seq_t24_ferry.py
 $(SCR_SEQ_NARC): scripts/build/patch_route42_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lake_of_rage_story.py
