@@ -18,6 +18,35 @@ u32 Summary_ReadMovePower(u32 move, u32 attribute)
     return ReadMoveAttribute(move, attribute);
 }
 
+u32 ReadPokemonMoveType(u32 move, u32 attribute, struct BoxPokemon *mon)
+{
+    if (move != MOVE_HIDDEN_POWER) {
+        return ReadMoveAttribute(move, attribute);
+    }
+
+    u32 type = GetBoxMonData(mon, MON_DATA_HIDDEN_POWER_TYPE, NULL);
+    if (type >= TYPE_FIGHTING && type <= TYPE_DARK) {
+        return type;
+    }
+
+    u32 ivs = GetBoxMonData(mon, MON_DATA_IVS_WORD, NULL);
+    u32 parity = 0;
+    for (u32 stat = 0; stat < 6; stat++) {
+        parity |= ((ivs >> (5 * stat)) & 1) << stat;
+    }
+    type = parity * 15 / 63 + 1;
+    return type >= TYPE_MYSTERY ? type + 1 : type;
+}
+
+u32 Summary_ReadMoveType(u32 move, u32 attribute, struct SummaryState *summary)
+{
+    if (move == MOVE_HIDDEN_POWER) {
+        return ReadPokemonMoveType(move, attribute, Summary_GetPokemonData(summary));
+    }
+
+    return ReadMoveAttribute(move, attribute);
+}
+
 void Summary_ShowPokemonTypeIcon(void *icon, BOOL visible, const struct SummaryState *summary)
 {
     // Type index 18 selects a contest icon in the native summary graphics.

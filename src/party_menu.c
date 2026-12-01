@@ -3,6 +3,7 @@
 #include "../include/bag.h"
 #include "../include/battle.h"
 #include "../include/config.h"
+#include "../include/constants/buttons.h"
 #include "../include/constants/file.h"
 #include "../include/constants/item.h"
 #include "../include/constants/moves.h"
@@ -11,6 +12,7 @@
 #include "../include/overlay.h"
 #include "../include/pokemon.h"
 #include "../include/evolution_overlay.h"
+#include "../include/system.h"
 #include "../include/types.h"
 #include "../include/window.h"
 
@@ -166,12 +168,33 @@ int PartyMenu_ItemUseFunc_LevelUpLearnMovesLoop_Case6(struct PartyMenu *wk)
 int PartyMenu_ItemUseFunc_ReuseItem(struct PartyMenu *wk)
 {
     wk->args->selectedAction = 0;
-    if (GetItemData(wk->args->itemId, ITEM_PARAM_EVOLUTION, HEAP_ID_PARTY_MENU) == 0 && Bag_HasItem(wk->args->bag, wk->args->itemId, 1, HEAP_ID_PARTY_MENU)) {
+    u16 item = wk->args->itemId;
+    if (!IS_ITEM_ARCEUS_PLATE(item)
+        && GetItemData(item, ITEM_PARAM_EVOLUTION, HEAP_ID_PARTY_MENU) == 0
+        && Bag_HasItem(wk->args->bag, item, 1, HEAP_ID_PARTY_MENU)) {
         ClearFrameAndWindow2(&wk->windows[34], TRUE);
         PartyMenu_PrintMessageOnWindow32(wk, 33, TRUE); // message index in 300.txt
         return 0x4;
     }
     return 0x20;
+}
+
+int LONG_CALL PartyMenu_WaitForItemResult(struct PartyMenu *menu)
+{
+    if (!(gSystem.newKeys & PAD_BUTTON_A)) {
+        return PARTY_MENU_STATE_ITEM_USE_CB;
+    }
+    return PartyMenu_ItemUseFunc_WaitTextPrinterThenExit(menu);
+}
+
+u8 PartyMenu_AbilityResultIsActive(u8 printerId, const struct PartyMenu *menu)
+{
+    if (TextPrinterCheckActive(printerId)) {
+        return TRUE;
+    }
+
+    u16 item = menu->args->itemId;
+    return (item == ITEM_ABILITY_CAPSULE || item == ITEM_ABILITY_PATCH) && !(gSystem.newKeys & PAD_BUTTON_A);
 }
 
 void PartyMenu_LearnMoveToSlot(struct PartyMenu *partyMenu, struct PartyPokemon *mon, int moveIdx)

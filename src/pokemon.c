@@ -503,6 +503,10 @@ BOOL SetBoxMonData_EditedCases(struct BoxMonSubstructs *blocks, u32 field, void 
     PokemonDataBlockC *blockC UNUSED = blocks->blockC;
     PokemonDataBlockD *blockD = blocks->blockD;
     switch (field) {
+    case MON_DATA_HIDDEN_POWER_TYPE:
+        blockA->hiddenPowerType = *(const u8 *)data;
+        ret = TRUE;
+        break;
     case MON_DATA_ABILITY: {
         u16 ability = *((u16 *)data);
         blockA->ability = ability & 0xFF;
@@ -555,6 +559,10 @@ u32 GetBoxMonData_EditedCases(struct BoxMonSubstructs *blocks, u32 field, void *
 
     *retBool = FALSE;
     switch (field) {
+    case MON_DATA_HIDDEN_POWER_TYPE:
+        ret = blockA->hiddenPowerType;
+        *retBool = TRUE;
+        break;
     case MON_DATA_ABILITY: {
 #ifdef DEBUG_BOXMONDATA_EDITED_CASES
         debug_printf("Ability returned: %d\n", (blockA->abilityMSB << 8) | (blockA->ability));
@@ -590,6 +598,17 @@ u32 GetBoxMonData_EditedCases(struct BoxMonSubstructs *blocks, u32 field, void *
     // debug_printf("Modified GetBoxMonData called...\n    blocks %08X,\n    field %d,\n    data %08X,\n    retBool %08X\n", blocks, field, data, retBool);
 #endif
     return ret;
+}
+
+void LONG_CALL Field_ReadHiddenPowerParamsByIVs(struct PartyPokemon *mon, u32 *power, u32 *type);
+
+void Field_ReadHiddenPowerParams(struct PartyPokemon *mon, u32 *power, u32 *type)
+{
+    Field_ReadHiddenPowerParamsByIVs(mon, power, type);
+    u32 override = GetBoxMonData(&mon->box, MON_DATA_HIDDEN_POWER_TYPE, NULL);
+    if (type != NULL && override >= TYPE_FIGHTING && override <= TYPE_DARK) {
+        *type = override;
+    }
 }
 
 /**

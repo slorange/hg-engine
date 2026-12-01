@@ -68,11 +68,9 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ### Remaining rival events
 
 - Cherrygrove City - Silver is hidden by the intro. Restore the encounter and update the dialogue.
-- Azalea Town - The town script skips Silver's battle. Restore the encounter with an independent trigger and update the dialogue.
-- Victory Road, Dragon's Den, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
+- Victory Road, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
 - Mt. Moon - Verify the encounter and dialogue.
 - Route 22 – Giovanni event - The intro sets the hide flag for Silver's appearance.
-- Kanto encounters - Add additional encounters in Kanto.
 
 ### Services and items
 
@@ -81,11 +79,11 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ### HM and progression teaching
 
-
 - Rock Climb – Professor Oak in Pallet Town - Remove HM reward script.
 
 
 ## Needs Design Decision
+
 - **Apricorn regrowth clock** - Whether or not to tie tree regrowth to the accelerated clock
 - **Safari Zone**
 - **Rival Kanto Encounter locations**

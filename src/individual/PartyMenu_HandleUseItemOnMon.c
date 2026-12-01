@@ -66,7 +66,27 @@ u16 NatureToMintItem[] = {
 
 int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(struct PartyMenu *partyMenu)
 {
-    struct ItemData *itemData = LoadItemDataOrGfx(partyMenu->args->itemId, 0, HEAP_ID_PARTY_MENU);
+    u16 item = partyMenu->args->itemId;
+    if (IS_ITEM_ARCEUS_PLATE(item)) {
+        // Match the order of the original plate item IDs.
+        static const u8 plateTypes[] = {
+            TYPE_FIRE, TYPE_WATER, TYPE_ELECTRIC, TYPE_GRASS, TYPE_ICE,
+            TYPE_FIGHTING, TYPE_POISON, TYPE_GROUND, TYPE_FLYING, TYPE_PSYCHIC,
+            TYPE_BUG, TYPE_ROCK, TYPE_GHOST, TYPE_DRAGON, TYPE_DARK, TYPE_STEEL,
+        };
+        struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+        int message = 102; // It won't have any effect.
+        if (!GetMonData(mon, MON_DATA_IS_EGG, NULL)) {
+            u8 type = item == ITEM_PIXIE_PLATE ? TYPE_FAIRY : plateTypes[item - ITEM_FLAME_PLATE];
+            SetBoxMonData(&mon->box, MON_DATA_HIDDEN_POWER_TYPE, &type);
+            message = 226 + type; // Fighting starts at message 227.
+        }
+        PartyMenu_PrintMessageOnWindow34(partyMenu, message, TRUE);
+        partyMenu->itemUseCallback = PartyMenu_WaitForItemResult;
+        return PARTY_MENU_STATE_ITEM_USE_CB;
+    }
+
+    struct ItemData *itemData = LoadItemDataOrGfx(item, 0, HEAP_ID_PARTY_MENU);
 
     if (partyMenu->args->itemId == ITEM_ROTOM_CATALOG && CanUseRotomCatalog(Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex))) {
         PartyMenu_ShowRotomCatalogList(partyMenu);
@@ -104,7 +124,7 @@ int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(stru
     } else {
         PartyMenu_PrintMessageOnWindow34(partyMenu, 102, TRUE);
         partyMenu->partyMonIndex = 8;
-        partyMenu->itemUseCallback = PartyMenu_ItemUseFunc_WaitTextPrinterThenExit;
+        partyMenu->itemUseCallback = PartyMenu_WaitForItemResult;
     }
     sys_FreeMemoryEz(itemData);
     return PARTY_MENU_STATE_ITEM_USE_CB;

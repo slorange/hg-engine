@@ -375,7 +375,7 @@ void ItemMenuUseFunc_DNASplicers(struct ItemMenuUseData *data, const struct Item
 BOOL ItemFieldUseFunc_DNASplicers(struct ItemFieldUseData *data);
 void *_CreateDNASplicersWork(FieldSystem *fieldSystem);
 void ItemMenuUseFunc_AbilityCapsule(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
-void ItemMenuUseFunc_Mint(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
+void ItemMenuUseFunc_SelectPartyMon(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_Nectar(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 
@@ -384,7 +384,7 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { NULL, NULL, NULL },
     { NULL, NULL, NULL },
     { ItemMenuUseFunc_AbilityCapsule, NULL, NULL },
-    { ItemMenuUseFunc_Mint, NULL, NULL },
+    { ItemMenuUseFunc_SelectPartyMon, NULL, NULL },
     { NULL, NULL, NULL },
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
 };
@@ -663,7 +663,7 @@ void ItemMenuUseFunc_AbilityCapsule(struct ItemMenuUseData *data, const struct I
     sub_0203C8F0(env, 0x0203CA9C | 1);
 }
 
-void ItemMenuUseFunc_Mint(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
+void ItemMenuUseFunc_SelectPartyMon(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
 {
     FieldSystem *fieldSystem = data->taskManager->fieldSystem; // TaskManager_GetFieldSystem(data->taskManager);
     struct BagViewAppWork *env = data->taskManager->env; // TaskManager_GetEnvironment(data->taskManager);

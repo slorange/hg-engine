@@ -777,3 +777,46 @@ ldr r0, =0x0224DB3C | 1 // Immediately after the switch case. No registers are i
 bx r0
 
 .pool
+
+// The move bitmap routine saves r3 for stack alignment. Use that slot to keep
+// the battler argument after the routine reuses r5 for its move data.
+.global BattleMenu_SaveMoveBattler_hook
+.thumb_func
+BattleMenu_SaveMoveBattler_hook:
+    str r5, [sp, #0x50]
+    ldr r3, =BattleWorkFightMsgGet
+    bx r3
+
+.global BattleMenu_RefreshMoveType_hook
+.thumb_func
+BattleMenu_RefreshMoveType_hook:
+    cmp r0, r1
+    bne 1f
+    // Hidden Power can change type even when the move ID matches the cache.
+    cmp r0, #237
+    beq 1f
+    ldr r3, =0x02268911
+    bx r3
+1:
+    bx lr
+
+.global BattleMenu_ReadMoveTypeBitmap_hook
+.thumb_func
+BattleMenu_ReadMoveTypeBitmap_hook:
+    ldr r3, [sp, #0x50]
+    movs r2, r7
+    push {r4, lr}
+    bl BattleMenu_ReadMoveType
+    pop {r4, pc}
+
+.global BattleMenu_ReadMoveTypeSprite_hook
+.thumb_func
+BattleMenu_ReadMoveTypeSprite_hook:
+    movs r2, r5
+    ldr r3, =0x68A
+    ldrb r3, [r2, r3] // battler selected by BGCallback_Waza
+    push {r4, lr}
+    bl BattleMenu_ReadMoveType
+    pop {r4, pc}
+
+.pool

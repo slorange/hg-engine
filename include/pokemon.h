@@ -229,7 +229,8 @@ typedef struct {
     /* 0x02 */ u16 heldItem;
     /* 0x04 */ u32 otID; // low 16: visible; high 16: secret
     /* 0x08 */ u32 exp : 21; // low 21 are all that is used!
-    u32 unused : 10;
+    u32 hiddenPowerType : 5; // zero uses the original IV-based type
+    u32 unused : 5;
     u32 abilityMSB : 1; // msb of previous experience field is the exp
     /* 0x0C */ u8 friendship;
     /* 0x0D */ u8 ability; // taking a bit from exp
@@ -554,6 +555,7 @@ enum {
     MON_DATA_SHINY_LEAF_E,
     MON_DATA_SHINY_LEAF_CROWN,
     MON_DATA_MOOD,
+    MON_DATA_HIDDEN_POWER_TYPE,
     MON_DATA_END
 };
 

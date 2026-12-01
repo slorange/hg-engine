@@ -229,6 +229,7 @@ arm9 GiveMon 020541DC 5
 
 arm9 ScrCmd_GiveEgg 0204D248 1
 0001 ScrCmd_GiveTogepiEgg 022020CC 1
+0001 Field_ReadHiddenPowerParams 02201688 bl
 
 #ifdef GYM_BADGE_COUNT_FIELD_REWARDS
 arm9 ScrCmd_EnableBadge 0204E6E8 1
@@ -257,6 +258,7 @@ arm9 ArceusBoxPokemonFormeChange 08071BD0 3
 
 #use item attribute change
 0094 UseItemMonAttrLoadDiffMessage_hook 021E5A6A 1
+0094 PartyMenu_AbilityResultIsActive_hook 021E5AB6 bl
 0094 LoadIconChangeAnim_hook 021E5980 0
 0094 _EmitParticles 021E5BA0 1
 
@@ -409,6 +411,9 @@ arm9 GrabCryNumSpeciesForm 02006A0C 2
 # code from LheaRachel on github based on code from Bubble791 now on heartgold
 arm9 Summary_IVEV 02088B60 1
 arm9 Summary_Entry_Hook 0208D2C4 1
+arm9 Summary_ReadMoveType_R5 0208B578 bl
+arm9 Summary_ReadMoveType_R5 0208B646 bl
+arm9 Summary_ReadMoveType_R5 0208B69C bl
 arm9 Summary_ReadMovePower 0208D9F4 bl
 0015 Summary_ReadMovePower 021FE776 bl
 arm9 UnownRoamer_UpdateLocation 02067AD6 bl
@@ -566,6 +571,11 @@ arm9 GF_AssertFail 0202551C 0
 0010 ai_switch_ban_for_bind_hook 022203B4 2
 
 0012 GetDynamicMoveType 02258688 4
+0012 BattleMenu_SaveMoveBattler_hook 02268868 bl
+0012 BattleMenu_RefreshMoveType_hook 022688CE bl
+0012 BattleMenu_ReadMoveTypeBitmap_hook 022688D8 bl
+0012 BattleMenu_ReadMoveTypeSprite_hook 02268B2C bl
+0008 BattleParty_ReadMoveType_hook 0221D3E8 bl
 
 0012 StruggleCheck 022517EC
 0012 ov12_02251A28 02251A28

@@ -225,3 +225,20 @@ Lawn Mower
 Light Bulb
 Microwave Oven
 Washing Machine
+Hidden Power is now Fighting-type!
+Hidden Power is now Flying-type!
+Hidden Power is now Poison-type!
+Hidden Power is now Ground-type!
+Hidden Power is now Rock-type!
+Hidden Power is now Bug-type!
+Hidden Power is now Ghost-type!
+Hidden Power is now Steel-type!
+Hidden Power is now Fairy-type!
+Hidden Power is now Fire-type!
+Hidden Power is now Water-type!
+Hidden Power is now Grass-type!
+Hidden Power is now Electric-type!
+Hidden Power is now Psychic-type!
+Hidden Power is now Ice-type!
+Hidden Power is now Dragon-type!
+Hidden Power is now Dark-type!

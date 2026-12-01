@@ -3396,6 +3396,10 @@ int LONG_CALL GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct 
         }
         break;
     case MOVE_HIDDEN_POWER:
+        type = mon != NULL ? GetBoxMonData(&mon->box, MON_DATA_HIDDEN_POWER_TYPE, NULL) : 0;
+        if (type >= TYPE_FIGHTING && type <= TYPE_DARK) {
+            break;
+        }
         type = (ctx->battlemon[battlerId].hp_iv & 1) | ((ctx->battlemon[battlerId].atk_iv & 1) << 1) | ((ctx->battlemon[battlerId].def_iv & 1) << 2) | ((ctx->battlemon[battlerId].spe_iv & 1) << 3) | ((ctx->battlemon[battlerId].spatk_iv & 1) << 4) | ((ctx->battlemon[battlerId].spdef_iv & 1) << 5);
 
         type = (type * 15 / 63) + 1;

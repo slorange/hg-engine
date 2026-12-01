@@ -434,6 +434,7 @@ void LONG_CALL PartyMenu_PrintMessageOnWindow32(struct PartyMenu *partyMenu, int
 u16 LONG_CALL PartyMenu_GetCurrentMapSec(struct PartyMenu *partyMenu);
 BOOL LONG_CALL ShouldTakeMachineMoveItem(u16 itemId);
 int LONG_CALL PartyMenu_ItemUseFunc_WaitTextPrinterThenExit(struct PartyMenu *partyMenu);
+int LONG_CALL PartyMenu_WaitForItemResult(struct PartyMenu *partyMenu);
 void LONG_CALL PartyMenu_SetItemUseFuncFromBagSelection(struct PartyMenu *partyMenu);
 void LONG_CALL PartyMenu_PrintMessageOnWindow34(struct PartyMenu *partyMenu, int msgId, BOOL drawFrame);
 void LONG_CALL PartyMenu_SelectMoveForPpRestoreOrPpUp(struct PartyMenu *partyMenu, BOOL isPpRestore);

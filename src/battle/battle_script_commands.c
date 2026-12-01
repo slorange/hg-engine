@@ -593,8 +593,13 @@ BOOL BattleScriptCommandHandler(void *bw, struct BattleStruct *sp)
 
         if (command < START_OF_NEW_BTL_SCR_CMDS) {
             ret = BattleScriptCmdTable[command](bw, sp);
-            // CalcHiddenPowerParams still supplies the native IV-based type.
             if (command == BATTLE_CMD_CALC_HIDDEN_POWER_PARAMS) {
+                int attacker = sp->attack_client;
+                struct PartyPokemon *mon = Battle_GetClientPartyMon(bw, attacker, sp->sel_mons_no[attacker]);
+                u32 type = GetBoxMonData(&mon->box, MON_DATA_HIDDEN_POWER_TYPE, NULL);
+                if (type >= TYPE_FIGHTING && type <= TYPE_DARK) {
+                    sp->move_type = type;
+                }
                 sp->damage_power = Pokedex_HiddenPowerBasePower(BattleWorkZukanWorkGet(bw));
             }
         } else {

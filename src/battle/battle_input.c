@@ -24,6 +24,16 @@ u32 GrabCancelXValue(void);
 void SwapOutBottomScreen(struct BI_PARAM *bip);
 
 void LONG_CALL BGCallback_Waza(struct BI_PARAM *bip, int select_bg, int force_put);
+u32 LONG_CALL ReadMoveAttribute(u32 move, u32 attribute);
+
+u32 BattleMenu_ReadMoveType(u32 move, u32 attribute, const struct BI_PARAM *menu, u32 battler)
+{
+    if (move == MOVE_HIDDEN_POWER && battler < CLIENT_MAX) {
+        return GetDynamicMoveType(menu->bw, menu->bw->sp, battler, move);
+    }
+
+    return ReadMoveAttribute(move, attribute);
+}
 
 // new battle structure with a few overlay 12 global things that can be accessed.
 struct newBattleStruct __attribute__((section(".data"))) newBS = { 0 };

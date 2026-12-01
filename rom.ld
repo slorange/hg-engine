@@ -526,6 +526,7 @@ ServerMoveAIInit = 0x0224E384 | 1;
 BattleSystem_GetBattleMon = 0x0224E4FC | 1;
 DumpMoveTableData = 0x02073300 | 1;
 ReadMoveAttribute = 0x02073314 | 1;
+Field_ReadHiddenPowerParamsByIVs = 0x022016A0 | 1;
 
 GF_ExpHeap_FndGetTotalFreeSize = 0x0201ABEC | 1;
 

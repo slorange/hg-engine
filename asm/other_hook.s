@@ -294,6 +294,15 @@ bx r1
 
 
 // basically we are looking to expand the capability of the original system
+// The form-change sequence keeps the party menu in r5.
+.global PartyMenu_AbilityResultIsActive_hook
+.thumb_func
+PartyMenu_AbilityResultIsActive_hook:
+    push {r4, lr}
+    movs r1, r5
+    bl PartyMenu_AbilityResultIsActive
+    pop {r4, pc}
+
 .global LoadIconChangeAnim_hook
 LoadIconChangeAnim_hook:
 mov r0, r4 // IconFormChangeData pointer
