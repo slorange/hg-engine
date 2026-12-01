@@ -354,7 +354,7 @@ Proposed locations
 - **Splash** — Red Gyarados (done)
 - **Icicle** — Ice Path or Seafoam (done)
 - **Draco** — Dragon's Den quiz reward (done)
-- **Dread** — Dark Cave
+- **Dread** — the Black Glasses man on the Route 45 side of Dark Cave
 - **Mind** — Whirl Islands or Copycat quest
 - **Spooky** — Lavender Town
 - **Zap** — Power Plant

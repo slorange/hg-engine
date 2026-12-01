@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Azalea Town (zone_event 071): remove Slowpoke Well entrance blocker (obj 0 @ 434,461).
-
-Open-world rocket skip sets FLAG_UNK_19F at Mom but obj 0 stays visible/collidable; drop the object.
-"""
+"""Update Azalea's rival trigger and remove the well's Rocket story objects."""
 
 from __future__ import annotations
 
@@ -16,6 +13,7 @@ CONFIG = ROOT / "include/config.h"
 MEMBER = "071"
 # obj_id, script, world x, world z (well entrance — DSPRE map 34 local ~18,13)
 WELL_ENTRANCE_BLOCKER = (0, 1, 434, 461)
+AZALEA_RIVAL_STATE = 0x415D
 
 
 def openworld_enabled() -> bool:
@@ -84,14 +82,14 @@ def rebuild(bgs: bytes, objects: list[bytes], warps: bytes, coords: list[list[in
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
-        print(f"usage: {argv[0]} <build/a032/2_{MEMBER}>", file=sys.stderr)
+    if len(argv) != 3:
+        print(f"usage: {argv[0]} <build/a032/2_{MEMBER}> <build/a032/2_170>", file=sys.stderr)
         return 1
 
     if not openworld_enabled():
         return 0
 
-    target = Path(argv[1])
+    target, well = map(Path, argv[1:])
     if not target.is_file():
         print(f"missing {target}", file=sys.stderr)
         return 1
@@ -116,9 +114,23 @@ def main(argv: list[str]) -> int:
     if not removed:
         raise ValueError(f"{target}: well entrance obj 0 @ (434,461) not found")
 
+    rival = [3, 395, 462, 1, 5, 0, 1, 0x4075]
+    coords[coords.index(rival)] = [*rival[:6], 0, AZALEA_RIVAL_STATE]
     data[:] = rebuild(bgs, new_objects, warps, coords)
+    removed_entrance = len(objects) - len(new_objects)
+
+    bgs, objects, warps, coords = parse_zone_event(well.read_bytes())
+    slowpoke = {(5, 414, 469, 2), (6, 414, 469, 1)}
+    kept = []
+    for obj in objects:
+        obj_id, sprite, _, _, flag, script, *_ = object_fields(obj)
+        if (obj_id, sprite, flag, script) not in slowpoke:
+            kept.append(obj)
+    if len(objects) - len(kept) != len(slowpoke):
+        raise ValueError(f"{well}: expected both scripted Slowpoke")
+    well.write_bytes(rebuild(bgs, kept, warps, coords))
     target.write_bytes(data)
-    print(f"patched Azalea zone_event in {target} ({len(objects)} -> {len(new_objects)} objects)")
+    print(f"Removed {removed_entrance} entrance blocker and {len(slowpoke)} scripted Slowpoke")
     return 0
 
 

@@ -95,6 +95,8 @@ Symptom list: [TODO.md § Known bugs](TODO.md#known-bugs). Implementation detail
 
 **Partial work:** `openworld_story_skip_flags.inc`, `tools/patch_scr_seq_t23_azalea.py` (scr_seq member **866**), `tools/patch_zone_event_t23_azalea.py` (zone_event **071** — remove well entrance obj **0** @ **434,461**).
 
+**Azalea rival and well actors:** The restored west-exit battle uses the original coordinate strip in zone_event **071**, now keyed to **0x415D** so saves that already skipped the vanilla trigger can still fight Silver. The original battle script skips the write to **0x4099** that would arm Farfetch’d in Ilex Forest. Slowpoke Well B1F removes objects **5–6** from zone_event **170**.
+
 ### KB-6 — Seated Mom dialogue after intro
 
 **Symptom:** after open-world intro, talking to seated Mom shows garbled dialogue or wrong menus (vanilla Elm-fetch flow).
@@ -755,7 +757,9 @@ Vanilla Violet Gym uses **six scr_seq slots**, not just the leader. Open-world p
 
 **Dragon’s Den:** `scripts/build/patch_blackthorn_story.py` runs after the Blackthorn ferry script patch because that patch reseeds member **941**. Blackthorn’s map initializer checks the **Rising Badge** and selects the blocking or side-position guard (flags **514/515**). The shrine uses script **112**, event **259**, and text **130**. The quiz retains its original questions. Flag **234** records completion and permits a reward retry if the Bag is full. Flag **1357** tracks the Draco Plate grant.
 
-**Silver’s Den double battle:** Script **111**, event **239**, and text **129**. The Den’s initializer and coordinate trigger use **0x415E** for this encounter. The initializer recognizes the old completed state (**0x40FC = 2**) for existing saves. The Den writes both states after a win. Mt. Moon can still write the old variable without rearming the Den battle. Clair’s photo starts at message **29** after skipping the phone branch.
+**Silver’s Den double battle:** Script **111**, event **239**, and text **129**. The Den’s initializer and coordinate trigger use **0x415E** for this encounter. Both paths check the Hall of Fame flag **2404** before allowing the battle. The initializer recognizes the old completed state (**0x40FC = 2**) for existing saves. The Den writes both states after a win. Mt. Moon can still write the old variable without rearming the Den battle. Clair’s photo starts at message **29** after skipping the phone branch.
+
+**Silver’s name:** Open-world mode skips the naming prompt. `CenterHub_LoadMap` writes Silver to the shared rival-name field in `SAVE_MISC_DATA` before loading field events. This applies on existing saves as well as on new games, and keeps the standard name buffers used in dialogue.
 
 ### Pewter Gym — Brock + Gym TM choice pool (prototype)
 

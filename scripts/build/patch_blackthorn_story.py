@@ -10,6 +10,7 @@ from tools.append_scr_seq_script import script_offset
 from tools.patch_zone_event_r32_badge import object_fields, parse_zone_event
 
 DEN_BATTLE_STATE = 0x415E
+FLAG_GAME_CLEAR = 2404
 
 
 def jump(source: int, target: int) -> bytes:
@@ -61,16 +62,31 @@ def patch_den(path: Path) -> None:
     data.extend(words(41, DEN_BATTLE_STATE, 2, 41, 0x40FC, 2))
     data.extend(jump(len(data), finish + 6))
 
-    entry = len(data)
     prepare_battle = words(41, DEN_BATTLE_STATE, 1, 31, 736)
-    legacy_check = words(17, 0x40FC, 2) + if_equal(len(prepare_battle) + 6)
-    data.extend(words(17, DEN_BATTLE_STATE, 2) + if_equal(len(legacy_check) + len(prepare_battle) + 6))
+    wait_for_champion = words(41, DEN_BATTLE_STATE, 0, 30, 736)
+    champion_check = words(32, FLAG_GAME_CLEAR) + if_equal(len(wait_for_champion) + 6)
+    pending = len(champion_check) + len(wait_for_champion) + 6 + len(prepare_battle) + 6
+    legacy_check = words(17, 0x40FC, 2) + if_equal(pending)
+    entry = len(data)
+    data.extend(words(17, DEN_BATTLE_STATE, 2) + if_equal(len(legacy_check) + pending))
     data.extend(legacy_check)
+    data.extend(champion_check)
+    data.extend(wait_for_champion)
+    data.extend(jump(len(data), load))
     data.extend(prepare_battle)
     data.extend(jump(len(data), load))
     data.extend(words(41, DEN_BATTLE_STATE, 2, 30, 736))
     data.extend(jump(len(data), load))
     redirect_entry(data, 2, entry)
+
+    # A save can already have the coordinate trigger armed from an earlier build.
+    battle = script_offset(data, 4)
+    if data[battle:battle + 4] != words(609, 96):
+        raise ValueError("Unexpected Dragon's Den battle entry")
+    redirect_entry(data, 4, len(data))
+    blocked = words(41, DEN_BATTLE_STATE, 0, 2)
+    data.extend(words(32, FLAG_GAME_CLEAR) + if_equal(len(blocked)) + blocked)
+    data.extend(jump(len(data), battle))
 
     # Keep Clair's photo interaction and skip the Pokégear registration branch.
     phone = script_offset(data, 3) + 8

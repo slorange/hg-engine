@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skip Azalea's rival battle and Kurt's welcome scene in open-world mode."""
+"""Keep Azalea's rival battle and skip Kurt's welcome scene in open-world mode."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ WELL_GUARD_SETFLAG_OFFSET = 83
 
 SETFLAG_415 = struct.pack("<HH", 30, 415)
 CLEARFLAG_415 = struct.pack("<HH", 31, 415)
+AZALEA_RIVAL_STATE = 0x415D
 
 
 def openworld_enabled() -> bool:
@@ -29,6 +30,20 @@ def patch_entry(data: bytearray, slot: int, prefix: str, replacement: bytes) -> 
     if data[start:start + len(expected)] != expected:
         raise ValueError(f"Unexpected Azalea script opening for slot {slot}")
     data[start:start + len(replacement)] = replacement
+
+
+def patch_rival(data: bytearray) -> None:
+    start = script_offset(data, 2)
+    end = script_offset(data, 3)
+    # Skip the write that activates the Farfetch'd puzzle.
+    puzzle = data.index(bytes.fromhex("29 00 99 40 01 00"), start, end)
+    struct.pack_into("<Hi", data, puzzle, 22, 0)
+    # Keep the town's original completion state and record the independent battle win.
+    town_complete = bytes.fromhex("29 00 75 40 02 00")
+    win = data.index(town_complete, start, end)
+    struct.pack_into("<Hi", data, win, 22, len(data) - win - 6)
+    data.extend(town_complete + struct.pack("<3H", 41, AZALEA_RIVAL_STATE, 1))
+    data.extend(struct.pack("<Hi", 22, win - len(data)))
 
 
 def main(argv: list[str]) -> int:
@@ -47,8 +62,7 @@ def main(argv: list[str]) -> int:
         raise ValueError(f"{town_path}: expected setflag 415 @ {WELL_GUARD_SETFLAG_OFFSET}, got {got}")
 
     data[WELL_GUARD_SETFLAG_OFFSET : WELL_GUARD_SETFLAG_OFFSET + 4] = CLEARFLAG_415
-    # Advance only the town scene. The rival's original script also arms puzzle sticks.
-    patch_entry(data, 2, "61 02 60 00 54 00", struct.pack("<4H", 41, 0x4075, 2, 2))
+    patch_rival(data)
     # Mark the welcome scene complete and give Kurt only his retired-crafter line.
     patch_entry(house, 5, "61 02 60 00 29 00 80 40", struct.pack("<4H", 41, 0x4080, 4, 2))
     retired_dialogue = bytes.fromhex("49 00 dc 05 60 00 68 00 2d 00 03 32 00 35 00 61 00 02 00")
@@ -65,7 +79,7 @@ def main(argv: list[str]) -> int:
 
     town_path.write_bytes(data)
     house_path.write_bytes(house)
-    print("Skipped Azalea's rival fight and Kurt's house cutscene")
+    print("Restored Azalea's rival battle without the Farfetch'd puzzle and skipped Kurt's house cutscene")
     return 0
 
 

@@ -137,6 +137,15 @@ extern void LONG_CALL CenterHub_InitMapEvents(FieldSystem *fieldSystem, u32 map)
 // warp bookkeeping. Redirect before loading the destination map's events.
 void CenterHub_LoadMap(FieldSystem *fieldSystem, Location *destination)
 {
+#ifdef OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS
+    // The open-world intro skips the naming prompt. Use the same name on new and existing saves.
+    static const u16 silverName[8] = {0x013D, 0x014D, 0x0150, 0x015A, 0x0149, 0x0156, 0xFFFF, 0xFFFF};
+    struct SAVE_MISC_DATA *misc = Sav2_Misc_get(fieldSystem->savedata);
+    for (unsigned i = 0; i < NELEMS(silverName); i++)
+        misc->rivalName[i] = silverName[i];
+#elif defined(SHARED_POKEMON_CENTER)
+    struct SAVE_MISC_DATA *misc = Sav2_Misc_get(fieldSystem->savedata);
+#endif
     LocalFieldData *local = CenterHub_SaveLocalGet(fieldSystem->savedata);
     if (destination != NULL) {
         Location next = *destination;
@@ -146,7 +155,6 @@ void CenterHub_LoadMap(FieldSystem *fieldSystem, Location *destination)
         Home_ResolveTransition(startCity, fieldSystem->location->mapId, &next);
 #endif
 #ifdef SHARED_POKEMON_CENTER
-        struct SAVE_MISC_DATA *misc = Sav2_Misc_get(fieldSystem->savedata);
         CenterHub_ResolveTransition(misc->centerHubOrigin,
                                     fieldSystem->location->mapId, &next);
 #endif

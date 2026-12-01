@@ -737,6 +737,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_cianwood_rewards.py tools/patch_scr_seq_t24
 $(SCR_SEQ_NARC): scripts/build/patch_route42_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lake_of_rage_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_blackthorn_story.py
+$(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 
 $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) armips/include/gym_pokemon_hint_menu.inc $(SCR_SEQ_NEW_BARK_PATCH_DEPS) $(SCR_SEQ_VIOLET_GATE_PATCH) armips/include/openworld_story_skip_flags.inc include/config.h scripts/build/patch_bug_contest_daily.py scripts/build/patch_route30_apricorn_box.py scripts/build/patch_route30_story.py tools/append_scr_seq_script.py scripts/build/patch_shard_traders.py scripts/build/patch_field_hm_badges.py scripts/build/patch_r32_outdoor_rod_guru.py scripts/build/patch_center_relearner.py scripts/build/patch_center_apricorn.py scripts/build/patch_center_abra.py scripts/build/patch_center_rest.py scripts/build/patch_center_researchers.py
 	$(PYTHON) tools/extract_scr_seq_vanilla.py $(SCR_SEQ_DIR)
@@ -765,6 +766,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) armips/include/gy
 	$(PYTHON) scripts/build/verify_r44_rod_guru_patch.py $(SCR_SEQ_DIR)/2_257
 	$(PYTHON) tools/patch_scr_seq_t30_ferry.py $(SCR_SEQ_DIR)/2_941
 	$(PYTHON) -m scripts.build.patch_blackthorn_story scripts $(SCR_SEQ_DIR)
+	$(PYTHON) -m scripts.build.patch_dark_cave_reward $(SCR_SEQ_DIR)/2_108
 	$(PYTHON) tools/patch_scr_seq_kanto_waters_ferry.py $(SCR_SEQ_DIR)/2_735 $(SCR_SEQ_DIR)/2_958 $(SCR_SEQ_DIR)/2_960 $(SCR_SEQ_DIR)/2_961 $(SCR_SEQ_DIR)/2_815
 	$(PYTHON) tools/patch_scr_seq_r34_rod_guru.py $(SCR_SEQ_DIR)/2_237
 	$(PYTHON) scripts/build/verify_r34_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_237
@@ -863,6 +865,7 @@ ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route42_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_olivine_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_lake_of_rage_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_blackthorn_story.py
+ZONE_EVENT_PATCH_SCRIPTS += tools/patch_zone_event_t23_azalea.py
 ZONE_EVENT_DEPENDENCIES := tools/zone_event_enc.py tools/extract_zone_event_vanilla.py include/config.h $(ZONE_EVENT_JSONS) $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/events/*) $(ZONE_EVENT_PATCH_SCRIPTS)
 
 $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
@@ -884,7 +887,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) tools/patch_zone_event_r35_cut_tree.py $(ZONE_EVENT_DIR)/2_036
 	$(PYTHON) tools/patch_zone_event_blackthorn_gym_clair.py $(ZONE_EVENT_DIR)/2_137
 	$(PYTHON) tools/patch_zone_event_t28_rocket.py $(ZONE_EVENT_DIR)
-	$(PYTHON) tools/patch_zone_event_t23_azalea.py $(ZONE_EVENT_DIR)/2_071
+	$(PYTHON) tools/patch_zone_event_t23_azalea.py $(ZONE_EVENT_DIR)/2_071 $(ZONE_EVENT_DIR)/2_170
 	$(PYTHON) tools/patch_zone_event_r44_rocket.py $(ZONE_EVENT_DIR)
 	$(PYTHON) tools/patch_zone_event_r44_rod_guru.py $(ZONE_EVENT_DIR)/2_043
 	$(PYTHON) tools/patch_zone_event_r44_ferry.py $(ZONE_EVENT_DIR)/2_043
