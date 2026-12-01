@@ -8,7 +8,25 @@
 #include "bug_contest_ecology.h"
 
 #define ENCOUNTER_OVERLAY_ADDRESS 0x023C0400u
-#define ENCOUNTER_OVERLAY_MAGIC 0x454E4301u
+#define ENCOUNTER_OVERLAY_MAGIC 0x454E4302u
+
+enum GymHintScriptCommand {
+    SCRIPT_NEW_CMD_GYM_POKEMON_HINT = 11,
+    SCRIPT_NEW_CMD_CLAIR_POKEMON_HINT = 12,
+    SCRIPT_NEW_CMD_BROCK_POKEMON_HINT = 13,
+    SCRIPT_NEW_CMD_FALKNER_POKEMON_HINT = 14,
+    SCRIPT_NEW_CMD_BUGSY_POKEMON_HINT = 15,
+    SCRIPT_NEW_CMD_WHITNEY_POKEMON_HINT = 16,
+    SCRIPT_NEW_CMD_MORTY_POKEMON_HINT = 17,
+    SCRIPT_NEW_CMD_PRYCE_POKEMON_HINT = 18,
+    SCRIPT_NEW_CMD_JASMINE_POKEMON_HINT = 19,
+    SCRIPT_NEW_CMD_CHUCK_POKEMON_HINT = 20,
+    SCRIPT_NEW_CMD_MISTY_POKEMON_HINT = 21,
+    SCRIPT_NEW_CMD_ERIKA_POKEMON_HINT = 22,
+    SCRIPT_NEW_CMD_JANINE_POKEMON_HINT = 23,
+    SCRIPT_NEW_CMD_SABRINA_POKEMON_HINT = 24,
+    SCRIPT_NEW_CMD_BLAINE_POKEMON_HINT = 25,
+};
 
 struct EcologyHint {
     u16 mapId;
@@ -36,7 +54,7 @@ struct EncounterOverlayApi {
     void (*contestEntries)(BugContest *contest); // BugContest_InitEcologyEntries
     u16 (*contestJudge)(BugContest *contest, struct PartyPokemon *mon); // BugContest_JudgeEcologyMon
     void (*contestPrize)(BugContest *contest); // BugContest_AssignPrize
-    BOOL (*findHint)(u16 species, struct EcologyHint *hint);
+    void (*runGymHint)(u8 command, u16 choice);
 };
 
 const struct EncounterOverlayApi *EncounterOverlay_Open(BOOL *owned);

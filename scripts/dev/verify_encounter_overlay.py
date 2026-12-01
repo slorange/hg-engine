@@ -6,7 +6,7 @@ import sys
 
 import ndspy.rom
 import ndspy.narc
-from verify_abra_travel_arm import Machine, ROOT, REGS, FS, PROFILE
+from verify_abra_travel_arm import Machine, ROOT, REGS, FS, CTX, PROFILE
 from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_PC, UC_ARM_REG_LR, UC_ARM_REG_CPSR, UC_ARM_REG_SP
 
 sys.path.insert(0, str(ROOT / 'scripts/build'))
@@ -40,6 +40,7 @@ class EncounterMachine(Machine):
         self.repel_checks, self.iv_args, self.species_writes = [], [], []
         self.favored_species = self.favored_type = 0
         self.forced_random = []
+        self.hint_choice = None
         self.bank = 23  # National Park, shared normal/contest roster.
         self.uc.mem_write(rom.arm9RamAddress, bytes(rom.arm9))
         for ident in (129,131):
@@ -70,8 +71,10 @@ class EncounterMachine(Machine):
         self.type_test_slot = sum(blob[off_slots:off_slots+group*7]) + 1
         self.uc.mem_write(BLOB,blob)
         assert self.call('EcologyCompatBindBlob',BLOB) == 1
-        slots = int(re.search(r'#define ECOLOGY_GEN_TOTAL_SLOTS (\d+)',(ROOT/'include/constants/generated/ecology_compat.h').read_text()).group(1))
-        self.uc.mem_write(ECO, struct.pack('<IIIHH',0x314F4345,0,99,slots,0)+bytes(slots+196))
+        compat_header = (ROOT/'include/constants/generated/ecology_compat.h').read_text()
+        slots = int(re.search(r'#define ECOLOGY_GEN_TOTAL_SLOTS (\d+)', compat_header).group(1))
+        version = int(re.search(r'#define ECOLOGY_COMPAT_VERSION (0x[0-9A-Fa-f]+)', compat_header).group(1), 16)
+        self.uc.mem_write(ECO, struct.pack('<IIIHH',0x314F4345,version,99,slots,0)+bytes(slots+196))
         self.w32(PROFILE+16,0x12345678)
         self.w32(SETUP+4+3*4,PARTY)  # BATTLE_PARAM.poke_party[3].
 
@@ -104,6 +107,18 @@ class EncounterMachine(Machine):
             assert r0==152 and self.loaded
             self.events.append('unload');self.loaded=False
             uc.mem_write(SERVICE,bytes([0xDE])*len(self.payload))
+        elif self.hint_choice is not None and at('VarGet'):
+            assert (r0, r1) == (FS, 0x8004)
+            result = self.hint_choice
+        elif self.hint_choice is not None and at('EcologyRefreshForEncounter'):
+            assert self.loaded
+            self.events.append('refresh')
+        elif self.hint_choice is not None and addr == (self.worker['EcologyFindHint'][0] & ~1):
+            assert self.loaded and r0 == 25  # Pikachu in Surge's list.
+            uc.mem_write(r1, struct.pack('<HBB', 66, 2, 8))
+            result = 1
+        elif self.hint_choice is not None and at('GetLevelCap'):
+            result = 10
         elif at('gf_rand'):
             self.random = (self.random*1103515245+12345)&0xFFFFFFFF
             result = self.forced_random.pop(0) if self.forced_random else self.random >> 16
@@ -172,14 +187,48 @@ class EncounterMachine(Machine):
         uc.reg_write(UC_ARM_REG_PC,uc.reg_read(UC_ARM_REG_LR))
 
 
+def verify_gym_hints(m):
+    script = CTX + 0x100
+
+    def request(command, choice):
+        m.variables.clear()
+        m.events.clear()
+        m.hint_choice = choice
+        m.w32(CTX + 8, script)
+        m.uc.mem_write(script, struct.pack('<BH', command, 0x8004))
+        assert m.call('Script_RunNewCmd', CTX) == 0
+        assert m.r32(CTX + 8) == script + 3
+        return m.variables
+
+    assert request(11, 0) == {0x8000: 66, 0x8001: 0, 0x8005: 25, 0x800C: 3}
+    assert m.events == ['load', 'refresh', 'unload'] and not m.loaded
+    assert request(13, 6) == {0x8000: 101, 0x8005: 138, 0x800C: 9}  # Omanyte
+    assert request(16, 13) == {0x8005: 235, 0x800C: 10}  # Smeargle
+    assert request(16, 7) == {0x8005: 137, 0x800C: 11}  # Porygon
+    assert request(12, 8) == {0x8000: 8, 0x8005: 131, 0x800C: 8}  # Lapras
+    assert m.events == ['load', 'unload']
+    assert request(25, 0xFFFF) == {0x800C: 0}
+    m.load()
+    assert request(13, 6)[0x800C] == 9
+    assert m.loaded and not m.events
+    m.loaded = False
+    m.fail_load = True
+    assert request(11, 0) == {0x800C: 0}
+    assert not m.loaded and not m.events
+    m.fail_load = False
+    m.hint_choice = None
+
+
 def main():
     rom=ndspy.rom.NintendoDSRom.fromFile(str(ROOT/'test.nds'))
     m=EncounterMachine(rom)
     assert m.entry[1]==SERVICE and m.entry[2]<=0x3C00
     assert m.payload==(ROOT/'build/output_encounter.bin').read_bytes()
-    magic,*pointers=struct.unpack_from('<19I',m.payload)
-    assert magic==0x454E4301
+    magic,*pointers=struct.unpack_from('<20I',m.payload)
+    assert magic==0x454E4302
     assert all(p&1 and SERVICE<=(p&~1)<SERVICE+len(m.payload) for p in pointers)
+    assert pointers[-1] == m.worker['Encounter_RunGymHint'][0]
+    verify_gym_hints(m)
     # Imported data must be the exact resident object address, not address|1.
     for name in ('gEcologyCompatView','WildLevelCapsFieldAddr','LevelUpEvoTablesFieldAddr'):
         assert m.worker[name][0]==m.symbols[name]
@@ -299,7 +348,7 @@ def main():
     m.fail_mon=True
     assert m.call('SetEncountData_Ecology',lead,0,0,0,0,3,SETUP)==0 and not m.loaded
     assert {'GetMonData','SetMonData','EcologyGenBuildSlotLayout','EcologySaveIsValid','UpdatePassiveForms'}<=m.checked
-    print(f'OK: packed overlay 152 ({len(m.payload)} bytes); typed imports; real level rolls and finalization for land/surf/three rods/rock smash/headbutt; seven-argument generation ABI, lead preservation, regular and contest Repel, random IV creation, lead suppression, personality effects, level bias and type bias, allocation failure, ownership and unload-before-return')
+    print(f'OK: packed overlay 152 ({len(m.payload)} bytes); typed imports; Gym hint routing; real level rolls and finalization for land/surf/three rods/rock smash/headbutt; seven-argument generation ABI, lead preservation, regular and contest Repel, random IV creation, lead suppression, personality effects, level bias and type bias, allocation failure, ownership and unload-before-return')
 
 
 if __name__=='__main__':
