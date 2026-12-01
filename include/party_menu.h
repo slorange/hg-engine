@@ -410,6 +410,32 @@ struct PartyMenu {
     u8 filler_CA0[0x8];
 }; // CA8
 
+#define PARTY_ITEM_WORKER_ADDRESS 0x023C0400u
+
+enum PartyItemWorkerAction {
+    PARTY_ITEM_WORKER_USE_ITEM,
+    PARTY_ITEM_WORKER_APPLY_CAP,
+    PARTY_ITEM_WORKER_CANCEL_CAP,
+};
+
+typedef int (*PartyItemWorkerEntry)(struct PartyMenu *menu, enum PartyItemWorkerAction action);
+
+enum {
+    GOLD_CAP_CONFIRM_LEFT = 1,
+    GOLD_CAP_CANCEL_LEFT = 17,
+    GOLD_CAP_BUTTON_TOP = 19,
+    GOLD_CAP_BUTTON_WIDTH = 14,
+    GOLD_CAP_BUTTON_HEIGHT = 5,
+    GOLD_CAP_CANCEL_BUTTON_ID = 7,
+};
+
+BOOL LONG_CALL PartyMenu_IsGoldCapPreview(const struct PartyMenu *menu);
+
+int LONG_CALL PartyMenu_ReturnToBottleCapPicker(struct PartyMenu *menu);
+int LONG_CALL PartyMenu_WaitForBottleCapRetry(struct PartyMenu *menu);
+void LONG_CALL PartyMenu_ApplyBottleCap(struct PartyMenu *menu, int *state);
+void LONG_CALL PartyMenu_CancelBottleCap(struct PartyMenu *menu, int *state);
+
 u8 LONG_CALL MoveId_GetFieldEffectId(u16 move);
 void LONG_CALL PartyMenu_ContextMenuAddFieldMove(struct PartyMenu *wk, u16 move, u8 index);
 BOOL LONG_CALL FieldSystem_MapIsBattleTowerMultiPartnerSelectRoom(void *fieldSystem);
