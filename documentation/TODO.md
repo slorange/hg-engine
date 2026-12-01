@@ -27,12 +27,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## Battles ([DESIGN-BATTLES.md](DESIGN-BATTLES.md))
-
-- **Bottle Caps** - Implement Hyper Training for Silver and Gold Bottle Caps. See [Items-1](DESIGN-ITEMS.md#mints-bottle-caps-ability-capsules-and-patches).
-
----
-
 ## Wilds ([DESIGN-WILDS.md](DESIGN-WILDS.md))
 
 - **Wild ecology - remaining methods & specials** - **Still:** Swarms, Safari Zone
@@ -46,7 +40,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Remove dev badge gate (Route 29 → 46)** - PoC **2-badge** gatehouse must go before release
 - **Endgame badge guards** - Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver.
 - **Dark Cave & Rock Tunnel (Flash)** - Entrance message until Flash (1 badge).
-- **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field. Verify that the party and follower recover immediately when turning in place or going straight into another trainer battle.
+- **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
 
 ---
 
@@ -80,7 +74,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ### HM and progression teaching
 
 - Rock Climb – Professor Oak in Pallet Town - Remove HM reward script.
-
 
 ## Needs Design Decision
 

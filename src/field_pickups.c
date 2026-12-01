@@ -1,33 +1,12 @@
-#include "field_pickups.h"
+#include "pickup_rewards.h"
 
-#include "bag.h"
 #include "constants/file.h"
 #include "constants/item.h"
-#include "map_events_internal.h"
-
-typedef struct {
-    u16 firstItem;
-    u16 lastItem;
-    u8 weight;
-    u8 minQuantity;
-    u8 maxQuantity;
-} PickupEntry;
-
-typedef struct {
-    const PickupEntry *entries;
-    u8 count;
-    u8 weight;
-} PickupCategory;
+#include "overlay.h"
 
 #define RANGE(first, last, weight, min, max) { first, last, weight, min, max }
 #define BUNDLE(item, weight, min, max) RANGE(item, item, weight, min, max)
 #define SINGLE(item) BUNDLE(item, 1, 1, 1)
-#define CATEGORY(entries, weight) { entries, sizeof(entries) / sizeof((entries)[0]), weight }
-#define FLAG_HIDE_UNION_CAVE_INSECT_PLATE 1359
-#define FLAG_HIDE_ITEMBALL_D39R0101_ICICLE_PLATE 1111
-#define FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE 1358
-#define FLAG_HIDE_ITEMBALL_D15R0103_ESCAPE_ROPE 1064
-
 static const PickupEntry sTreasures[] = {
     SINGLE(ITEM_TINY_MUSHROOM), SINGLE(ITEM_BIG_MUSHROOM), SINGLE(ITEM_PEARL),
     SINGLE(ITEM_BIG_PEARL), SINGLE(ITEM_STARDUST), SINGLE(ITEM_STAR_PIECE),
@@ -74,11 +53,6 @@ static const PickupEntry sAbilityBerries[] = {
     SINGLE(ITEM_ROSELI_BERRY),
 };
 
-static const PickupEntry sUtility[] = {
-    SINGLE(ITEM_REPEL), SINGLE(ITEM_SUPER_REPEL), SINGLE(ITEM_MAX_REPEL),
-    SINGLE(ITEM_ESCAPE_ROPE),
-};
-
 static const PickupEntry sApricorns[] = {
     RANGE(ITEM_RED_APRICORN, ITEM_PINK_APRICORN, 5, 3, 5),
     BUNDLE(ITEM_BLACK_APRICORN, 1, 3, 5),
@@ -111,15 +85,15 @@ static const PickupEntry sUpgrades[] = {
     [UPGRADE_ABILITY_PATCH] = BUNDLE(ITEM_ABILITY_PATCH, 4, 1, 1),
 };
 
-static const PickupCategory sFieldCategories[] = {
-    CATEGORY(sTreasures, 20),
-    CATEGORY(sEvolutionItems, 15),
-    CATEGORY(sHeldItems, 10),
-    CATEGORY(sTms, 10),
-    CATEGORY(sBalls, 10),
-    CATEGORY(sUtility, 0),
-    CATEGORY(sApricorns, 15),
-    CATEGORY(sUpgrades, 20),
+// These pools also serve battle Pickup, so their data remains resident.
+static const PickupPool sSharedPools[PICKUP_POOL_COUNT] = {
+    [PICKUP_POOL_TREASURES] = { sTreasures, NELEMS(sTreasures) },
+    [PICKUP_POOL_EVOLUTION_ITEMS] = { sEvolutionItems, NELEMS(sEvolutionItems) },
+    [PICKUP_POOL_HELD_ITEMS] = { sHeldItems, NELEMS(sHeldItems) },
+    [PICKUP_POOL_TMS] = { sTms, NELEMS(sTms) },
+    [PICKUP_POOL_BALLS] = { sBalls, NELEMS(sBalls) },
+    [PICKUP_POOL_APRICORNS] = { sApricorns, NELEMS(sApricorns) },
+    [PICKUP_POOL_UPGRADES] = { sUpgrades, NELEMS(sUpgrades) },
 };
 
 typedef struct {
@@ -152,28 +126,6 @@ static const PickupAbilityCategory sAbilityCategories[] = {
     ABILITY_UPGRADE(UPGRADE_ABILITY_PATCH,    100,  0),
 };
 
-// A fixed integer mixer keeps a spot's reward stable across reloads and retries.
-static u32 PickupRoll(u32 value)
-{
-    value = (value ^ (value >> 16)) * 0x7FEB352Du;
-    value = (value ^ (value >> 15)) * 0x846CA68Bu;
-    return value ^ (value >> 16);
-}
-
-static const PickupEntry *PickEntry(const PickupEntry *entry, u8 count, u32 random)
-{
-    u32 total = 0;
-    for (u32 i = 0; i < count; i++)
-        total += entry[i].weight;
-
-    u32 roll = random % total;
-    while (roll >= entry->weight) {
-        roll -= entry->weight;
-        entry++;
-    }
-    return entry;
-}
-
 u16 PickupAbility_Roll(u8 level, u32 seed)
 {
     u16 weights[sizeof(sAbilityCategories) / sizeof(sAbilityCategories[0])];
@@ -198,61 +150,15 @@ u16 PickupAbility_Roll(u8 level, u32 seed)
     return entry->firstItem + PickupRoll(seed + 2) % (entry->lastItem - entry->firstItem + 1);
 }
 
-static void PickReward(u32 seed, u16 flag, u16 *item, u16 *quantity)
-{
-    u32 key = seed ^ ((u32)flag * 0x9E3779B9u);
-    u32 total = 0;
-    for (u32 i = 0; i < sizeof(sFieldCategories) / sizeof(sFieldCategories[0]); i++)
-        total += sFieldCategories[i].weight;
-    u32 roll = PickupRoll(key) % total;
-    const PickupCategory *category = sFieldCategories;
-    while (roll >= category->weight) {
-        roll -= category->weight;
-        category++;
-    }
-
-    const PickupEntry *entry = PickEntry(category->entries, category->count, PickupRoll(key + 1));
-    *item = entry->firstItem + PickupRoll(key + 2) % (entry->lastItem - entry->firstItem + 1);
-    *quantity = entry->minQuantity + PickupRoll(key + 3) % (entry->maxQuantity - entry->minQuantity + 1);
-}
+// The ROM packer binds this entry point after overlay 131 is linked.
+u32 FieldPickupFieldAddr;
 
 void FieldPickup_Run(SCRIPTCONTEXT *ctx, u16 action)
 {
-    FieldSystem *field = ctx->fsys;
-    void *save = field->savedata;
-    u16 *item = GetVarPointer(field, 0x8004);
-    u16 *quantity = GetVarPointer(field, 0x8005);
-    u16 *result = GetVarPointer(field, 0x800C);
-
-    if (action != FIELD_PICKUP_GRANT) {
-        u16 flag = 0;
-        if (action == FIELD_PICKUP_CHECK_HIDDEN) {
-            flag = *GetVarPointer(field, 0x8006);
-        } else {
-            LocalMapObject **target = FieldSysGetAttrAddr(field, SCRIPTENV_LAST_TALKED);
-            if (target != NULL && *target != NULL)
-                flag = (*target)->evFlagId;
-        }
-        if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_UNION_CAVE_INSECT_PLATE) {
-            *item = ITEM_INSECT_PLATE;
-            *quantity = 1;
-        } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_ITEMBALL_D39R0101_ICICLE_PLATE) {
-            *item = ITEM_ICICLE_PLATE;
-            *quantity = 1;
-        } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE) {
-            *item = ITEM_IRON_PLATE;
-            *quantity = 1;
-        } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_ITEMBALL_D15R0103_ESCAPE_ROPE) {
-            *item = ITEM_ESCAPE_ROPE;
-            *quantity = 1;
-        } else if (flag != 0) {
-            PickReward(Sav2_PlayerData_GetProfileAddr(save)->id, flag, item, quantity);
-        }
+    typedef void (*FieldPickupWorker)(SCRIPTCONTEXT *, u16, const PickupPool *);
+    if (!FieldPickupFieldAddr || !IsOverlayLoaded(OVERLAY_FIELD_EXTENSION)) {
+        *GetVarPointer(ctx->fsys, 0x800C) = FALSE;
+        return;
     }
-
-    BAG_DATA *bag = Sav2_Bag_get(save);
-    if (action == FIELD_PICKUP_GRANT)
-        *result = Bag_AddItem(bag, *item, *quantity, HEAPID_WORLD);
-    else
-        *result = Bag_HasSpaceForItem(bag, *item, *quantity, HEAPID_WORLD);
+    ((FieldPickupWorker)FieldPickupFieldAddr)(ctx, action, sSharedPools);
 }

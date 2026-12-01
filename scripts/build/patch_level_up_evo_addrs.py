@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Patch overlay 129 with field-overlay addresses for stage-adjust tables."""
+"""Patch overlay 129 with field-overlay data and service addresses."""
 
 import argparse
 import struct
@@ -56,12 +56,16 @@ def main():
             print(f"Skip level-up table patch: missing {path}", file=sys.stderr)
             return
 
-    craft_addr = nm_address(args.field_elf, "ApricornCraft_FieldRun")
-    craft_slot = nm_address(args.overlay_elf, "ApricornCraftFieldAddr")
-    if not 0x023C8000 <= (craft_addr & ~1) < OVERLAY129_LOAD:
-        raise SystemExit("Apricorn crafting must stay below overlay 129")
-    patch_overlay_bin(args.overlay_bin, craft_slot, craft_addr | 1)
-    print(f"Patched ApricornCraftFieldAddr = 0x{craft_addr | 1:08X}")
+    for entry_symbol, slot_symbol in (
+        ("ApricornCraft_FieldRun", "ApricornCraftFieldAddr"),
+        ("FieldPickup_FieldRun", "FieldPickupFieldAddr"),
+    ):
+        address = nm_address(args.field_elf, entry_symbol)
+        slot = nm_address(args.overlay_elf, slot_symbol)
+        if not 0x023C8000 <= (address & ~1) < OVERLAY129_LOAD:
+            raise SystemExit(f"{entry_symbol} must stay inside the field overlay")
+        patch_overlay_bin(args.overlay_bin, slot, address | 1)
+        print(f"Patched {slot_symbol} = 0x{address | 1:08X}")
 
     level_table_addr = nm_address(args.field_elf, LEVEL_UP_TABLE_SYMBOL)
     level_var_vma = nm_address(args.overlay_elf, LEVEL_UP_ADDR_SYMBOL)
