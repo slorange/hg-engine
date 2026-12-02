@@ -8,8 +8,9 @@
 #include "../include/script.h"
 #include "../include/types.h"
 
-#define GFX_ITEM_DUMMY_ID  ((MAX_TOTAL_ITEM_NUM + 1) * 2 + 2)
-#define GFX_ITEM_RETURN_ID ((MAX_TOTAL_ITEM_NUM + 1) * 2 + 4)
+// The five research tokens reuse an existing icon after the final dedicated artwork.
+#define GFX_ITEM_DUMMY_ID  ((ITEM_GREY_APRICORN + 1) * 2 + 2)
+#define GFX_ITEM_RETURN_ID ((ITEM_GREY_APRICORN + 1) * 2 + 4)
 #define NEW_ITEM_GFX       (797)
 
 static const u16 sMachineMoves[] = {
@@ -424,6 +425,9 @@ u16 GetItemIndex(u16 item, u16 type)
         return ret;
 
     case ITEM_GET_ICON_CGX:
+        if (IS_ITEM_RESEARCH_TOKEN(item)) {
+            item = ITEM_SS_TICKET;
+        }
         if (item == ITEM_DUMMY_ID) {
             return GFX_ITEM_DUMMY_ID;
         }
@@ -434,6 +438,9 @@ u16 GetItemIndex(u16 item, u16 type)
         return ret;
 
     case ITEM_GET_ICON_PAL:
+        if (IS_ITEM_RESEARCH_TOKEN(item)) {
+            item = ITEM_SS_TICKET;
+        }
         if (item == ITEM_DUMMY_ID) {
             return GFX_ITEM_DUMMY_ID + 1;
         }
@@ -462,8 +469,9 @@ void *GetItemNarcData(u16 item, u16 type, u32 heapID)
     int dataID, picID, palID;
 
     dataID = item;
-    picID = item * 2 + 2;
-    palID = item * 2 + 3;
+    u16 iconItem = IS_ITEM_RESEARCH_TOKEN(item) ? ITEM_SS_TICKET : item;
+    picID = iconItem * 2 + 2;
+    palID = iconItem * 2 + 3;
 
     switch (type) {
     case ITEM_GET_DATA:

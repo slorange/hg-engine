@@ -336,7 +336,7 @@ Investigate map-level trainer generation, movement, placement, location-weighted
 
 # Future-11. Pokémon Research Society
 
-The Pokémon Research Society has representatives in every [Pokémon Center hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). Players can register discoveries and claim rewards there.
+The Pokémon Research Society has representatives in every [Pokémon Center hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). The left researcher explains the Society and offers advice. The middle researcher registers discoveries, reports progress, and issues research tokens. The right researcher trades tokens for rewards.
 
 The Society tracks Arceus Plates, [Unown forms](DESIGN-WORLD.md#world-6-unown-collection-quest), and Pokédex entries. Its rewards include items and Pokémon unavailable through regular ecology, including additional starters and, eventually, legendary or mythical Pokémon.
 
@@ -372,9 +372,9 @@ Using a plate on a Pokémon sets its Hidden Power to the plate's type. The plate
 
 ## Progress tracking
 
-The three research tracks contribute to a shared progress total. Plates account for **34%**, Unown forms for **28%**, and Pokédex entries for **38%**. Each plate adds **2 percentage points**, each Unown form adds **1 percentage point**, and roughly **13 Pokédex entries** add **1 percentage point**.
+The three research tracks contribute to a shared progress total. Plates account for **34%**, Unown forms for **28%**, and caught Pokédex entries for **38%**. The Pokédex track includes all **502 species** in [Wilds-5](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope). Each plate adds **2 percentage points**, each Unown form adds **1 percentage point**, and roughly **13 Pokédex entries** add **1 percentage point**. The Society displays the three counts and rounds the overall percentage down to a whole number.
 
-Players earn prize tickets every 2%. In total they get 12 Tier 1 prizes, 11 Tier 2, 10 Tier 3, 9 Tier 4, and 8 Tier 5. Exact distribution TBD.
+Players earn one research token at each 2% milestone. The tier sequence from 2% to 100% is `1, 1, 1, 2, 1, 1, 2, 1, 2, 1 | 2, 1, 3, 2, 1, 3, 2, 1, 3, 4 | 3, 1, 2, 2, 5, 3, 2, 4, 1, 3 | 2, 3, 4, 2, 5, 3, 5, 4, 5, 3 | 5, 4, 5, 3, 5, 4, 5, 4, 4, 4`. In total this awards 12 Tier 1, 11 Tier 2, 10 Tier 3, 9 Tier 4, and 8 Tier 5 tokens. The middle researcher issues unclaimed tokens when the player checks in. Each tier stacks in the Bag, and players cannot sell, toss, or give away tokens.
 
 ## Tiered Rewards
 
@@ -388,7 +388,9 @@ Players redeem tickets for Pokémon or items in five reward tiers. Pokemon are r
 | 4 | Ability Patch x3, Gold Bottle cap x3, mint bundle x3 |
 | 5 | Six Mythical Pokémon opportunities, Masterball x2 |
 
-Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs. The other Pokémon in tiers 1–4 are awarded directly. Exact item bundle counts / distribution TBD.
+Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs and require a free party slot. The other Pokémon in tiers 1–4 are awarded at level 10 and go to the PC if the party is full. Each Egg reward can be claimed once.
+
+Each Apricorn bundle contains five Apricorns in each of four distinct random colors. Each Rare Candy claim gives five candies, up to three claims. Each evolution bundle grants four independent draws from the evolution stones and dedicated evolution items used by the release roster. Fire, Water, Leaf, and Thunder Stones have twice the weight of each other item. Each Bottle Cap bundle gives three Bottle Caps. Each mint bundle gives an Adamant Mint, a Modest Mint, and three other distinct random mints.
 
 ### Mythical Pokémon
 

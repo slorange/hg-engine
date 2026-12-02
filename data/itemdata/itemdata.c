@@ -174552,4 +174552,12 @@ const ITEMDATA __data[] =
     .battlePocket = BATTLE_POCKET_NONE,
 },
 
+[ITEM_RESEARCH_TOKEN_T1 ... ITEM_RESEARCH_TOKEN_T5] = {
+    ITEM_PRICE(0),
+    .naturalGiftType = 31,
+    .prevent_toss = TRUE,
+    .fieldPocket = POCKET_ITEMS,
+    .battlePocket = BATTLE_POCKET_NONE,
+},
+
 };

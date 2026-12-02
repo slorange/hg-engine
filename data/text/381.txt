@@ -44,11 +44,11 @@ Cancel
 I hope you had a good rest!\nTake care on your travels.
 Come back whenever you\nneed a rest!
 We can’t prepare a room right now.\nPlease try again in a moment.
-You’ve registered {STRVAR_1 52, 0, 0} of the 28 forms\nof Unown.
-Planned content: Rewards for\nArceus Plate collection
-Planned content: Rewards for\nPokédex completion
+Welcome to the Pokémon\nResearch Society!\rBring Plates in your Bag to my\ncolleague in the middle.\rCatching Pokémon and finding\nnew Unown forms count, too.\rWe award a token for every 2%\nof research progress.
+I couldn’t fit your tokens in the\nBag. Make room and try again.
+Research progress: {STRVAR_1 52, 3, 0}%\rArceus Plates: {STRVAR_1 52, 0, 0}/17\nUnown forms: {STRVAR_1 52, 1, 0}/28\rPokédex entries caught: {STRVAR_1 52, 2, 0}/{STRVAR_1 52, 4, 0}
 Try bringing an Unown in the lead.\nIts kind show up more often.\rLook for Q on Mt. Silver and Z\nin Cerulean Cave.\rSolve all four picture puzzles\nat the Ruins of Alph.\rThen the ! form roams Johto’s routes.\nThe ? form roams Kanto’s routes.\rIf you knock one out, it returns\nafter you enter the Hall of Fame.
-You found all 28 forms!\rI have a supply of TM10, Hidden\nPower. Would you like a copy?
+You found all 28 Unown forms!\rWould you like a copy of TM10,\nHidden Power?
 Here’s a copy of TM10.\nCome back whenever you need more!
 Your Bag is full.\nMake room and come back for TM10.
 Do you have any fossils??\nI freakin’ love fossils!
@@ -75,3 +75,73 @@ Aw, dude. You need $500\nfor the trip to Pewter.
 Your party and PC Boxes are full!\rMake a little room and bring that\nfossil back, okay?
 Aw, dude. I couldn’t revive it.\rYou still have your fossil\nand your money.
 Dude... why tease me like that?
+Thanks! I’ve recorded your new\nPlates. You can keep them!
+I trade research tokens for prizes.\nWhat would you like?
+You earned {STRVAR_1 52, 0, 0} new\nresearch token(s)!
+Rare Candy
+Unown reward
+Cancel
+Trade one Tier 1 token\nfor a Rare Candy?
+Here’s your Rare Candy!
+You’ve claimed all three\nRare Candies from me.
+You need a Tier 1 token\nfor that reward.
+Your Bag is full.\nI’ve saved your token.
+Catch all 28 Unown forms and\nI can give you a copy of TM10.
+Research Society
+Tier 1
+Tier 2
+Tier 3
+Tier 4
+Which rewards would you\nlike to see?
+Kanto and Johto
+Hoenn and Sinnoh
+Items
+Pokémon and Eggs
+Choose a prize. A prize costs\none PRS Token of its tier.
+Spend one PRS Token\nfor this prize?
+Here’s your reward!
+That reward is no longer\navailable.
+You need a PRS Token\nof that tier.
+Make room in your Bag\nand try again.
+Make room in your party\nfor the Egg and try again.
+Make room in your party or\nPC Boxes and try again.
+Your Pokémon was sent\nto a PC Box!
+I couldn’t give you the reward.\nPlease try again.
+Kecleon
+Delibird
+Spinda
+Chatot
+Apricorn Bundle
+Rare Candy x5
+Evolution Bundle
+Bulbasaur
+Charmander
+Squirtle
+Chikorita
+Cyndaquil
+Totodile
+Treecko
+Torchic
+Mudkip
+Turtwig
+Chimchar
+Piplup
+Evolution Bundle
+Bottle Cap x3
+Togepi Egg
+Wynaut Egg
+Riolu Egg
+Lapras
+Munchlax Egg
+Spiritomb
+Evolution Bundle
+Bottle Cap x3
+Mint Bundle
+Ability Capsule
+Ability Patch
+Gold Bottle Cap
+Mint Bundle
+You received\n{STRVAR_1 8, 0, 0} x{STRVAR_1 52, 1, 0}!
+You received {STRVAR_1 1, 0, 0}!
+You received a {STRVAR_1 1, 0, 0} Egg!
+You received {STRVAR_1 1, 0, 0}!\nIt was sent to a PC Box.

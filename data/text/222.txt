@@ -2685,3 +2685,8 @@ Hyper Roseli Berry
 Canari Bread
 Purple Apricorn
 Grey Apricorn
+PRS Token T1
+PRS Token T2
+PRS Token T3
+PRS Token T4
+PRS Token T5

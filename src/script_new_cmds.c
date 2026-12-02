@@ -15,6 +15,7 @@
 #include "../include/pokemon.h"
 #include "../include/pokemon_storage_system.h"
 #include "../include/repel.h"
+#include "../include/research_rewards.h"
 #include "../include/roamer.h"
 #include "../include/save.h"
 #include "../include/script.h"
@@ -32,6 +33,9 @@
 #define SCRIPT_NEW_CMD_APRICORN_TREE          9
 #define SCRIPT_NEW_CMD_UNOWN_RESEARCH       10
 #define SCRIPT_NEW_CMD_FOSSIL_RESTORATION   26
+#define SCRIPT_NEW_CMD_RESEARCH_PROGRESS    27
+#define SCRIPT_NEW_CMD_RESEARCH_REWARDS     28
+#define SCRIPT_NEW_CMD_RESEARCH_AVAILABLE   29
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -43,6 +47,93 @@ static const u16 sFossilSpecies[] = {
     SPECIES_LILEEP, SPECIES_ANORITH, SPECIES_OMANYTE, SPECIES_KABUTO,
     SPECIES_AERODACTYL, SPECIES_SHIELDON, SPECIES_CRANIDOS,
 };
+
+// Keep these flags in sync with scr_seq_center_plates.s.
+#define RESEARCH_FIRST_PLATE_FLAG 2895
+#define RESEARCH_PLATE_COUNT 17
+#define VAR_RESEARCH_TOKENS_ISSUED 0x416E
+#define RESEARCH_TOKENS_IN_BAG 0x8000
+
+// Index 0 is the 2% milestone. Never reorder entries once saves use this chain.
+static const u8 sResearchTokenTiers[] = {
+    1, 1, 1, 2, 1, 1, 2, 1, 2, 1,
+    2, 1, 3, 2, 1, 3, 2, 1, 3, 4,
+    3, 1, 2, 2, 5, 3, 2, 4, 1, 3,
+    2, 3, 4, 2, 5, 3, 5, 4, 5, 3,
+    5, 4, 5, 3, 5, 4, 5, 4, 4, 4,
+};
+
+static const u16 sResearchDexExtras[] = {
+    SPECIES_SYLVEON, SPECIES_KLEAVOR, SPECIES_WYRDEER, SPECIES_URSALUNA,
+    SPECIES_ANNIHILAPE, SPECIES_FARIGIRAF, SPECIES_DUDUNSPARCE,
+    SPECIES_LARVESTA, SPECIES_VOLCARONA,
+};
+
+#define RESEARCH_DEX_COUNT (SPECIES_ARCEUS + NELEMS(sResearchDexExtras))
+
+static BOOL DeliverResearchTokens(void *save, SCRIPT_STATE *state, u16 first, u16 end, u16 redeemed)
+{
+    u16 quantities[5] = {0};
+    for (u16 i = first; i < end; i++)
+        quantities[sResearchTokenTiers[i] - 1]++;
+    quantities[0] = redeemed < quantities[0] ? quantities[0] - redeemed : 0;
+
+    BAG_DATA *bag = Sav2_Bag_get(save);
+    BAG_DATA *trial = sys_AllocMemory(HEAPID_WORLD, sizeof(*trial));
+    if (trial == NULL)
+        return FALSE;
+    Sav2_Bag_copy(bag, trial);
+    BOOL delivered = TRUE;
+    for (u16 i = 0; i < NELEMS(quantities); i++) {
+        if (quantities[i] && !Bag_AddItem(trial, ITEM_RESEARCH_TOKEN_T1 + i, quantities[i], HEAPID_WORLD)) {
+            delivered = FALSE;
+            break;
+        }
+    }
+    if (delivered) {
+        Sav2_Bag_copy(trial, bag);
+        SetScriptVarPassSave(state, VAR_RESEARCH_TOKENS_ISSUED, RESEARCH_TOKENS_IN_BAG | end);
+    }
+    sys_FreeMemoryEz(trial);
+    return delivered;
+}
+
+static void ReadResearchProgress(void *save)
+{
+    SCRIPT_STATE *state = SavArray_Flags_get(save);
+    struct Save_DexData *dex = SaveData_GetDexPtr(save);
+    u16 plates = 0;
+    u16 caught = 0;
+    u16 unown = Pokedex_CountCaughtUnown(dex);
+
+    for (u16 index = 0; index < RESEARCH_PLATE_COUNT; index++)
+        plates += CheckScriptFlagPassSave(state, RESEARCH_FIRST_PLATE_FLAG + index) != 0;
+    for (u16 species = SPECIES_BULBASAUR; species <= SPECIES_ARCEUS; species++)
+        caught += GetCaughtFlag(dex, species) != 0;
+    for (u16 index = 0; index < NELEMS(sResearchDexExtras); index++)
+        caught += GetCaughtFlag(dex, sResearchDexExtras[index]) != 0;
+
+    u16 progress = 2 * plates + unown + (38 * caught) / RESEARCH_DEX_COUNT;
+    u16 milestone = progress / 2;
+    u16 stored = GetScriptVarPassSave(state, VAR_RESEARCH_TOKENS_ISSUED);
+    u16 issued = stored & ~RESEARCH_TOKENS_IN_BAG;
+    if (issued > NELEMS(sResearchTokenTiers))
+        issued = NELEMS(sResearchTokenTiers);
+    BOOL migrated = (stored & RESEARCH_TOKENS_IN_BAG) != 0;
+    u16 end = issued > milestone ? issued : milestone;
+    u16 first = migrated ? issued : 0;
+    u16 redeemed = migrated ? 0 : GetScriptVarPassSave(state, VAR_RESEARCH_CANDY_CLAIMS);
+    BOOL pending = end > first;
+    BOOL delivered = !pending || DeliverResearchTokens(save, state, first, end, redeemed);
+
+    SetScriptVar(0x8000, plates);
+    SetScriptVar(0x8001, unown);
+    SetScriptVar(0x8002, caught);
+    SetScriptVar(0x8003, progress);
+    SetScriptVar(0x8004, RESEARCH_DEX_COUNT);
+    SetScriptVar(0x8005, delivered && end - first > redeemed ? end - first - redeemed : 0);
+    SetScriptVar(0x8006, !delivered);
+}
 
 static u16 RestoreFossil(void *save, u16 item)
 {
@@ -115,6 +206,26 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_RESEARCH_PROGRESS:
+        ReadResearchProgress(ctx->fsys->savedata);
+        break;
+    case SCRIPT_NEW_CMD_RESEARCH_REWARDS: {
+        struct ResearchRewardReceipt receipt;
+        u16 result = ResearchReward_Redeem(ctx->fsys->savedata, VarGet(ctx->fsys, arg0), &receipt);
+        if (result == REWARD_GIVEN || result == REWARD_SENT_TO_PC) {
+            for (u16 i = 0; i < receipt.count; i++) {
+                SetScriptVar(0x8000 + 2 * i, receipt.items[i].id);
+                SetScriptVar(0x8001 + 2 * i, receipt.items[i].quantity);
+            }
+            SetScriptVar(0x800A, receipt.count);
+            SetScriptVar(0x800B, receipt.kind);
+        }
+        SetScriptVar(0x800C, result);
+        break;
+    }
+    case SCRIPT_NEW_CMD_RESEARCH_AVAILABLE:
+        SetScriptVar(0x800C, ResearchReward_IsAvailable(ctx->fsys->savedata, arg0));
+        break;
     case SCRIPT_NEW_CMD_FOSSIL_RESTORATION: {
         void *save = ctx->fsys->savedata;
         if (arg0 != 0) {

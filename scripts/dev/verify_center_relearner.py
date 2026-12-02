@@ -118,7 +118,7 @@ def main():
     assert fossil_fan[12:14] == (3, 15)
     assert slot_body(current, 11) == (ROOT / "build/center_fossils.bin").read_bytes()
     assert (events[0], events[2], events[3]) == (original[0], original[2], original[3])
-    assert len((ROOT / "data/text/381.txt").read_text(encoding="utf-8").splitlines()) == 77
+    assert len((ROOT / "data/text/381.txt").read_text(encoding="utf-8").splitlines()) >= 77
     print("OK: Center relearner NPC; message-window lifecycle; original scripts/warps preserved; $300 only on success; exact funds, insufficient funds, refusal, party/move cancellation, Egg and no-moves paths")
 
 

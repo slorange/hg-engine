@@ -31,13 +31,9 @@ def patch_scripts(path):
         struct.pack_into('<i',out,slot*4,struct.unpack_from('<i',data,slot*4)[0]+16)
     start=len(data)+16
     scripts=[]
-    for slot,message in zip(range(8,11),range(46,49)):
-        if slot == 8:
-            subprocess.check_call([str(ROOT/'tools/armips'),'armips/scr_seq/scr_seq_center_unown.s'],cwd=ROOT)
-            body=(ROOT/'build/center_unown.bin').read_bytes()
-        else:
-            # Select sound, lock, face player, message, wait, close, release, end.
-            body=struct.pack('<HHHHHBHHHH',73,1500,96,104,45,message,50,53,97,2)
+    for slot, service in enumerate(('research_advice', 'plates', 'unown'), start=8):
+        subprocess.check_call([str(ROOT/'tools/armips'), f'armips/scr_seq/scr_seq_center_{service}.s'], cwd=ROOT)
+        body = (ROOT/f'build/center_{service}.bin').read_bytes()
         scripts.append(body)
         struct.pack_into('<i',out,slot*4,start-(slot*4+4))
         start+=len(body)

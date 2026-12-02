@@ -1,2 +1,7 @@
 A purple Apricorn picked from a tree.
 A grey Apricorn picked from a tree.
+Trade at the Research Society.\nRedeems Tier 1 rewards.
+Trade at the Research Society.\nRedeems Tier 2 rewards.
+Trade at the Research Society.\nRedeems Tier 3 rewards.
+Trade at the Research Society.\nRedeems Tier 4 rewards.
+Trade at the Research Society.\nRedeems Tier 5 rewards.

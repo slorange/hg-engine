@@ -2694,7 +2694,14 @@
 #define ITEM_PURPLE_APRICORN             (MAX_BASE_ITEM_NUM + 1)
 #define ITEM_GREY_APRICORN               (MAX_BASE_ITEM_NUM + 2)
 
-#define MAX_TOTAL_ITEM_NUM ITEM_GREY_APRICORN
+#define ITEM_RESEARCH_TOKEN_T1           (ITEM_GREY_APRICORN + 1)
+#define ITEM_RESEARCH_TOKEN_T2           (ITEM_GREY_APRICORN + 2)
+#define ITEM_RESEARCH_TOKEN_T3           (ITEM_GREY_APRICORN + 3)
+#define ITEM_RESEARCH_TOKEN_T4           (ITEM_GREY_APRICORN + 4)
+#define ITEM_RESEARCH_TOKEN_T5           (ITEM_GREY_APRICORN + 5)
+#define IS_ITEM_RESEARCH_TOKEN(item) ((item) >= ITEM_RESEARCH_TOKEN_T1 && (item) <= ITEM_RESEARCH_TOKEN_T5)
+
+#define MAX_TOTAL_ITEM_NUM ITEM_RESEARCH_TOKEN_T5
 
 #define NUM_MEGA_STONES (48) // includes the pixie plate, doesn't include plza megas due to overflowing bag
 #define NUM_HMS         (ITEM_HM08 - ITEM_HM01 + 1) // intentionally do not include HM07_ORAS (Dive)
