@@ -270,7 +270,9 @@ Proposed locations
 - **Toxic** — Route 13/14
 - **Sky** — Outside Mt. Silver
 
-Plates will be boosted to grant a larger damage bonus than ordinary type-boosting items.
+### Held Item Buff
+
+Held typed Plates have been buffed from a **1.20×** multiplier like other type boosting items, to **1.35×**.
 
 ### Hidden Power
 

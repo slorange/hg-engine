@@ -49,7 +49,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
 - **Additional Apricorn tree locations** - Add trees at new locations beyond the existing 60. Then reduce harvest rates from 3-5 to 2-3 Apricorns per harvest.
-- **Arceus Plate damage bonus** - Increase the matching-type damage bonus for held Plates above the bonus from ordinary type-boosting items. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ---
 

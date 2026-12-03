@@ -850,7 +850,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
             {
                 u8 element[2] = { AttackingMon.item_held_effect, movetype };
                 if (IsElementInArray(HeldItemPowerUpTable, element, NELEMS(HeldItemPowerUpTable), sizeof(element))) {
-                    basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_2);
+                    u8 effect = AttackingMon.item_held_effect;
+                    BOOL isTypedPlate = (effect >= HOLD_EFFECT_ARCEUS_FIRE && effect <= HOLD_EFFECT_ARCEUS_STEEL)
+                        || effect == HOLD_EFFECT_ARCEUS_FAIRY;
+                    basePowerModifier = QMul_RoundUp(basePowerModifier,
+                        isTypedPlate ? UQ412__1_0 + UQ412__0_35 : UQ412__1_2);
                     continue;
                 }
             }
