@@ -14,7 +14,8 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 | [Future-3. Unlimited learned moves](#future-3-unlimited-learned-moves) |
 | [Future-4. Map editing — world connectivity wishlist](#future-4-map-editing--world-connectivity-wishlist) |
 | [Future-7. Trainer party improvements](#future-7-trainer-party-improvements) |
-| [Future-8. Dynamic battle rosters & universal PC](#future-8-dynamic-battle-rosters--universal-pc) |
+| [Future-8. Dynamic battle rosters](#future-8-dynamic-battle-rosters) |
+| [Future-9. Portable PC](#future-9-portable-pc) |
 | [Future-10. Living trainers & interactions](#future-10-living-trainers--interactions) |
 | [Future-12. Legendary and Mythical Pokémon](#future-12-legendary-and-mythical-pokémon) |
 | [Future-14. Other potential changes](#future-14-other-potential-changes) |
@@ -204,7 +205,7 @@ Defer Power Herb, White Herb, Flame Orb, Toxic Orb, Black Sludge, Big Root, Ligh
 
 ---
 
-# Future-8. Dynamic battle rosters & universal PC
+# Future-8. Dynamic battle rosters
 
 ## Dynamic roster rules
 
@@ -234,23 +235,17 @@ Skip Pokémon that are fainted or already at the level cap and continue down the
 
 Dynamic counter-picking is intentional. Neither side initially knows the other's full collection. Revealing a counter spends a roster slot — **advantage and commitment**. NPC AI should eventually understand this rather than selecting independently.
 
-## PC / collection access
+## Battle collection access
 
-The player's storage is accessible anywhere: overworld, trainer battles, wild battles. No requirement to visit a Center PC to reorganize.
-
-Exact wild-battle UI/selection behaviour is a technical design problem.
+During trainer battles, the player can select eligible Pokémon from the field party and boxes when choosing a lead, switching, or replacing a fainted Pokémon. Collection selection is also planned for wild battles. The selection rules and interface for wild battles are open.
 
 ## Field party vs full collection
 
 The six field Pokémon determine the follower, overworld presentation, party order, and which nonparticipants are next in line for EXP.
 
-The entire collection: accessible anywhere including in battle; trainer-battle bench.
+The entire collection is the trainer-battle bench. [Future-9](#future-9-portable-pc) provides overworld storage access.
 
 > **The player's collection is their team.**
-
-### Field HMs from the full collection
-
-An eligible species **anywhere in the collection** (party or box) can perform an unlocked overworld HM / Flash / Headbutt action — **the Pokémon need not know the move** on that slot. Badge unlock order from [World-3](DESIGN-WORLD.md#badge--field-abilities-single-reference) still gates *which* field abilities exist; this changes *who* can execute them. **Battle use** stays separate: HMs (and Flash / Headbutt) remain teachable moves for combat when the player wants them on the active roster.
 
 ## Technical investigation
 
@@ -267,6 +262,14 @@ An eligible species **anywhere in the collection** (party or box) can perform an
 
 
 
+
+# Future-9. Portable PC
+
+Open Pokémon Storage from the overworld menu wherever that menu is available. Players can deposit, withdraw, and organize Pokémon without visiting a Pokémon Center.
+
+[Future-8](#future-8-dynamic-battle-rosters) covers choosing Pokémon from storage during battle.
+
+---
 
 # Future-10. Living trainers & interactions
 
@@ -370,11 +373,15 @@ Ideas that do not have their own `Future-*` section yet.
 - **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
 - **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
 
+## Field HMs from the full collection
+
+Preferred design: when the player interacts directly with an overworld obstacle or a Headbutt tree, a Pokémon **anywhere in the collection** (party or box) can perform the action if it **knows the move** and the usual field conditions are met. Fly and Flash remain party-menu actions and require a Pokémon in the field party that knows the move. The [World-3 progression](DESIGN-WORLD.md#badge--field-abilities-single-reference) determines when the player can obtain the HMs and TMs.
+
 ---
 
 # Priority
 
-Working scores for what to build next. [Future-14](#future-14-other-potential-changes) is a list of leftovers, not one feature, so it has no row.
+Working scores for what to build next. [Future-9](#future-9-portable-pc) is unscored. [Future-14](#future-14-other-potential-changes) is a list of leftovers, not one feature, so it has no row.
 
 **Score** = Vision + Excitement + Uniqueness + Presence − 2 × Difficulty. Difficulty is counted twice because a hard item should have to clear a higher bar, and the other columns tend to rise and fall together. The Difficulty column itself still means “higher is harder.” Ties break toward the higher Vision score.
 
@@ -390,7 +397,7 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 
 | Item | Score | Vision | Excitement | Difficulty | Uniqueness | Presence | Depends on |
 | ---- | :---: | :----: | :--------: | :--------: | :--------: | :------: | ---------- |
-| [Future-8](#future-8-dynamic-battle-rosters--universal-pc) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | — |
+| [Future-8](#future-8-dynamic-battle-rosters) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | — |
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
 | [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | — |
 | [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |

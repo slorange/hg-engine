@@ -672,7 +672,7 @@ Flash and Headbutt have **no** `TestBadgeFlag` call in vanilla field-move checks
 
 **Direct interaction regression checks (Nov 2026):** with the corresponding vanilla badge absent, test A-button Cut, Rock Smash, Strength, Rock Climb, Surf, Waterfall, and Whirlpool with a party member knowing the move; accept and decline prompts, check effects/animations, and compare party-menu use. Repeat without a party member knowing the move to confirm rejection. Shore Surf still checks terrain and party Surf; ordinary script badge checks remain unchanged. Offline verification: `python3 scripts/build/patch_field_hm_badges.py build/a012 --verify`; compare member 146 against vanilla to ensure only the six badge instructions differ. Emulator playtesting remains required.
 
-**Out of scope (for now):** `FLAG_GOT_HM02`, Flash dungeon scripts, Surf terrain restrictions, collection-based field HMs ([Future-8 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection-deferred)).
+**Out of scope (for now):** `FLAG_GOT_HM02`, Flash dungeon scripts, Surf terrain restrictions, collection-based field HMs ([Future-14 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection)).
 
 ### Fly map — Kanto destinations
 
@@ -916,7 +916,7 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 
 **Status:** verified in-game.
 
-**Design:** [Battle-4](DESIGN-BATTLES.md#battle-4-experience) — full-party EXP per KO (not split), and the same living party members receive that KO’s EVs, including those at the badge cap. Battle-limit recipients when [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc) lands. Fainted bench mons get nothing. No Exp Share item required.
+**Design:** [Battle-4](DESIGN-BATTLES.md#battle-4-experience) — full-party EXP per KO (not split), and the same living party members receive that KO’s EVs, including those at the badge cap. Battle-limit recipients when [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters) lands. Fainted bench mons get nothing. No Exp Share item required.
 
 | What | Where |
 |------|--------|
@@ -933,7 +933,7 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 
 **Status:** level band and **species** stage adjust verified in-game (Sep 2026) — e.g. authored Alakazam → Abra/Kadabra at low caps; Gym Leader cap enabled. **Moves at scaled level:** fixed ([KB-16](#kb-16--encounter-moves-not-rebuilt-after-specieslevel-change)). Gym trainers use the ordinary level band and the Gym type filters in [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties).
 
-**Design:** [Battle-2](DESIGN-BATTLES.md#cap-ladder) — badge count → cap `10 + 4×badges` (max **80** at 16 badges). Ordinary trainers: uniform random level in **`[cap−4, cap]`**. Gym Leaders: **every slot at cap exactly**. Trainers never exceed **80** (Champion uncap does not apply to NPCs). Generated parties / dynamic battles: [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties), [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc).
+**Design:** [Battle-2](DESIGN-BATTLES.md#cap-ladder) — badge count → cap `10 + 4×badges` (max **80** at 16 badges). Ordinary trainers: uniform random level in **`[cap−4, cap]`**. Gym Leaders: **every slot at cap exactly**. Trainers never exceed **80** (Champion uncap does not apply to NPCs). Generated parties / dynamic battles: [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties), [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters).
 
 | Feature | Toggle | Where |
 |---------|--------|--------|
@@ -2047,7 +2047,7 @@ Field capacity spans `0x023C8000`–`0x023D6000`; battle capacity spans `0x023C4
 Before implementing any of the following, review the overlay split and measure current `build/output.bin` size. The last measured cleanup build (Nov 16, 2026) leaves **3,023 bytes** out of the **32,672-byte** custom-code allocation; this is shared headroom for all new features, not a separate allowance per system. The estimates below describe likely pressure on overlay 129, not measured byte requirements.
 
 - **[Future-3 — Unlimited learned moves](DESIGN-FUTURE.md#future-3-unlimited-learned-moves): large potential impact.** Shared Pokémon accessors, move learning, save format, and box storage cross field/battle boundaries. Plan data representation, save compatibility, and overlay residency before implementation; do not assume the full system fits in 129.
-- **[Future-8 — Dynamic rosters and universal PC](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc): large potential impact.** Collection access, Pokémon transfers, and shared party assumptions span multiple execution contexts. Plan resident adapters separately from battle roster tracking, AI, field services, and UI; assess RAM and save-storage requirements as well as code size.
+- **[Future-8 — Dynamic battle rosters](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters): large potential impact.** Collection access, Pokémon transfers, and shared party assumptions span multiple execution contexts. Plan resident adapters separately from battle roster tracking, AI, and battle UI. Assess RAM and save-storage requirements as well as code size. For [Future-9 — Portable PC](DESIGN-FUTURE.md#future-9-portable-pc), verify the field menu and native storage app can hand off control safely.
 - **[World-6 — Unown collection quest](DESIGN-WORLD.md#world-6-unown-collection-quest): moderate potential impact.** Encounter/form selection, collection progress, and collection-dependent stat calculation may extend shared 129 code. Keep location/form lists and other large tables in external data or verified field rodata; battle ability/damage and capture logic should use their appropriate overlays.
 - **[Wilds-3 — Encounter stage probabilities and context](DESIGN-WILDS.md#wilds-3-encounter-stage-evolution--devolution): small-to-moderate potential impact.** Wild stage adjustment executes in 129 while trainer generation executes in field code. Extend the shared rules carefully, keep probability tables outside 129, and avoid duplicating large stage-selection implementations.
 

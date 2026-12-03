@@ -144,7 +144,7 @@ Does not apply to:
 
 ## Design Goal
 
-Pokémon Centers are **optional convenience hubs**, not required stops for healing or storage: battles already restore the party afterward ([Battle-1](DESIGN-BATTLES.md#recovery)), and [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc) will provide PC access from the menu. Players can use the same services from any Center, avoiding unnecessary trips to specific NPCs across Johto and Kanto.
+Pokémon Centers are **optional convenience hubs**, not required stops for healing or storage: battles already restore the party afterward ([Battle-1](DESIGN-BATTLES.md#recovery)), and [Future-9](DESIGN-FUTURE.md#future-9-portable-pc) will provide PC access from the menu. Players can use the same services from any Center, avoiding unnecessary trips to specific NPCs across Johto and Kanto.
 
 ## Services
 

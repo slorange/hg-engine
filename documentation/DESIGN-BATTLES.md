@@ -15,7 +15,7 @@
 | [Battle-3. Gyms](#battle-3-gyms) | IMPLEMENTED |
 | [Battle-4. Experience](#battle-4-experience) | IMPLEMENTED |
 | [Battle-5. Generated trainer & Gym parties](#battle-5-generated-trainer--gym-parties) | IMPLEMENTED |
-| Dynamic battle rosters & universal PC | Moved — [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc) |
+| Dynamic battle rosters | Moved — [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters) |
 
 ---
 
@@ -44,7 +44,7 @@ Because recovery is automatic, and items cannot be used in battle, there is no m
 
 ## Equal Party sizes
 
-Deferred to [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc)
+Deferred to [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters)
 
 ---
 
@@ -140,7 +140,7 @@ The same non-fainted party members receive that KO’s EVs, including Pokémon a
 
 Combined with level caps, increased EXP should naturally push players to raise more Pokémon instead of just a permanent six.
 
-Will change with the dynamic rosters of [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters--universal-pc)
+Will change with the dynamic rosters of [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters)
 
 ---
 

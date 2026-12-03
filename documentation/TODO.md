@@ -2,10 +2,6 @@
 
 Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE.md) is intentionally out of scope here.
 
-**Policy** (why we remove vanilla content): [DESIGN-STORY.md § Story-3](DESIGN-STORY.md#story-3-story-and-script-policy). **Recipes:** [HACK-NOTES.md](HACK-NOTES.md).
-
-Once a change has been user tested and commit ready, remove it from this file and update [CHANGELOG.md](../CHANGELOG.md) if player-visible.
-
 ---
 
 ## Known bugs
@@ -27,18 +23,8 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## Wilds ([DESIGN-WILDS.md](DESIGN-WILDS.md))
-
-- **Wild ecology - remaining methods & specials** - **Still:** Swarms, Safari Zone
-- **Distance caps - Safari Zone** - **Not yet** hooked to distance table
-
----
-
 ## World ([DESIGN-WORLD.md](DESIGN-WORLD.md))
 
-- **Unown roamer map markers** - Show the current routes of Unown `!` in Johto and Unown `?` in Kanto on the Pokégear map using the same marker behavior as other roamers.
-- **Remove dev badge gate (Route 29 → 46)** - PoC **2-badge** gatehouse must go before release
-- **Endgame badge guards** - Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver.
 - **Dark Cave & Rock Tunnel (Flash)** - Entrance message until Flash (1 badge).
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
 - **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Earth, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
@@ -52,21 +38,11 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## Postgame
-
-- **Battle Frontier prizes** - See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
-- **Azure Flute reward and Arceus encounter** - Award the Azure Flute for registering all 17 Plates and connect the Ruins of Alph to the Arceus encounter at the Sinjoh Ruins. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
-- **Other Research Society completion rewards** - Restore repeatable TM10 for catching all 28 Unown forms, and decide and implement the reward for completing the 502-species Pokédex. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
-- **Tier 5 Research Society redemptions** - Enable token exchanges for the two Master Ball claims and six Mythical Pokémon opportunities. See [World-7 Tier 5 rewards](DESIGN-WORLD.md#planned-tier-5-rewards).
-
----
-
 ## Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
 
 ### Remaining rival events
 
 - Cherrygrove City - Silver is hidden by the intro. Restore the encounter and update the dialogue.
-- Victory Road, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
 - Mt. Moon - Verify the encounter and dialogue.
 - Route 22 – Giovanni event - The intro sets the hide flag for Silver's appearance.
 
@@ -79,8 +55,27 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - Rock Climb – Professor Oak in Pallet Town - Remove HM reward script.
 
+---
+
 ## Needs Design Decision
 
 - **Apricorn regrowth clock** - Whether or not to tie tree regrowth to the accelerated clock
 - **Safari Zone**
+- **Swarms**
 - **Rival Kanto Encounter locations**
+
+---
+
+## Lategame
+
+- **Unown roamer map markers** - Show the current routes of Unown `!` in Johto and Unown `?` in Kanto on the Pokégear map using the same marker behavior as other roamers.
+- **Endgame badge guards** - Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver.
+- **Remove dev badge gate (Route 29 → 46)** - PoC **2-badge** gatehouse must go before release
+- Rival Victory Road, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
+
+## Postgame
+
+- **Battle Frontier prizes** - See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
+- **Azure Flute reward and Arceus encounter** - Award the Azure Flute for registering all 17 Plates and connect the Ruins of Alph to the Arceus encounter at the Sinjoh Ruins. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
+- **Other Research Society completion rewards** - Restore repeatable TM10 for catching all 28 Unown forms, and decide and implement the reward for completing the 502-species Pokédex. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
+- **Tier 5 Research Society redemptions** - Enable token exchanges for the two Master Ball claims and six Mythical Pokémon opportunities. See [World-7 Tier 5 rewards](DESIGN-WORLD.md#planned-tier-5-rewards).
