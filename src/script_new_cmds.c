@@ -5,6 +5,7 @@
 #include "../include/game_clock.h"
 #include "../include/constants/file.h"
 #include "../include/constants/item.h"
+#include "../include/constants/moves.h"
 #include "../include/constants/save_arrays.h"
 #include "../include/constants/species.h"
 #include "../include/ecology/ecology_script.h"
@@ -37,11 +38,132 @@
 #define SCRIPT_NEW_CMD_RESEARCH_REWARDS     28
 #define SCRIPT_NEW_CMD_RESEARCH_AVAILABLE   29
 #define SCRIPT_NEW_CMD_RESEARCH_ADVICE      30
+#define SCRIPT_NEW_CMD_FIND_FIELD_MOVE_USER         31
+#define SCRIPT_NEW_CMD_BUFFER_FIELD_MOVE_USER       32
+#define SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION    33
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
 extern BOOL LONG_CALL FieldSystem_ApricornTree_HasFruit(FieldSystem *, LocalMapObject *);
 extern int LONG_CALL FieldSystem_ApricornTree_GetApricorn(FieldSystem *, LocalMapObject *);
+extern int LONG_CALL PokeParty_GetPokeCount(const struct Party *);
+extern int LONG_CALL CutAnimation_GetFacing(FIELD_PLAYER_AVATAR *);
+extern void *LONG_CALL CutAnimation_Start(FieldSystem *, int, struct PartyPokemon *, int);
+extern BOOL LONG_CALL CutAnimation_Wait(SCRIPTCONTEXT *);
+extern void LONG_CALL AbraTravel_SetNative(SCRIPTCONTEXT *, ScrCmdFunc);
+extern void LONG_CALL StartWaterfallInteraction(FieldSystem *, int);
+
+// The native script compares the result with 6 for "no move user".
+// Values starting at 7 encode a box and slot, never a party index.
+enum { FIELD_MOVE_NO_USER = 6, FIELD_MOVE_BOX_USER = 7 };
+
+static BOOL BoxMonKnowsFieldMove(struct BoxPokemon *mon, u16 move)
+{
+    if (!GetBoxMonData(mon, MON_DATA_SPECIES_EXISTS, NULL)
+        || GetBoxMonData(mon, MON_DATA_IS_EGG, NULL))
+        return FALSE;
+
+    for (int i = 0; i < MAX_MON_MOVES; i++) {
+        if (GetBoxMonData(mon, MON_DATA_MOVE1 + i, NULL) == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u16 FindCollectionMoveUser(void *save, u16 move)
+{
+    struct Party *party = SaveData_GetPlayerPartyPtr(save);
+    int count = PokeParty_GetPokeCount(party);
+    for (int i = 0; i < count; i++) {
+        if (BoxMonKnowsFieldMove(&Party_GetMonByIndex(party, i)->box, move))
+            return i;
+    }
+
+    PCStorage *storage = SaveArray_Get(save, SAVE_PC_STORAGE);
+    for (int box = 0; box < NUM_PC_BOXES; box++) {
+        for (int slot = 0; slot < MONS_PER_BOX; slot++) {
+            if (BoxMonKnowsFieldMove(PCStorage_GetMonByIndexPair(storage, box, slot), move))
+                return FIELD_MOVE_BOX_USER + box * MONS_PER_BOX + slot;
+        }
+    }
+    return FIELD_MOVE_NO_USER;
+}
+
+static struct BoxPokemon *GetFieldMoveUser(void *save, u16 user)
+{
+    if (user < FIELD_MOVE_NO_USER) {
+        struct Party *party = SaveData_GetPlayerPartyPtr(save);
+        if (user < PokeParty_GetPokeCount(party))
+            return &Party_GetMonByIndex(party, user)->box;
+    } else if (user >= FIELD_MOVE_BOX_USER && user < FIELD_MOVE_BOX_USER + NUM_PC_BOXES * MONS_PER_BOX) {
+        PCStorage *storage = SaveArray_Get(save, SAVE_PC_STORAGE);
+        int slot = user - FIELD_MOVE_BOX_USER;
+        return PCStorage_GetMonByIndexPair(storage, slot / MONS_PER_BOX, slot % MONS_PER_BOX);
+    }
+    return NULL;
+}
+
+// The A-button shore check only compares the result with 0xFF.
+u32 CollectionMoveTerrainCheck(void *save, u16 move)
+{
+    return FindCollectionMoveUser(save, move) == FIELD_MOVE_NO_USER ? 0xFF : 0;
+}
+
+BOOL TryCollectionWaterfall(FieldSystem *field, int direction)
+{
+    if (FindCollectionMoveUser(field->savedata, MOVE_WATERFALL) == FIELD_MOVE_NO_USER)
+        return FALSE;
+    StartWaterfallInteraction(field, direction);
+    return TRUE;
+}
+
+// Overlay 1 keeps this pointer until the traversal animation ends. Its field
+// tasks are serialized, so only one boxed traversal performer can be in use.
+static struct PartyPokemon sBoxedTraversalPerformer;
+
+struct PartyPokemon *GetTraversalMoveUser(FieldSystem *field, u16 user)
+{
+    struct BoxPokemon *mon = GetFieldMoveUser(field->savedata, user);
+    if (user < FIELD_MOVE_BOX_USER || !mon)
+        return (struct PartyPokemon *)mon;
+
+    CopyBoxPokemonToPokemon(mon, &sBoxedTraversalPerformer);
+    return &sBoxedTraversalPerformer;
+}
+
+static BOOL WaitForBoxedFieldMove(SCRIPTCONTEXT *ctx)
+{
+    if (!CutAnimation_Wait(ctx))
+        return FALSE;
+    sys_FreeMemoryEz((void *)ctx->data[3]);
+    ctx->data[3] = 0;
+    return TRUE;
+}
+
+static BOOL PlayFieldMoveAnimation(SCRIPTCONTEXT *ctx, u16 user)
+{
+    struct BoxPokemon *mon = GetFieldMoveUser(ctx->fsys->savedata, user);
+    if (!mon)
+        return FALSE;
+
+    // The native animation retains the Pokémon until its wait callback completes.
+    struct PartyPokemon *performer;
+    ScrCmdFunc wait = CutAnimation_Wait;
+    if (user < FIELD_MOVE_NO_USER) {
+        performer = (struct PartyPokemon *)mon;
+    } else {
+        performer = sys_AllocMemory(HEAPID_WORLD, sizeof(*performer));
+        if (!performer)
+            return FALSE;
+        CopyBoxPokemonToPokemon(mon, performer);
+        ctx->data[3] = (u32)performer;
+        wait = WaitForBoxedFieldMove;
+    }
+    void **work = GetEvScriptWorkMemberAdrs(ctx->fsys, SCRIPTENV_GENERIC_WORK_PTR);
+    *work = CutAnimation_Start(ctx->fsys, 0, performer, CutAnimation_GetFacing(ctx->fsys->playerAvatar));
+    AbraTravel_SetNative(ctx, wait);
+    return TRUE;
+}
 
 // Indexed by the seven consecutive fossil item IDs, starting at Root Fossil.
 static const u16 sFossilSpecies[] = {
@@ -258,6 +380,20 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_FIND_FIELD_MOVE_USER:
+        // The move index takes the final byte of the replaced CheckMoveInParty.
+        SetScriptVar(0x800C, FindCollectionMoveUser(ctx->fsys->savedata,
+                     arg0 | ((u16)ScriptReadByte(ctx) << 8)));
+        break;
+    case SCRIPT_NEW_CMD_BUFFER_FIELD_MOVE_USER: {
+        struct BoxPokemon *mon = GetFieldMoveUser(ctx->fsys->savedata, VarGet(ctx->fsys, arg0));
+        MessageFormat **format = GetEvScriptWorkMemberAdrs(ctx->fsys, SCRIPTENV_MSGFMT);
+        if (mon)
+            BufferBoxMonNickname(*format, 0, mon);
+        break;
+    }
+    case SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION:
+        return PlayFieldMoveAnimation(ctx, VarGet(ctx->fsys, arg0));
     case SCRIPT_NEW_CMD_RESEARCH_PROGRESS:
         ReadResearchProgress(ctx->fsys->savedata);
         break;

@@ -67,5 +67,6 @@ BOOL PCStorage_PlaceMonInBoxFirstEmptySlot(PCStorage *storage, u32 boxno, struct
 BOOL PCStorage_PlaceMonInFirstEmptySlotInAnyBox(PCStorage *storage, struct BoxPokemon *boxMon);
 int PCStorage_CountEmptySpotsInAllBoxes(PCStorage *storage);
 void PCStorage_SetBoxModified(PCStorage *storage, u8 boxno);
+struct BoxPokemon *PCStorage_GetMonByIndexPair(PCStorage *storage, u32 boxno, u32 slotno);
 
 #endif // INCLUDE_POKEMON_STORAGE_SYSTEM_H

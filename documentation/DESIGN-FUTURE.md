@@ -373,10 +373,6 @@ Ideas that do not have their own `Future-*` section yet.
 - **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
 - **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
 
-## Field HMs from the full collection
-
-Preferred design: when the player interacts directly with an overworld obstacle or a Headbutt tree, a Pokémon **anywhere in the collection** (party or box) can perform the action if it **knows the move** and the usual field conditions are met. Fly and Flash remain party-menu actions and require a Pokémon in the field party that knows the move. The [World-3 progression](DESIGN-WORLD.md#badge--field-abilities-single-reference) determines when the player can obtain the HMs and TMs.
-
 ---
 
 # Priority

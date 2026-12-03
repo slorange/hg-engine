@@ -3,6 +3,29 @@
 
 .open "base/overlay/overlay_0001.bin", 0x021E5900
 
+// The hooked shore check receives SaveData and MOVE_SURF. Successful checks
+// continue to the original Surf script. The surrounding terrain checks stay.
+.org 0x021E7530
+ldr r0, [r5, 0xC]
+mov r1, 57
+.org 0x021E7538
+cmp r0, 0xFF
+beq 0x021E7550
+b 0x021E754C
+
+// Let movement run the cheap Waterfall terrain test without reading the PC.
+.org 0x021E6BB6
+.area 0x14, 0
+mov r0, 2
+orr r6, r0
+b 0x021E6BCA
+.endarea
+
+// Preserve the result from TryCollectionWaterfall. It runs after the native
+// movement dispatcher verifies direction, Surf state, and waterfall terrain.
+.org 0x021F2532
+nop
+
 //.org 0x021F73C4
 //
 //.halfword NUM_OF_MON_OVERWORLDS + 0x1E4 // update the limiter

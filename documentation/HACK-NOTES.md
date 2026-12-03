@@ -649,8 +649,8 @@ Vanilla `FieldMove_Check*` (arm9 ~`0x02067F00`) calls `PlayerProfile_TestBadgeFl
 | What | Where |
 |------|--------|
 | Hook | `src/field_move_badge.c` → `PlayerProfile_TestBadgeFlag_hook` @ arm9 `0x02028F98` |
-| Bypass | When caller LR is in `0x02067F87`–`0x0206888B` (party field-move checks) or equals `0x021E7539` (overlay 1 shore Surf check), return TRUE |
-| Shared interaction scripts | `scripts/build/patch_field_hm_badges.py`, wired through `narcs.mk`, patches member **146**: Cut, Rock Smash, Strength, Rock Climb, Waterfall, Whirlpool. Replace each six-byte `CheckBadge` with six-byte `SetVar TRUE`, preserving offsets and all other script bytes; disabled setting leaves vanilla checks |
+| Party-menu bypass | When caller LR is in `0x02067F87`–`0x0206888B` (party field-move checks), return TRUE |
+| Direct interactions | `scripts/build/patch_field_hm_badges.py`, wired through `narcs.mk`, patches member **146**. The direct actions check for a learned move across the party and PC regardless of the party-menu badge bypass setting |
 | Preserved | Mart badge shelves (`ScrCmd_MartBuy`, LR in field overlay ~`0x023Cxxxx`), TM teach helpers, other script/map gates |
 
 **Vanilla per-move badge checks** (pret `field_move.c`; rebases: re-scan arm9 for `bl #0x02028F98` from `FieldMove_Check*`):
@@ -670,9 +670,11 @@ Flash and Headbutt have **no** `TestBadgeFlag` call in vanilla field-move checks
 
 **Test:** new save with `OPENWORLD_TESTING_GRANTS` → Mom HM02 → teach Fly → party menu Fly without Storm Badge; Goldenrod dept mart still gates shelves by badge count; Gym-granted HM (e.g. Cut as 2nd badge) usable without owning that Leader’s vanilla badge flag.
 
-**Direct interaction regression checks (Nov 2026):** with the corresponding vanilla badge absent, test A-button Cut, Rock Smash, Strength, Rock Climb, Surf, Waterfall, and Whirlpool with a party member knowing the move; accept and decline prompts, check effects/animations, and compare party-menu use. Repeat without a party member knowing the move to confirm rejection. Shore Surf still checks terrain and party Surf; ordinary script badge checks remain unchanged. Offline verification: `python3 scripts/build/patch_field_hm_badges.py build/a012 --verify`; compare member 146 against vanilla to ensure only the six badge instructions differ. Emulator playtesting remains required.
+**Direct field moves from storage:** Cut, Rock Smash, Strength, Rock Climb, Surf, Waterfall, Whirlpool, and Headbutt use command **208**, subcommands **31–33**, to find the first non-Egg Pokémon that knows the move, buffer its nickname, and play the shared show-Pokémon effect where applicable. The search checks the party first, then the PC in box and slot order. The native traversal tasks in overlay **1** share a performer resolver at **0x021F3100** and use a temporary boxed copy for the duration of the serialized field task. Shore Surf checks the collection at **0x021E7534** during the A-button interaction. Waterfall checks at **0x021F252E**, after the movement handler confirms direction, Surf state, and waterfall terrain. The earlier check at **0x021E6BBE** ran on ordinary movement updates and caused lag when no party Pokémon knew Waterfall.
 
-**Out of scope (for now):** `FLAG_GOT_HM02`, Flash dungeon scripts, Surf terrain restrictions, collection-based field HMs ([Future-14 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection)).
+**Verification:** Run `python3 scripts/build/patch_field_hm_badges.py build/a012 --verify`. Playtest direct actions with a party user, a boxed-only user, and no user even when the HM is in the Bag. Check prompt cancellation, both Waterfall directions, shore Surf, Strength boulder movement, and a Headbutt encounter. Cut with a boxed user has passed playtesting. The other seven moves await emulator coverage.
+
+**Out of scope (for now):** `FLAG_GOT_HM02`, Flash dungeon scripts, and changes to Surf terrain restrictions ([Future-14 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection)).
 
 ### Fly map — Kanto destinations
 
