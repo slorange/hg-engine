@@ -16,7 +16,6 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 | [Future-7. Trainer party improvements](#future-7-trainer-party-improvements) |
 | [Future-8. Dynamic battle rosters & universal PC](#future-8-dynamic-battle-rosters--universal-pc) |
 | [Future-10. Living trainers & interactions](#future-10-living-trainers--interactions) |
-| [Future-11. Pokémon Research Society](#future-11-pokémon-research-society) |
 | [Future-12. Legendary and Mythical Pokémon](#future-12-legendary-and-mythical-pokémon) |
 | [Future-14. Other potential changes](#future-14-other-potential-changes) |
 | [Priority](#priority) |
@@ -303,29 +302,11 @@ The experiential goal matters more than literally simulating every trainer off-s
 
 Living trainers are not exclusively battle dispensers.
 
-### Pokémon location requests
-
-A trainer may ask for a species location. If the player has encountered the requested Pokémon, they can provide a location from **generated ecology** ([Wilds-6](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle)). Rewards: items, money, encounter info, TMs, etc.
-
-### Encounter information
-
-Trainers may tell the player where undiscovered species can be found (ecology data). Gym Leaders offer [Pokémon hints](DESIGN-BATTLES.md#pokémon-hints) after the first Gym clear and after rematch wins.
-
-### Pokémon trades / item trading
-
-Some trainers request trades or buy/sell items (sink for duplicates; source for rare TMs / held gear).
-
-### TMs
-
-Some trainers provide renewable access to otherwise rare TMs ([Items-2](DESIGN-ITEMS.md#items-2-tms)) — alternative to putting everything in static marts.
-
-### Gym advice / other quests
-
-Information about nearby undefeated Gyms or scaled teams; additional lightweight interactions TBD.
-
-## Field population (living trainers)
-
-Investigate map-level trainer generation, movement, placement, location-weighted distributions, and non-battle interactions. Existing trainers receive their levels at battle start under [Battle-2](DESIGN-BATTLES.md#trainer-scaling).
+- A trainer may ask for a species location. If the player has encountered the requested Pokémon, they can provide a location from **generated ecology** ([Wilds-6](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle)). Rewards: items, money, encounter info, TMs, etc.
+- Trainers may tell the player where undiscovered species can be found (ecology data). Gym Leaders offer [Pokémon hints](DESIGN-BATTLES.md#pokémon-hints) after the first Gym clear and after rematch wins.
+- Some trainers request trades or buy/sell items (sink for duplicates; source for rare TMs / held gear).
+- Some trainers provide renewable access to otherwise rare TMs ([Items-2](DESIGN-ITEMS.md#items-2-tms)) — alternative to putting everything in static marts.
+- Information about nearby undefeated Gyms or scaled teams; additional lightweight interactions TBD.
 
 ## Technical investigation
 
@@ -334,86 +315,9 @@ Investigate map-level trainer generation, movement, placement, location-weighted
 
 ---
 
-# Future-11. Pokémon Research Society
-
-The Pokémon Research Society has representatives in every [Pokémon Center hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). The left researcher explains the Society and offers advice. The middle researcher registers discoveries, reports progress, and issues research tokens. The right researcher trades tokens for rewards.
-
-The Society tracks Arceus Plates, [Unown forms](DESIGN-WORLD.md#world-6-unown-collection-quest), and Pokédex entries. Its rewards include items and Pokémon unavailable through regular ecology, including additional starters and, eventually, legendary or mythical Pokémon.
-
-## Plate research
-
-All **17 plates**, including the Pixie Plate, are distributed across Johto and Kanto. Some are reserved for the postgame to gate the final reward. The researcher registers each plate and returns it to the player. Locations either replace unused vanilla quests and locations or encourage exploration in unnecessary caves.
-
-Proposed locations
-
-- **Meadow** — Sprout Tower (done)
-- **Insect** — Lapras's spot in Union Cave or Farfetch'd quest (done, Lapras)
-- **Pixie** — Route 34 trainer trio or Copycat quest (done, Route 34 trio)
-- **Iron** — Olivine Lighthouse (done)
-- **Fist** — Mt mortar (done)
-- **Splash** — Red Gyarados (done)
-- **Icicle** — Ice Path or Seafoam (done)
-- **Draco** — Dragon's Den (done)
-- **Dread** — Dark Cave (done)
-- **Mind** — Whirl Islands or Copycat quest
-- **Spooky** — Lavender Town
-- **Zap** — Power Plant
-- **Earth** — Diglett's Cave
-- **Stone** — Rock Tunnel
-- **Flame** — Burned Tower or Seafoam
-- **Toxic** — Route 13/14
-- **Sky** — Outside Mt. Silver
-
-Plates will be boosted to grant a larger damage bonus than ordinary type-boosting items.
-
-### Hidden Power
-
-Using a plate on a Pokémon sets its Hidden Power to the plate's type. The plate is not consumed. (done)
-
-## Progress tracking
-
-The three research tracks contribute to a shared progress total. Plates account for **34%**, Unown forms for **28%**, and caught Pokédex entries for **38%**. The Pokédex track includes all **502 species** in [Wilds-5](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope). Each plate adds **2 percentage points**, each Unown form adds **1 percentage point**, and roughly **13 Pokédex entries** add **1 percentage point**. The Society displays the three counts and rounds the overall percentage down to a whole number.
-
-Players earn one research token at each 2% milestone. The tier sequence from 2% to 100% is `1, 1, 1, 2, 1, 1, 2, 1, 2, 1 | 2, 1, 3, 2, 1, 3, 2, 1, 3, 4 | 3, 1, 2, 2, 5, 3, 2, 4, 1, 3 | 2, 3, 4, 2, 5, 3, 5, 4, 5, 3 | 5, 4, 5, 3, 5, 4, 5, 4, 4, 4`. In total this awards 12 Tier 1, 11 Tier 2, 10 Tier 3, 9 Tier 4, and 8 Tier 5 tokens. The middle researcher issues unclaimed tokens when the player checks in. Each tier stacks in the Bag, and players cannot sell, toss, or give away tokens.
-
-## Tiered Rewards
-
-Players redeem tickets for Pokémon or items in five reward tiers. Pokemon are removed from the list if they are already registered in the pokedex. Items can only be claimed the listed number of times
-
-| Tier | Pokémon rewards |
-| ---- | --------------- |
-| 1 | Kecleon, Delibird, Spinda, Chatot, 3x apricorn bundle, 3x rare candies, 2x evo item bundle |
-| 2 | 12 starter Pokémon, evo item bundle, bottle cap bundle |
-| 3 | Togepi, Wynaut, Riolu, Lapras, Munchlax, Spiritomb, evo item bundle, bottle cap bundle, mint bundle, Ability Capsule |
-| 4 | Ability Patch x3, Gold Bottle cap x3, mint bundle x3 |
-| 5 | Six Mythical Pokémon opportunities, Masterball x2 |
-
-Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs and require a free party slot. The other Pokémon in tiers 1–4 are awarded at level 10 and go to the PC if the party is full. Each Egg reward can be claimed once.
-
-Each Apricorn bundle contains five Apricorns in each of four distinct random colors. Each Rare Candy claim gives five candies, up to three claims. Each evolution bundle grants four independent draws from the evolution stones and dedicated evolution items used by the release roster. Fire, Water, Leaf, and Thunder Stones have twice the weight of each other item. Each Bottle Cap bundle gives three Bottle Caps. Each mint bundle gives an Adamant Mint, a Modest Mint, and three other distinct random mints.
-
-### Mythical Pokémon
-
-Tier 5 generally gives players a clue about a sighting or an encounter. Manaphy is awarded as an Egg.
-
-- **Mew** — Nugget Bridge or outside the S.S. Aqua
-- **Deoxys** — the Route 3 meteorites
-- **Manaphy** — Egg reward
-- **Celebi** — GS Ball reward
-- **Shaymin** — Erika's Gym
-- **Jirachi** — Olivine Lighthouse
-
-## Bonus rewards
-
-Registering every plate earns the **Azure Flute**. Bringing it to the Ruins of Alph brings us to the Sinjoh Ruins for an Arceus encounter.
-
-Completing the Unown collection and completing the Pokédex also earn bonus rewards. The rewards are undecided.
-
----
-
 # Future-12. Legendary and Mythical Pokémon
 
-Legendary and Mythical Pokémon are found through fixed encounters, roaming, and special events. Some encounters keep their vanilla locations, while others give players a reason to revisit landmarks in Johto and Kanto. The [Pokémon Research Society](#future-11-pokémon-research-society) helps players find several Mythical Pokémon.
+Legendary and Mythical Pokémon are found through fixed encounters, roaming, and special events. Some encounters keep their vanilla locations, while others give players a reason to revisit landmarks in Johto and Kanto. The [Pokémon Research Society](DESIGN-WORLD.md#world-7-pokémon-research-society) helps players find several Mythical Pokémon.
 
 ## Johto and Kanto landmarks
 
@@ -459,7 +363,7 @@ Ideas that do not have their own `Future-*` section yet.
 - **Evolution levels** — review evolution levels. Ponyta → Rapidash at level 40 is tragic
 - **Pokémon balance** — every species reasonably viable; encounter rarity roughly reflects power; adjust BST, abilities, and learnsets as needed.
 - **Battle AI** — increase switching for type matchups when no good damaging move is available.
-- **Separate Blackthorn and Battle Frontier shops** — give each shop its own inventory so Blackthorn’s themed stock can change independently of the Battle Frontier.
+- **Seperate Blackthorn and Battle Frontier shops** — give each shop its own inventory so Blackthorn’s themed stock can change independently of the Battle Frontier.
 - Other Misc notes in [SCRATCHPAD.txt](SCRATCHPAD.txt)
 - **Precision Ball** — increased catch rate when the target has exactly **1 HP** remaining.
 - **Weather Ball** — increased catch rate during active weather (rain, sun, hail, sandstorm).
@@ -489,7 +393,6 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | [Future-8](#future-8-dynamic-battle-rosters--universal-pc) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | — |
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
 | [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | — |
-| [Future-11](#future-11-pokémon-research-society) Pokémon Research Society | 7 | 3 | 3 | 2 | 2 | 3 | — |
 | [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |
 | [Future-1](#future-1-daycare-breeding--ev-training) Daycare, Breeding & EV Training | 4 | 2 | 3 | 2 | 2 | 1 | — |
 | [Future-4](#future-4-map-editing--world-connectivity-wishlist) Map connectivity | 2 | 4 | 2 | 4 | 1 | 3 | — |

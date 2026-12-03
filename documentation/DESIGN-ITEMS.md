@@ -83,7 +83,7 @@ Curated prize lists aligned with the matrix (not the ground/hidden random pool, 
 
 ## Pokédex milestone rewards
 
-**Pokédex completion thresholds** grant rare items. Milestones are **curated** (specific rewards at specific counts), not random rolls from the ground/hidden pool. Exact items, amounts, and thresholds TBD. The research society in Pokémon Centers may be where these are claimed ([Future-11](DESIGN-FUTURE.md#future-11-pokémon-research-society)).
+Caught Pokédex entries contribute toward [Research Society milestones](DESIGN-WORLD.md#progress-tracking). The Society exchanges the tokens earned at those milestones for [curated prizes](DESIGN-WORLD.md#tiered-rewards).
 
 ## Mints, Bottle Caps, Ability Capsules and Patches
 
@@ -97,7 +97,7 @@ Curated prize lists aligned with the matrix (not the ground/hidden random pool, 
 
 **Bottle Caps.** Silver and Gold Caps cannot be used. Hyper Training is not implemented.
 
-**Hidden Power** type is set by using an Arceus Plate on the Pokémon. The plate stays in the bag ([Future-11](DESIGN-FUTURE.md#hidden-power)). Until then, the type stays IV-dependent. The Unown collection scales Hidden Power’s power ([World-6](DESIGN-WORLD.md#world-6-unown-collection-quest)).
+**Hidden Power** type is set by using an Arceus Plate on the Pokémon. The plate stays in the bag ([World-7](DESIGN-WORLD.md#hidden-power)). Until then, the type stays IV-dependent. The Unown collection scales Hidden Power’s power ([World-6](DESIGN-WORLD.md#world-6-unown-collection-quest)).
 
 ---
 

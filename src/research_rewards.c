@@ -1,7 +1,9 @@
 #include "bag.h"
 #include "constants/file.h"
+#include "constants/save_arrays.h"
 #include "constants/species.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "research_rewards.h"
 #include "save.h"
 
@@ -174,8 +176,6 @@ static BOOL AddBundle(BAG_DATA *bag, struct ResearchRewardReceipt *receipt, u16 
 static u16 GiveResearchEgg(void *save, u16 species)
 {
     struct Party *party = SaveData_GetPlayerPartyPtr(save);
-    if (party->count >= party->maxPossibleCount)
-        return REWARD_PARTY_FULL;
     struct PartyPokemon *egg = AllocMonZeroed(HEAPID_WORLD);
     if (egg == NULL)
         return REWARD_RETRY;
@@ -183,9 +183,14 @@ static u16 GiveResearchEgg(void *save, u16 species)
     SetEggStats(egg, species, 1, Sav2_PlayerData_GetProfileAddr(save), 3, sub_02017FE4(1, 13));
     ClearMonMoves(egg);
     InitBoxMonMoveset(&egg->box);
-    BOOL added = PokeParty_Add(party, egg);
+    u16 result = REWARD_STORAGE_FULL;
+    if (party->count < party->maxPossibleCount && PokeParty_Add(party, egg)) {
+        result = REWARD_GIVEN;
+    } else if (PCStorage_PlaceMonInFirstEmptySlotInAnyBox(SaveArray_Get(save, SAVE_PC_STORAGE), &egg->box)) {
+        result = REWARD_SENT_TO_PC;
+    }
     sys_FreeMemoryEz(egg);
-    return added ? REWARD_GIVEN : REWARD_PARTY_FULL;
+    return result;
 }
 
 static u16 DeliverReward(void *save, BAG_DATA *trial, const struct ResearchReward *reward,

@@ -36,6 +36,7 @@
 #define SCRIPT_NEW_CMD_RESEARCH_PROGRESS    27
 #define SCRIPT_NEW_CMD_RESEARCH_REWARDS     28
 #define SCRIPT_NEW_CMD_RESEARCH_AVAILABLE   29
+#define SCRIPT_NEW_CMD_RESEARCH_ADVICE      30
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -51,6 +52,10 @@ static const u16 sFossilSpecies[] = {
 // Keep these flags in sync with scr_seq_center_plates.s.
 #define RESEARCH_FIRST_PLATE_FLAG 2895
 #define RESEARCH_PLATE_COUNT 17
+#define VAR_RESEARCH_REPORTED_UNOWN 0x4168
+#define VAR_RESEARCH_REPORTED_PLATES 0x4169
+#define VAR_RESEARCH_REPORTED_DEX 0x416A
+#define VAR_RESEARCH_REPORTED_LETTER_HINT 0x416B
 #define VAR_RESEARCH_TOKENS_ISSUED 0x416E
 #define RESEARCH_TOKENS_IN_BAG 0x8000
 
@@ -98,20 +103,60 @@ static BOOL DeliverResearchTokens(void *save, SCRIPT_STATE *state, u16 first, u1
     return delivered;
 }
 
-static void ReadResearchProgress(void *save)
+static void CountResearch(void *save, u16 *plates, u16 *unown, u16 *caught)
 {
     SCRIPT_STATE *state = SavArray_Flags_get(save);
     struct Save_DexData *dex = SaveData_GetDexPtr(save);
-    u16 plates = 0;
-    u16 caught = 0;
-    u16 unown = Pokedex_CountCaughtUnown(dex);
+    *plates = 0;
+    *caught = 0;
+    *unown = Pokedex_CountCaughtUnown(dex);
 
     for (u16 index = 0; index < RESEARCH_PLATE_COUNT; index++)
-        plates += CheckScriptFlagPassSave(state, RESEARCH_FIRST_PLATE_FLAG + index) != 0;
+        *plates += CheckScriptFlagPassSave(state, RESEARCH_FIRST_PLATE_FLAG + index) != 0;
     for (u16 species = SPECIES_BULBASAUR; species <= SPECIES_ARCEUS; species++)
-        caught += GetCaughtFlag(dex, species) != 0;
+        *caught += GetCaughtFlag(dex, species) != 0;
     for (u16 index = 0; index < NELEMS(sResearchDexExtras); index++)
-        caught += GetCaughtFlag(dex, sResearchDexExtras[index]) != 0;
+        *caught += GetCaughtFlag(dex, sResearchDexExtras[index]) != 0;
+}
+
+static u16 ResearchMissingLetter(struct Save_DexData *dex)
+{
+    u16 letter = 0;
+    while (letter < 26 && Pokedex_HasCaughtUnownForm(dex, letter))
+        letter++;
+    return letter;
+}
+
+static void ReadResearchAdvice(void *save)
+{
+    SCRIPT_STATE *state = SavArray_Flags_get(save);
+    const u8 plateClues[] = { 3, 10, 16, 15, 5, 1, 4, 13, 14 };
+    u16 plate = 0;
+    while (plate < NELEMS(plateClues)
+           && CheckScriptFlagPassSave(state, RESEARCH_FIRST_PLATE_FLAG + plateClues[plate]))
+        plate++;
+
+    SetScriptVar(0x8000, GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_UNOWN));
+    SetScriptVar(0x8001, GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_PLATES));
+    SetScriptVar(0x8002, GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_DEX));
+    // Letter and Plate hints are consecutive texts, followed by the fallback.
+    SetScriptVar(0x8003, 216 + GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_LETTER_HINT));
+    SetScriptVar(0x8004, 243 + plate);
+}
+
+static void ReadResearchProgress(void *save)
+{
+    SCRIPT_STATE *state = SavArray_Flags_get(save);
+    u16 plates, unown, caught;
+    CountResearch(save, &plates, &unown, &caught);
+    u16 oldUnown = GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_UNOWN);
+    u16 oldPlates = GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_PLATES);
+    u16 oldDex = GetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_DEX);
+    SetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_UNOWN, unown);
+    SetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_PLATES, plates);
+    SetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_DEX, caught);
+    SetScriptVarPassSave(state, VAR_RESEARCH_REPORTED_LETTER_HINT,
+                         ResearchMissingLetter(SaveData_GetDexPtr(save)));
 
     u16 progress = 2 * plates + unown + (38 * caught) / RESEARCH_DEX_COUNT;
     u16 milestone = progress / 2;
@@ -133,6 +178,13 @@ static void ReadResearchProgress(void *save)
     SetScriptVar(0x8004, RESEARCH_DEX_COUNT);
     SetScriptVar(0x8005, delivered && end - first > redeemed ? end - first - redeemed : 0);
     SetScriptVar(0x8006, !delivered);
+    SetScriptVar(0x8007, unown > oldUnown ? unown - oldUnown : 0);
+    SetScriptVar(0x8008, plates > oldPlates ? plates - oldPlates : 0);
+    SetScriptVar(0x8009, caught > oldDex ? caught - oldDex : 0);
+    // The field's variable-message command still uses an eight-bit text index.
+    static const u8 totalMessages[] = {80, 81, 83, 84, 85, 86, 87, 88};
+    u8 reveal = (unown >= 24) | ((plates >= 14) << 1) | ((caught >= 450) << 2);
+    SetScriptVar(0x800B, totalMessages[reveal]);
 }
 
 static u16 RestoreFossil(void *save, u16 item)
@@ -225,6 +277,9 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
     case SCRIPT_NEW_CMD_RESEARCH_AVAILABLE:
         SetScriptVar(0x800C, ResearchReward_IsAvailable(ctx->fsys->savedata, arg0));
+        break;
+    case SCRIPT_NEW_CMD_RESEARCH_ADVICE:
+        ReadResearchAdvice(ctx->fsys->savedata);
         break;
     case SCRIPT_NEW_CMD_FOSSIL_RESTORATION: {
         void *save = ctx->fsys->savedata;

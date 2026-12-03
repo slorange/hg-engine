@@ -14,7 +14,8 @@
 | [World-3. HMs and Field Moves](#world-3-hms-and-field-moves) | IMPLEMENTED |
 | [World-4. Accelerated day/night cycle](#world-4-accelerated-daynight-cycle) | IMPLEMENTED |
 | [World-5. Shared Pokémon Center Hub](#world-5-shared-pokémon-center-hub) | IMPLEMENTED |
-| [World-6. Unown collection quest](#world-6-unown-collection-quest) | IMPLEMENTED |
+| [World-6. Unown collection quest](#world-6-unown-collection-quest) | PARTIALLY IMPLEMENTED |
+| [World-7. Pokémon Research Society](#world-7-pokémon-research-society) | PARTIALLY IMPLEMENTED |
 | Living trainers & interactions | Moved — [Future-10](DESIGN-FUTURE.md#future-10-living-trainers--interactions) |
 
 ---
@@ -155,7 +156,7 @@ Pokémon Centers are **optional convenience hubs**, not required stops for heali
 | **Apricorn crafting** | Instantly exchange eligible Apricorns in the Bag for specialty balls, one per Apricorn, for $100 per ten Apricorns rounded up. The eight recipes follow [Items-6](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance). | Implemented |
 | **Fossil restoration** | A fossil enthusiast revives any of the seven Gen 1–4 fossils for $500. The restored Pokémon is level 20 and goes straight to the PC if the party is full. If both the party and PC are full, the player keeps the fossil and the fee. | Implemented |
 
-[Future-11](DESIGN-FUTURE.md#future-11-pokémon-research-society) plans to add researchers to the shared hub so players can register Arceus Plates and claim plate and Pokédex rewards.
+[World-7](#world-7-pokémon-research-society) covers the hub's Research Society, which records discoveries and redeems research tokens.
 
 Other services may be added as future systems develop. Keep location-specific shops and rewards in the world when they provide a meaningful reason to explore.
 
@@ -168,6 +169,8 @@ Individual Centers’ NPCs do not carry over into the shared interior. The actua
 ---
 
 # World-6. Unown collection quest
+
+**Status: PARTIALLY IMPLEMENTED**
 
 Collect all **28 Unown forms** across Johto and Kanto on a fresh run. Each **unique form caught** and registered in the Pokédex **permanently** improves **all Unown** and increases **Hidden Power's base power for every Pokémon**. Wild encounters provide all 28 forms.
 
@@ -182,7 +185,7 @@ Unown's base stats and Hidden Power's base power scale linearly from 0 unique fo
 
 Unown's base catch rate falls geometrically from **255** on the first new form to **3** on the 28th. With `n` unique forms already caught, the base catch rate is `round(255 × (3 / 255)^(min(n, 27) / 27))`. Each new form divides the unrounded rate by about **1.18**. Integer rounding can give adjacent stages the same rate. Duplicate catches leave the rate unchanged, and the rate stays at **3** after completion.
 
-- **Hidden Power type** stays **IV-dependent** until the player sets it with an Arceus Plate ([Future-11](DESIGN-FUTURE.md#hidden-power)). The plate is not consumed.
+- **Hidden Power type** stays **IV-dependent** until the player sets it with an Arceus Plate ([World-7](#hidden-power)). The plate is not consumed.
 - **Typelessness (Unown only):** Unown has no type weaknesses, resistances, immunities, or STAB, even when its ability is suppressed.
 - **Ability (Unown only):** **Runic Power** multiplies ordinary move damage by **1.33×**. Ability suppression disables the damage bonus. Fixed-damage moves keep their stated damage.
 - **EV yield:** **1 HP** and **1 Sp. Atk**.
@@ -204,28 +207,15 @@ The level up set is meant to make it harder to catch Unown as the level increase
 
 Each location’s **theme word** lists the **unique letter forms** that can appear there. Letters may overlap between locations.
 
-| Location | Theme / available forms |
-| -------- | ------------------------ |
-| Ruins of Alph | RUINS + ALPH + UNOWN |
-| Dark Cave | DARK |
-| Union Cave | UNION |
-| Slowpoke Well | SLOW |
-| Ilex Forest | ILEX |
-| Sprout Tower | GROW |
-| Burned Tower | FIRE |
-| Bell Tower | BELL |
-| Mt. Mortar | MORTAR |
-| Lake of Rage | RAGE |
-| Ice Path | ICE |
-| Dragon's Den | DRAGON |
-| Whirl Islands | WHIRL |
-| Mt. Moon | MOON |
-| Rock Tunnel | ROCK |
-| Diglett's Cave | DIG |
-| Seafoam Islands | FROST |
-| Victory Road | VICTORY |
-| Tohjo Falls | TOHJO |
-| Cinnabar Island | MAGMA |
+| Location | Theme / available forms | Location | Theme  | Location | Theme  |
+| -------- | ------------------------ | -------- | -------- | -------- | -------- |
+| Ruins of Alph | RUINS + ALPH + UNOWN | Bell Tower | BELL | Rock Tunnel | ROCK |
+| Dark Cave | DARK | Mt. Mortar | MORTAR | Diglett's Cave | DIG |
+| Union Cave | UNION | Lake of Rage | RAGE | Seafoam Islands | FROST |
+| Slowpoke Well | SLOW | Ice Path | ICE | Victory Road | VICTORY |
+| Ilex Forest | ILEX | Dragon's Den | DRAGON | Tohjo Falls | TOHJO |
+| Sprout Tower | GROW | Whirl Islands | WHIRL | Cinnabar Island | MAGMA |
+| Burned Tower | FIRE | Mt. Moon | MOON |
 
 ### Endgame and exclusive forms
 
@@ -244,5 +234,83 @@ Each location’s **theme word** lists the **unique letter forms** that can appe
 
 - **Caught indicator:** Show the wild **Poké Ball icon** for Unown **only when that exact form** was caught before — not when any Unown was caught.
 - **Repeat Ball:** Its catch bonus applies to Unown only if the player has already caught that exact form.
-- **Completion reward** — After all **28 forms** are registered, the research society gives out **unlimited copies of TM10 (Hidden Power)** on request.
-- The research society may also give a reward for each newly registered Unown form ([Future-11](DESIGN-FUTURE.md#pokédex-research)).
+- Caught Unown forms count toward [Society progress](#progress-tracking). See [planned completion rewards](#planned-completion-rewards) for the collection bonus.
+
+---
+
+# World-7. Pokémon Research Society
+
+**Status: PARTIALLY IMPLEMENTED**
+
+The Pokémon Research Society has representatives in every [Pokémon Center hub](#world-5-shared-pokémon-center-hub). The left researcher explains the Society and offers advice. The middle researcher asks the player to hand in discoveries, reports progress, and issues research tokens. The right researcher trades tokens for rewards.
+
+Advice unlocks as the player hands in discoveries. The Society tracks Arceus Plates, [Unown forms](#world-6-unown-collection-quest), and Pokédex entries. Its rewards include items and Pokémon unavailable through regular ecology, including additional starters and, eventually, legendary or mythical Pokémon.
+
+## Plate research
+
+The full plan distributes **17 Plates**, including the Pixie Plate, across Johto and Kanto. Some are reserved for the postgame to gate the final reward. The researcher registers Plates in the Bag, and the player keeps them. Locations either replace unused vanilla quests and locations or encourage exploration in unnecessary caves.
+
+Proposed locations
+
+- **Meadow** — Sprout Tower (done)
+- **Insect** — Lapras's spot in Union Cave or Farfetch'd quest (done, Lapras)
+- **Pixie** — Route 34 trainer trio or Copycat quest (done, Route 34 trio)
+- **Iron** — Olivine Lighthouse (done)
+- **Fist** — Mt mortar (done)
+- **Splash** — Red Gyarados (done)
+- **Icicle** — Ice Path or Seafoam (done)
+- **Draco** — Dragon's Den (done)
+- **Dread** — Dark Cave (done)
+- **Mind** — Whirl Islands or Copycat quest
+- **Spooky** — Lavender Town
+- **Zap** — Power Plant
+- **Earth** — Diglett's Cave
+- **Stone** — Rock Tunnel
+- **Flame** — Burned Tower or Seafoam
+- **Toxic** — Route 13/14
+- **Sky** — Outside Mt. Silver
+
+Plates will be boosted to grant a larger damage bonus than ordinary type-boosting items.
+
+### Hidden Power
+
+Using a Plate on a Pokémon sets its Hidden Power to the Plate's type. The player keeps the Plate.
+
+## Progress tracking
+
+The three research tracks contribute to a shared progress total. Plates account for **34%**, Unown forms for **28%**, and caught Pokédex entries for **38%**. The Pokédex track includes all **502 species** in [Wilds-5](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope). Each plate adds **2 percentage points**, each Unown form adds **1 percentage point**, and roughly **13 Pokédex entries** add **1 percentage point**. The Society displays the three counts and rounds the overall percentage down to a whole number.
+
+Players earn one research token at each 2% milestone. The tier sequence from 2% to 100% is `1, 1, 1, 2, 1, 1, 2, 1, 2, 1, 2, 1, 3, 2, 1, 3, 2, 1, 3, 4, 3, 1, 2, 2, 5, 3, 2, 4, 1, 3, 2, 3, 4, 2, 5, 3, 5, 4, 5, 3, 5, 4, 5, 3, 5, 4, 5, 4, 4, 4`. In total this awards 12 Tier 1, 11 Tier 2, 10 Tier 3, 9 Tier 4, and 8 Tier 5 tokens. The middle researcher issues unclaimed tokens when the player checks in. Each tier stacks in the Bag, and players cannot sell, toss, or give away tokens.
+
+## Tiered Rewards
+
+Players redeem tokens for Pokémon or items. Tiers 1–4 are available, and Tier 5 rewards are planned. The researcher shows available tiers for which the player holds a token. Already-caught Pokémon are hidden, and items can only be claimed the listed number of times.
+
+| Tier | Pokémon rewards |
+| ---- | --------------- |
+| 1 | Kecleon, Delibird, Spinda, Chatot, 3x apricorn bundle, 3x rare candies, 2x evo item bundle |
+| 2 | 12 starter Pokémon, evo item bundle, bottle cap bundle |
+| 3 | Togepi, Wynaut, Riolu, Lapras, Munchlax, Spiritomb, evo item bundle, bottle cap bundle, mint bundle, Ability Capsule |
+| 4 | Ability Patch x3, Gold Bottle cap x3, mint bundle x3 |
+| 5 | Six Mythical Pokémon opportunities, Masterball x2 |
+
+Togepi, Wynaut, Riolu, and Munchlax are awarded as Eggs. The other Pokémon in tiers 1–4 are awarded at level 10. Pokémon and Eggs go to the PC if the party is full. Each Egg reward can be claimed once.
+
+Each Apricorn bundle contains five Apricorns in each of four distinct random colors. Each Rare Candy claim gives five candies, up to three claims. Each evolution bundle grants four independent draws from the evolution stones and dedicated evolution items used by the release roster. Fire, Water, Leaf, and Thunder Stones have twice the weight of each other item. Each Bottle Cap bundle gives three Bottle Caps. Each mint bundle gives an Adamant Mint, a Modest Mint, and three other distinct random mints.
+
+### Planned Tier 5 rewards
+
+Tier 5 generally gives players a clue about a sighting or an encounter. Manaphy is awarded as an Egg.
+
+- **Mew** — Nugget Bridge or outside the S.S. Aqua
+- **Deoxys** — the Route 3 meteorites
+- **Manaphy** — Egg reward
+- **Celebi** — GS Ball reward
+- **Shaymin** — Erika's Gym
+- **Jirachi** — Olivine Lighthouse
+
+## Planned completion rewards
+
+Registering every plate earns the **Azure Flute**. Bringing it to the Ruins of Alph brings us to the Sinjoh Ruins for an Arceus encounter.
+
+The planned Unown completion reward is repeatable TM10 (Hidden Power). The Pokédex completion reward is undecided.

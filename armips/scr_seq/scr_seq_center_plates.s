@@ -13,7 +13,20 @@ PLATE_RESEARCH_FLAG_FIRST equ 2895
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq skip
     setflag (PLATE_RESEARCH_FLAG_FIRST + index)
-    addvar VAR_SPECIAL_x8001, 1
+skip:
+.endmacro
+
+.macro report_message,message
+    setvar VAR_SPECIAL_x800A, message
+    npc_msg_var VAR_SPECIAL_x800A
+    wait_button_or_walk_away
+.endmacro
+
+.macro report_new,count,message
+    compare count, 0
+    goto_if_eq skip
+    buffer_int 0, count
+    report_message message
 skip:
 .endmacro
 
@@ -21,7 +34,14 @@ skip:
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
-    setvar VAR_SPECIAL_x8001, 0 // Newly registered this visit
+    npc_msg 147
+    wait_button_or_walk_away
+    npc_msg 149
+    wait_button_or_walk_away
+    npc_msg 46
+    yesno VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _finish
 
     // Flame through Iron occupy consecutive item IDs. Pixie is separate.
     register_plate 298, 0
@@ -42,23 +62,25 @@ skip:
     register_plate 313, 15
     register_plate 644, 16
 
-    compare VAR_SPECIAL_x8001, 0
-    goto_if_eq _progress
-    npc_msg 77
-    wait_button_or_walk_away
-_progress:
     RunNewCommand 27, 0
-    buffer_int 0, VAR_SPECIAL_x8000
-    buffer_int 1, VAR_SPECIAL_x8001
+    report_message 51
+    report_new VAR_SPECIAL_x8007, 48
+    report_new VAR_SPECIAL_x8008, 49
+    report_new VAR_SPECIAL_x8009, 50
+
+    buffer_int 0, VAR_SPECIAL_x8001
+    buffer_int 1, VAR_SPECIAL_x8000
     buffer_int 2, VAR_SPECIAL_x8002
     buffer_int 3, VAR_SPECIAL_x8003
     buffer_int 4, VAR_SPECIAL_x8004
-    npc_msg 48
+    npc_msg_var VAR_SPECIAL_x800B
     wait_button_or_walk_away
     compare VAR_SPECIAL_x8005, 0
     goto_if_eq _check_delivery
     buffer_int 0, VAR_SPECIAL_x8005
+    play_fanfare SEQ_ME_ITEM
     npc_msg 79
+    wait_fanfare
     wait_button_or_walk_away
 _check_delivery:
     compare VAR_SPECIAL_x8006, 0

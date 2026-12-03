@@ -51,6 +51,7 @@ All Pokémon Centers have the following:
 - **Abra transportation** — Travel to visited destinations in either Johto or Kanto, without needing Fly.
 - **Time Skip** — Rest until Morning, Day, or Night
 - **Fossil restoration**
+- **Pokémon Research Society** — Report Arceus Plates, Unown forms, and Pokédex discoveries to earn tokens and exchange them for Pokémon and items.
 
 ### Apricorns & Poké Balls
 

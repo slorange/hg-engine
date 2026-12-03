@@ -120,7 +120,7 @@ After a Leader battle:
 
 ## Pokémon hints
 
-After a first clear or a rematch win, choose one family from the Leader’s curated list. Wild hints use the save’s [ecology](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle) and give the location and method with the lowest ordinary encounter level. If that level exceeds the catch cap, the Leader names the minimum badge count needed. Hints can also point to Game Corner prizes, [Research Society rewards](DESIGN-FUTURE.md#future-11-pokémon-research-society), or [fossil restoration at the Pokémon Center](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub).
+After a first clear or a rematch win, choose one family from the Leader’s curated list. Wild hints use the save’s [ecology](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle) and give the location and method with the lowest ordinary encounter level. If that level exceeds the catch cap, the Leader names the minimum badge count needed. Hints can also point to Game Corner prizes, [Research Society rewards](DESIGN-WORLD.md#world-7-pokémon-research-society), or [fossil restoration at the Pokémon Center](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub).
 
 ## Rematches
 

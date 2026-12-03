@@ -41,6 +41,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Endgame badge guards** - Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver.
 - **Dark Cave & Rock Tunnel (Flash)** - Entrance message until Flash (1 badge).
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
+- **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Earth, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ---
 
@@ -48,12 +49,16 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
 - **Additional Apricorn tree locations** - Add trees at new locations beyond the existing 60. Then reduce harvest rates from 3-5 to 2-3 Apricorns per harvest.
+- **Arceus Plate damage bonus** - Increase the matching-type damage bonus for held Plates above the bonus from ordinary type-boosting items. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ---
 
 ## Postgame
 
 - **Battle Frontier prizes** - See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
+- **Azure Flute reward and Arceus encounter** - Award the Azure Flute for registering all 17 Plates and connect the Ruins of Alph to the Arceus encounter at the Sinjoh Ruins. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
+- **Other Research Society completion rewards** - Restore repeatable TM10 for catching all 28 Unown forms, and decide and implement the reward for completing the 502-species Pokédex. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
+- **Tier 5 Research Society redemptions** - Enable token exchanges for the two Master Ball claims and six Mythical Pokémon opportunities. See [World-7 Tier 5 rewards](DESIGN-WORLD.md#planned-tier-5-rewards).
 
 ---
 

@@ -9,7 +9,15 @@
     RunNewCommand 29, id
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq skip
-    AddListOption (108 + id), 254, id
+    AddListOption (108 + id), 255, id
+skip:
+.endmacro
+
+.macro tier_option,item,label,tier
+    hasitem item, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq skip
+    menu_item_add label, 255, tier
 skip:
 .endmacro
 
@@ -25,13 +33,30 @@ skip:
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
-    npc_msg 78
+    npc_msg 147
+    wait_button_or_walk_away
+    npc_msg 150
+    wait_button_or_walk_away
+    hasitem 2687, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _show_tiers
+    hasitem 2688, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _show_tiers
+    hasitem 2689, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _show_tiers
+    hasitem 2690, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _show_tiers
+    npc_msg 52
+    goto _finish
+_show_tiers:
     call _open_menu
-    menu_item_add 90, 255, 1
-    menu_item_add 91, 255, 2
-    menu_item_add 92, 255, 3
-    menu_item_add 93, 255, 4
-    menu_item_add 81, 255, 5
+    tier_option 2687, 90, 1
+    tier_option 2688, 91, 2
+    tier_option 2689, 92, 3
+    tier_option 2690, 93, 4
     call _choose
     compare VAR_SPECIAL_x8006, 1
     goto_if_eq _tier1
@@ -41,8 +66,6 @@ skip:
     goto_if_eq _tier3
     compare VAR_SPECIAL_x8006, 4
     goto_if_eq _tier4
-    compare VAR_SPECIAL_x8006, 5
-    goto_if_eq _check_unown
     goto _end
 
 _tier1:
@@ -100,7 +123,7 @@ _tier4:
     goto _select_reward
 
 _select_reward:
-    AddListOption 82, 254, 0
+    AddListOption 82, 255, 0
     ShowList
     touchscreen_menu_show
     closemsg
@@ -160,30 +183,16 @@ _received_egg:
     goto _finish_fanfare
 _received_pc:
     buffer_species_name 0, VAR_SPECIAL_x8000, 0, 0
+    compare VAR_SPECIAL_x800B, 1
+    goto_if_eq _received_egg_pc
     play_fanfare SEQ_ME_POKEGET
     npc_msg 146
     goto _finish_fanfare
-
-_check_unown:
-    RunNewCommand 10, 0
-    compare VAR_SPECIAL_RESULT, 28
-    goto_if_eq _complete
-    npc_msg 88
-    goto _finish
-_complete:
-    npc_msg 50
-    yesno VAR_SPECIAL_RESULT
-    compare VAR_SPECIAL_RESULT, 0
-    goto_if_ne _close
-    RunNewCommand 10, 1
-    compare VAR_SPECIAL_RESULT, 0
-    goto_if_eq _full
-    play_fanfare SEQ_ME_ITEM
-    npc_msg 51
+_received_egg_pc:
+    play_fanfare SEQ_ME_TAMAGO_GET
+    npc_msg 77
     goto _finish_fanfare
-_full:
-    npc_msg 52
-    goto _finish
+
 _finish_fanfare:
     wait_fanfare
 _finish:

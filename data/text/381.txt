@@ -44,13 +44,13 @@ Cancel
 I hope you had a good rest!\nTake care on your travels.
 Come back whenever you\nneed a rest!
 We can’t prepare a room right now.\nPlease try again in a moment.
-Welcome to the Pokémon\nResearch Society!\rBring Plates in your Bag to my\ncolleague in the middle.\rCatching Pokémon and finding\nnew Unown forms count, too.\rWe award a token for every 2%\nof research progress.
+Would you like to hand in your\nresearch discoveries?
 I couldn’t fit your tokens in the\nBag. Make room and try again.
-Research progress: {STRVAR_1 52, 3, 0}%\rArceus Plates: {STRVAR_1 52, 0, 0}/17\nUnown forms: {STRVAR_1 52, 1, 0}/28\rPokédex entries caught: {STRVAR_1 52, 2, 0}/{STRVAR_1 52, 4, 0}
-Try bringing an Unown in the lead.\nIts kind show up more often.\rLook for Q on Mt. Silver and Z\nin Cerulean Cave.\rSolve all four picture puzzles\nat the Ruins of Alph.\rThen the ! form roams Johto’s routes.\nThe ? form roams Kanto’s routes.\rIf you knock one out, it returns\nafter you enter the Hall of Fame.
-You found all 28 Unown forms!\rWould you like a copy of TM10,\nHidden Power?
-Here’s a copy of TM10.\nCome back whenever you need more!
-Your Bag is full.\nMake room and come back for TM10.
+You’ve discovered {STRVAR_1 52, 0, 0}\nnew forms of Unown!
+You’ve collected {STRVAR_1 52, 0, 0}\nnew Plates!
+You’ve registered {STRVAR_1 52, 0, 0} new\nPokémon in your Pokédex!
+Thanks for the update!
+Come back when you have a\nTier 1, 2, 3, or 4 PRS Token.
 Do you have any fossils??\nI freakin’ love fossils!
 No? Oh dude, you don’t even have\nRock Smash!\rYou gotta get out there and earn\nthree badges!
 No? Oh dude, you gotta get out\nthere and do some Rock Smashin’.\rCome back when you’ve got\nsome fossils, bro!
@@ -75,19 +75,19 @@ Aw, dude. You need $500\nfor the trip to Pewter.
 Your party and PC Boxes are full!\rMake a little room and bring that\nfossil back, okay?
 Aw, dude. I couldn’t revive it.\rYou still have your fossil\nand your money.
 Dude... why tease me like that?
-Thanks! I’ve recorded your new\nPlates. You can keep them!
+You received a {STRVAR_1 1, 0, 0} Egg!\nIt was sent to a PC Box.
 I trade research tokens for prizes.\nWhat would you like?
 You earned {STRVAR_1 52, 0, 0} new\nresearch token(s)!
-Rare Candy
-Unown reward
+That brings your totals to:\r{STRVAR_1 52, 0, 0} Unown forms\n{STRVAR_1 52, 1, 0} Plates\r{STRVAR_1 52, 2, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} of 28 Unown forms\n{STRVAR_1 52, 1, 0} Plates\r{STRVAR_1 52, 2, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
 Cancel
-Trade one Tier 1 token\nfor a Rare Candy?
-Here’s your Rare Candy!
-You’ve claimed all three\nRare Candies from me.
-You need a Tier 1 token\nfor that reward.
-Your Bag is full.\nI’ve saved your token.
-Catch all 28 Unown forms and\nI can give you a copy of TM10.
-Research Society
+That brings your totals to:\r{STRVAR_1 52, 0, 0} Unown forms\n{STRVAR_1 52, 1, 0} of 17 Plates\r{STRVAR_1 52, 2, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} of 28 Unown forms\n{STRVAR_1 52, 1, 0} of 17 Plates\r{STRVAR_1 52, 2, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} Unown forms\n{STRVAR_1 52, 1, 0} Plates\r{STRVAR_1 52, 2, 0} of {STRVAR_1 52, 4, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} of 28 Unown forms\n{STRVAR_1 52, 1, 0} Plates\r{STRVAR_1 52, 2, 0} of {STRVAR_1 52, 4, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} Unown forms\n{STRVAR_1 52, 1, 0} of 17 Plates\r{STRVAR_1 52, 2, 0} of {STRVAR_1 52, 4, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+That brings your totals to:\r{STRVAR_1 52, 0, 0} of 28 Unown forms\n{STRVAR_1 52, 1, 0} of 17 Plates\r{STRVAR_1 52, 2, 0} of {STRVAR_1 52, 4, 0} Pokémon registered\nin your Pokédex.\rResearch progress: {STRVAR_1 52, 3, 0}%
+What would you like to know?
 Tier 1
 Tier 2
 Tier 3
@@ -145,3 +145,109 @@ You received\n{STRVAR_1 8, 0, 0} x{STRVAR_1 52, 1, 0}!
 You received {STRVAR_1 1, 0, 0}!
 You received a {STRVAR_1 1, 0, 0} Egg!
 You received {STRVAR_1 1, 0, 0}!\nIt was sent to a PC Box.
+Welcome to the Pokémon Research\nSociety!
+I’m here to answer any questions\nyou may have about our research.
+I’m here to record your\ndiscoveries, track progress, and\rreward you for your\ncontributions.
+I’m here to exchange your\nResearch Tickets for a variety of\rrare Pokémon and items.
+Unown
+Plates
+Pokédex
+Unown I
+Unown II
+Unown III
+Unown IV
+Unown V
+Unown VI
+Unown VII
+Unown VIII
+Unown IX
+Unown X
+Plates I
+Plates II
+Plates III
+Plates IV
+Plates V
+Plates VI
+Plates VII
+Plates VIII
+Pokédex I
+Pokédex II
+Pokédex III
+Pokédex IV
+Pokédex V
+Pokédex VI
+Pokédex VII
+Pokédex VIII
+Pokédex IX
+Pokédex X
+Pokédex XI
+Pokédex XII
+Pokédex XIII
+Unown are closely connected to\nthe Ruins of Alph, near Violet\rCity. We still know very little\nabout them. We’d appreciate it if\ryou could investigate!
+We’ve received reports of Unown\nappearing in caves far from the\rRuins of Alph. It seems they’re\nmore widespread than we\roriginally thought.
+We’ve discovered that Unown are\nattracted to one another. Placing\ran Unown at the head of your\nparty should make other Unown\rmore likely to appear.
+Curiously, the Unown found in\neach cave seem to spell out a\rdifferent word. Perhaps there’s a\nconnection between those words\rand their surroundings?
+The more Unown forms you\ndiscover, the harder they seem to\rbecome to catch. We don’t yet\nunderstand why. You may want to\rbring some stronger Poké Balls!
+Our observations suggest that\nUnown grow stronger as more of\rtheir forms are discovered. Their\nsignature move, Hidden Power,\rseems to be increasing in\nstrength as well, even when used\rby other Pokémon!
+We’ve narrowed down where to look\nfor an Unown form you’re still\rmissing.
+We believe the ancient puzzles\nscattered throughout the Ruins of\rAlph hold the key to discovering\nsome particularly elusive forms\rof Unown. Have you solved them\nall?
+We’ve received reports of Unown\nresembling punctuation roaming\rthroughout Johto and Kanto.\nUnlike other Unown, they don’t\rappear to stay in one place!
+Incredible! You’ve discovered\nevery known form of Unown. Their\rconnection to one another is\nunlike anything we’ve seen in\rother Pokémon. There’s still so\nmuch we don’t understand!
+Mysterious stone Plates have been\ndiscovered throughout Johto and\rKanto. Each appears to be\nassociated with a different\rPokémon type, but their origins\nremain unknown. Please keep an\reye out for them!
+We’ve discovered that each Plate\nstrengthens moves of the type it\rrepresents when held by a\nPokémon. They seem to contain\rsome form of elemental energy.
+Many of the Plates we’ve studied\nappear to have been discovered\rdeep within caves. Exploring\nless-traveled areas may lead to\rnew discoveries.
+We’ve made an interesting\ndiscovery! When you use a Plate\ron a Pokémon, its Hidden Power\ntype changes to match that of the\rPlate.
+We now believe there are\nseventeen different Plates, each\rrepresenting a different Pokémon\ntype. Could they all be part of\rsomething greater?
+We’re following up on reports of\nPlates that we haven’t registered\ryet.
+The inscriptions on the Plates\nsuggest that they share a common\rorigin. We believe they may be\nconnected to an ancient Pokémon\rof extraordinary power.
+Incredible! You’ve discovered all\nseventeen Plates! Now that we’ve\rstudied them all, we’ve\ndiscovered a connection between\rthe Plates and an ancient\ninstrument known as the Azure\rFlute. Perhaps it can uncover the\nmystery behind these ancient\rartifacts!
+Tall grass is a great place to\nstart looking for Pokémon.\rDifferent species live in\ndifferent areas, so explore as\rmuch as you can. And don’t forget\nto bring plenty of Poké Balls!
+Pokémon are easier to catch when\ntheir HP is low. Try weakening\rthem before throwing a Poké Ball,\nbut be careful not to knock them\rout!
+Apricorns can be crafted into\nspecial Poké Balls. Each has its\rown unique properties. Choosing\nthe right Ball for the right\rPokémon can make a world of\ndifference!
+Pokémon affected by status\nconditions are easier to catch.\rSleep is particularly effective,\nbut paralysis is also useful\rbecause it doesn’t wear off on\nits own.
+Some Pokémon make their homes in\ntrees or beneath rocks. Try using\rHeadbutt on trees and Rock Smash\non breakable rocks. You never\rknow what might be hiding there!
+Many Pokémon live beneath the\nsurface of the water. Have you\rspoken to a Fishing Guru yet? A\nfishing rod is an essential tool\rfor any Pokémon researcher.
+Some Pokémon are active only\nduring certain times of the day.\rTry returning to familiar areas\nin the morning, during the day,\rand at night.
+Most Pokémon evolve as they grow\nstronger, but some require\rspecial Evolution items. Be sure\nto check the shops whenever you\rvisit a new city.
+Gym Leaders are experts on\nPokémon of their preferred type.\rIf you defeat them in a rematch,\nthey may be willing to share\rinformation about where to find\nPokémon you’re still missing.
+Not all Pokémon evolve simply by\ngrowing stronger. Some require a\rstrong bond with their Trainer,\nwhile others must learn a\rparticular move, or level up at a\ncertain time of day.
+Some Pokémon become harder to\nfind in their earliest\revolutionary stages as you grow\nstronger. If you’re missing one,\rtry searching for weaker wild\nPokémon or breeding its evolved\rform.
+Ancient legends often contain\nclues about extraordinarily rare\rPokémon. Don’t dismiss the\nstories you hear during your\rtravels. There may be more truth\nto them than you think!
+You’ve already discovered an\nextraordinary number of Pokémon!\rAt this stage, I’d recommend\nreviewing the evolutionary\rfamilies you’ve encountered and\nrevisiting any unusual locations\ryou may have overlooked.
+You haven’t registered Unown A.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
+You haven’t registered Unown B.\nThe Unown at Bell Tower may be\rspelling out BELL. Please\ninvestigate.
+You haven’t registered Unown C.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.
+You haven’t registered Unown D.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
+You haven’t registered Unown E.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.
+You haven’t registered Unown F.\nThe Unown at Burned Tower may be\rspelling out FIRE. Please\ninvestigate.
+You haven’t registered Unown G.\nThe Unown at Sprout Tower may be\rspelling out GROW. Please\ninvestigate.
+You haven’t registered Unown H.\nThe Unown at Whirl Islands may be\rspelling out WHIRL. Please\ninvestigate.
+You haven’t registered Unown I.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.
+You haven’t registered Unown J.\nThe Unown at Tohjo Falls may be\rspelling out TOHJO. Please\ninvestigate.
+You haven’t registered Unown K.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
+You haven’t registered Unown L.\nThe Unown at Slowpoke Well may be\rspelling out SLOW. Please\ninvestigate.
+You haven’t registered Unown M.\nThe Unown at Mt. Mortar may be\rspelling out MORTAR. Please\ninvestigate.
+You haven’t registered Unown N.\nThe Unown at Union Cave may be\rspelling out UNION. Please\ninvestigate.
+You haven’t registered Unown O.\nThe Unown at Slowpoke Well may be\rspelling out SLOW. Please\ninvestigate.
+You haven’t registered Unown P.\nThe Unown at the Ruins of Alph\rmay be spelling out ALPH. Please\ninvestigate.
+You haven’t registered Unown Q.\nWe’ve received reports of it\rappearing in Mt. Silver. Please\ninvestigate.
+You haven’t registered Unown R.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
+You haven’t registered Unown S.\nThe Unown at Slowpoke Well may be\rspelling out SLOW. Please\ninvestigate.
+You haven’t registered Unown T.\nThe Unown at Mt. Mortar may be\rspelling out MORTAR. Please\ninvestigate.
+You haven’t registered Unown U.\nThe Unown at Union Cave may be\rspelling out UNION. Please\ninvestigate.
+You haven’t registered Unown V.\nThe Unown at Victory Road may be\rspelling out VICTORY. Please\ninvestigate.
+You haven’t registered Unown W.\nThe Unown at Sprout Tower may be\rspelling out GROW. Please\ninvestigate.
+You haven’t registered Unown X.\nThe Unown at Ilex Forest may be\rspelling out ILEX. Please\ninvestigate.
+You haven’t registered Unown Y.\nThe Unown at Victory Road may be\rspelling out VICTORY. Please\ninvestigate.
+You haven’t registered Unown Z.\nWe’ve received reports of it\rappearing in Cerulean Cave.\nPlease investigate.
+You’ve registered all twenty-six\nletter forms. Any remaining forms\rwon’t be part of a word.
+We’ve received reports of a\nmysterious Plate somewhere in\rSprout Tower. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in\rUnion Cave. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in\rRoute 34. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in\rOlivine Lighthouse. Would you\nmind investigating?
+We’ve received reports of a\nmysterious Plate somewhere in Mt.\rMortar. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in the\rLake of Rage. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in Ice\rPath. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in\rDragon’s Den. Would you mind\ninvestigating?
+We’ve received reports of a\nmysterious Plate somewhere in\rDark Cave. Would you mind\ninvestigating?
+You’ve registered every Plate we\nhave a location report for. We’ll\rkeep looking for more leads.
