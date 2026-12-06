@@ -12,6 +12,7 @@ Instructions for **coding agents** working on **Pokémon Wandering Heart** (this
 | Topic | Section |
 | ----- | ------- |
 | Design docs & scope | [Design docs and agent boundaries](#design-docs-and-agent-boundaries) |
+| Data reports | [Report format](#report-format) |
 | Git rules | [Git (agents)](#git-agents) |
 | Python script buckets | [Scripts layout](#scripts-layout) |
 | Build handoff rule | [Agents: always build](#agents-always-build-user-does-not) |
@@ -37,6 +38,10 @@ Implementation recipes and ROM IDs: [documentation/HACK-NOTES.md](documentation/
 ## Documentation formatting
 
 Keep each Markdown paragraph or list item on one source line; let editors wrap visually.
+
+## Report format
+
+Prefer standalone `.html` files over `.tsx` canvases for data reports, audits, and visualizations the user will open and read. Make the HTML directly viewable in a browser without a build step and link to the file in the reply. Use a different format when the user explicitly requests it.
 
 ## Git (agents)
 

@@ -20,31 +20,36 @@ static inline u8 StoneLevelEvolutionItemType(u16 item)
     }
 }
 
+static inline BOOL CanAccelerateStoneEvolutionTarget(u16 target)
+{
+    return target != SPECIES_NONE && target != SPECIES_METANG && target != SPECIES_METAGROSS;
+}
+
+static inline u8 StoneLevelEvolutionThreshold(u16 normalLevel)
+{
+    // ceil(normal level * 0.90 - 3), with a minimum requirement of level 1.
+    u16 scaled = (normalLevel * 90u + 99u) / 100u;
+    return scaled > 3 ? scaled - 3 : 1;
+}
+
 // Early item evolution applies only to plain level evolutions.
 static inline u8 StoneLevelEvolutionRequirement(u16 item, const struct Evolution *evolution)
 {
     u8 type;
-    if (evolution->method != EVO_LEVEL || evolution->target == SPECIES_NONE) {
-        return 0;
-    }
-    // The Beldum family keeps its normal evolution pacing.
-    if ((evolution->target & 0x07FF) == SPECIES_METANG ||
-        (evolution->target & 0x07FF) == SPECIES_METAGROSS) {
+    u16 target = evolution->target & 0x07FF;
+    if (evolution->method != EVO_LEVEL || !CanAccelerateStoneEvolutionTarget(target)) {
         return 0;
     }
     type = StoneLevelEvolutionItemType(item);
     if (type == TYPE_NONE) {
         return 0;
     }
-    u16 target = evolution->target & 0x07FF;
     u8 form = evolution->target >> 11;
     if (PokeFormNoPersonalParaGet(target, form, PERSONAL_TYPE_1) != type &&
         PokeFormNoPersonalParaGet(target, form, PERSONAL_TYPE_2) != type) {
         return 0;
     }
-    // ceil(normal level * 0.90 - 3), with a minimum requirement of level 1.
-    u16 scaled = (evolution->param * 90u + 99u) / 100u;
-    return scaled > 3 ? scaled - 3 : 1;
+    return StoneLevelEvolutionThreshold(evolution->param);
 }
 
 u8 LONG_CALL GetStoneLevelEvolutionRequirement(struct PartyPokemon *mon, u16 item);

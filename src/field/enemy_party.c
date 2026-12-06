@@ -131,6 +131,31 @@ static BOOL IsStrongerTrainer(u8 trainerClass, u32 trainerId)
 #include "encounter_species_stage.h"
 
 #ifdef TRAINER_RANDOM_SPECIES
+#include "stone_level_evolution.h"
+
+static u8 StrongTrainerEvolutionRequirement(u16 target, u8 normalLevel, u8 level)
+{
+    const u32 stoneTypes = (1u << TYPE_FIRE) | (1u << TYPE_WATER) | (1u << TYPE_GRASS)
+        | (1u << TYPE_ELECTRIC) | (1u << TYPE_ICE) | (1u << TYPE_GHOST) | (1u << TYPE_STEEL);
+    u8 earlyLevel = StoneLevelEvolutionThreshold(normalLevel);
+    if (level < earlyLevel || !CanAccelerateStoneEvolutionTarget(target)) {
+        return normalLevel;
+    }
+    u32 type1 = PokePersonalParaGet(target, PERSONAL_TYPE_1);
+    u32 type2 = PokePersonalParaGet(target, PERSONAL_TYPE_2);
+    return (stoneTypes & ((1u << type1) | (1u << type2)))
+        ? earlyLevel : normalLevel;
+}
+
+static u16 AdjustGeneratedTrainerSpecies(u16 species, u8 level, u32 branchRoll, u8 stageContext, BOOL allowBabies)
+{
+    if (stageContext == ENCOUNTER_STAGE_LEADER) {
+        return WalkEncounterStageForLevel(FindEncounterChainBase(species), level, branchRoll,
+            stageContext, allowBabies, StrongTrainerEvolutionRequirement);
+    }
+    return AdjustEncounterSpeciesForLevel(species, level, branchRoll, stageContext, allowBabies);
+}
+
 static void SetGeneratedTrainerEVs(struct PartyPokemon *mon, u8 badgeCount, BOOL strongerTrainer)
 {
     const int statCount = MON_DATA_SPDEF_EV - MON_DATA_HP_EV + 1;
@@ -498,7 +523,7 @@ static u16 GetTrainerSpeciesAtIndex(u16 index, u8 level, u32 branchRoll, u8 stag
     // Misty's signature line can start at Togepi, which ordinary trainers skip.
     BOOL allowBabies = exceptionClass == TRAINERCLASS_LEADER_MISTY
         && IsTrainerFamilyException(species, exceptionClass);
-    species = AdjustEncounterSpeciesForLevel(species, level, branchRoll, stageContext, allowBabies);
+    species = AdjustGeneratedTrainerSpecies(species, level, branchRoll, stageContext, allowBabies);
     return IsRandomTrainerSpeciesEligible(species) ? species : SPECIES_NONE;
 }
 
@@ -720,7 +745,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             gLastPokemonLevelForMoneyCalc = level;
             u8 stageContext = strongerTrainer ? ENCOUNTER_STAGE_LEADER : ENCOUNTER_STAGE_TRAINER;
             if (hasSproutTowerSignature && i == 0) {
-                species = AdjustEncounterSpeciesForLevel(SPECIES_BELLSPROUT, (u8)level, encounterBranchRoll,
+                species = AdjustGeneratedTrainerSpecies(SPECIES_BELLSPROUT, (u8)level, encounterBranchRoll,
                     stageContext, FALSE);
             } else {
                 species = PickRandomTrainerSpecies((u8)level, encounterBranchRoll, stageContext,

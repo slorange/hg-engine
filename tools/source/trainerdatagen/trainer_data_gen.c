@@ -179,7 +179,9 @@ static void WriteTrainerHeaderMember(const char *dir, int index, const TrainerDa
     for (i = 0; i < 4; i++) {
         WriteLe16(&data[0x04 + (i * 2)], entry->data.items[i]);
     }
-    WriteLe32(&data[0x0C], entry->data.aiFlags);
+    // Trainer 0 is a placeholder. Real trainers share the same scoring passes.
+    uint32_t aiFlags = index == 0 ? entry->data.aiFlags : F_TRAINER_EXPERT_AI | F_USE_WEATHER;
+    WriteLe32(&data[0x0C], aiFlags);
     WriteLe32(&data[0x10], entry->data.battleType);
 
     if (fwrite(data, sizeof(data), 1, file) != 1) {

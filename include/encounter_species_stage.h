@@ -54,7 +54,7 @@ static inline u16 FindEncounterChainBase(u16 species)
 }
 
 static inline u16 WalkEncounterStageForLevel(u16 species, u8 level, u32 entropy,
-    u8 context, BOOL allowBabies)
+    u8 context, BOOL allowBabies, u8 (*levelRequirement)(u16 target, u8 normalLevel, u8 level))
 {
     u16 cur = species;
     u8 reachedLevel = 0;
@@ -78,8 +78,15 @@ static inline u16 WalkEncounterStageForLevel(u16 species, u8 level, u32 entropy,
             continue;
         }
         nextLevel = sLevelUpEvoTarget[cur];
-        if (nextLevel != SPECIES_NONE && (skipBaby || level >= sLevelUpMinStageLevel[nextLevel])) {
-            reachedLevel = skipBaby ? 0 : sLevelUpMinStageLevel[nextLevel];
+        if (nextLevel != SPECIES_NONE) {
+            u8 requiredLevel = sLevelUpMinStageLevel[nextLevel];
+            if (levelRequirement != NULL && !skipBaby && level < requiredLevel) {
+                requiredLevel = levelRequirement(nextLevel, requiredLevel, level);
+            }
+            if (!skipBaby && level < requiredLevel) {
+                break;
+            }
+            reachedLevel = skipBaby ? 0 : requiredLevel;
             cur = nextLevel;
             continue;
         }
@@ -93,7 +100,7 @@ static inline u16 AdjustEncounterSpeciesForLevel(u16 species, u8 level, u32 entr
 {
     species = (u16)(species & 0x07FF);
     species = FindEncounterChainBase(species);
-    return WalkEncounterStageForLevel(species, level, entropy, context, allowBabies);
+    return WalkEncounterStageForLevel(species, level, entropy, context, allowBabies, NULL);
 }
 
 #endif
