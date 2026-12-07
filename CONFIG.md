@@ -37,6 +37,8 @@
 
  ``PRIMAL_REVERSION`` (``include/config.h`` only) is a toggle for the compilation of the primal reversion system.  Commenting the line out will disable Groudon and Kyogre from primally reverting under any circumstances.
 
+ ``IMPLEMENT_Z_MOVES``, ``IMPLEMENT_DYNAMAX``, and ``IMPLEMENT_TERASTALLIZATION`` (`include/config.h`) control the existing battle logic for Z-Moves, Dynamax (including shared Gigantamax behavior), and Terastallization. Set each switch to `0` to compile out the corresponding battle checks or `1` to include them. The switches preserve move and form data, script opcode numbering, and battle struct layout. Setting them to `1` includes the existing support code without adding a way to activate these mechanics in battle.
+
  ``IMPLEMENT_BDHCAM_ROUTINE`` (``include/config.h`` only) is a toggle for the assembly of [Mikelan's BDHCAM system](pokehacking.com/r/20110901) into overlay 131.  This is because hg-engine does not use the synthetic overlay system, so it needs to dynamically link it itself.
 
  ``IMPLEMENT_TRANSPARENT_TEXTBOXES`` (``include/config.h`` only) is a toggle for the compilation and inclusion of transparent textboxes in your hack.

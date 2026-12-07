@@ -4403,7 +4403,7 @@ BOOL btl_scr_cmd_10C_ifterastallized(void *bsys UNUSED, struct BattleStruct *ctx
     s32 battlerID = read_battle_script_param(ctx);
     u32 address = read_battle_script_param(ctx);
 
-    if (ctx->battlemon[battlerID].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[battlerID])) {
         IncrementBattleScriptPtr(ctx, address);
     }
 
@@ -4416,7 +4416,7 @@ BOOL btl_scr_cmd_10D_HandleRoost(void *bsys UNUSED, struct BattleStruct *ctx)
 
     u32 battlerId = GrabClientFromBattleScriptParam(bsys, ctx, read_battle_script_param(ctx));
 
-    if ((ctx->battlemon[battlerId].is_currently_terastallized)
+    if ((BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[battlerId]))
         || (ctx->battlemon[battlerId].type1 == ctx->battlemon[battlerId].type2 && ctx->battlemon[battlerId].type1 != TYPE_FLYING)) {
         return FALSE;
     }
@@ -4439,7 +4439,7 @@ BOOL btl_scr_cmd_10E_HandleSoak(void *bsys UNUSED, struct BattleStruct *ctx)
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
         return FALSE;
     }
 
@@ -4453,7 +4453,7 @@ BOOL btl_scr_cmd_10F_HandleMagicPowder(void *bsys UNUSED, struct BattleStruct *c
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
         return FALSE;
     }
 
@@ -4467,7 +4467,7 @@ BOOL btl_scr_cmd_110_HandleForestsCurse(void *bsys UNUSED, struct BattleStruct *
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
         return FALSE;
     }
 
@@ -4481,7 +4481,7 @@ BOOL btl_scr_cmd_111_HandleTrickOrTreat(void *bsys UNUSED, struct BattleStruct *
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
         return FALSE;
     }
 
@@ -4495,7 +4495,7 @@ BOOL btl_scr_cmd_112_HandleBurnUp(void *bsys UNUSED, struct BattleStruct *ctx)
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->attack_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->attack_client])) {
         return FALSE;
     }
 
@@ -4509,7 +4509,7 @@ BOOL btl_scr_cmd_113_HandleDoubleShock(void *bsys UNUSED, struct BattleStruct *c
 {
     IncrementBattleScriptPtr(ctx, 1);
 
-    if (ctx->battlemon[ctx->attack_client].is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->attack_client])) {
         return FALSE;
     }
 

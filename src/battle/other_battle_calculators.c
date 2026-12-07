@@ -333,7 +333,8 @@ const u16 ParentalBondSingleStrikeMovesList[] = {
     MOVE_PRESENT,
 };
 
-const u16 ZMoveList[] = {
+#if IMPLEMENT_Z_MOVES
+static const u16 ZMoveList[] = {
     MOVE_BREAKNECK_BLITZ_PHYSICAL,
     MOVE_BREAKNECK_BLITZ_SPECIAL,
     MOVE_ALL_OUT_PUMMELING_PHYSICAL,
@@ -388,8 +389,10 @@ const u16 ZMoveList[] = {
     MOVE_LIGHT_THAT_BURNS_THE_SKY,
     MOVE_SOUL_STEALING_7_STAR_STRIKE,
 };
+#endif
 
-const u16 MaxMoveList[] = {
+#if IMPLEMENT_DYNAMAX
+static const u16 MaxMoveList[] = {
     MOVE_MAX_GUARD,
     MOVE_DYNAMAX_CANNON,
     MOVE_MAX_FLARE,
@@ -411,13 +414,16 @@ const u16 MaxMoveList[] = {
     MOVE_MAX_OVERGROWTH,
     MOVE_MAX_STEELSPIKE,
 };
+#endif
 
+#if IMPLEMENT_DYNAMAX
 u16 DynamaxBannedWeightMoveList[6] = {
     MOVE_LOW_KICK,
     MOVE_GRASS_KNOT,
     MOVE_HEAVY_SLAM,
     MOVE_HEAT_CRASH,
 };
+#endif
 
 u16 PunchingMoveTable[24] = {
     MOVE_BULLET_PUNCH,
@@ -1907,7 +1913,8 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
     u8 defender_type_1 = GetSanitisedType(sp->battlemon[defence_client].type1);
     u8 defender_type_2 = GetSanitisedType(sp->battlemon[defence_client].type2);
     u8 defender_type_3 = GetSanitisedType(sp->battlemon[defence_client].type3);
-    u8 defender_tera_type = GetSanitisedType(sp->battlemon[defence_client].tera_type);
+    u8 defender_tera_type = IMPLEMENT_TERASTALLIZATION
+        ? GetSanitisedType(sp->battlemon[defence_client].tera_type) : TYPE_TYPELESS;
     u32 defender_item_held_effect = BattleItemDataGet(sp, GetBattleMonItem(sp, defence_client), 1);
 
     u32 type1Effectiveness = TYPE_MUL_NORMAL;
@@ -1920,9 +1927,9 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
 
     if (GetSanitisedType(move_type) == TYPE_STELLAR) {
         // https://xcancel.com/Sibuna_Switch/status/1827463371383328877#m
-        if (!sp->battlemon[attack_client].is_currently_terastallized) {
+        if (!BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[attack_client])) {
             return TYPE_MUL_NO_EFFECT;
-        } else if (sp->battlemon[defence_client].is_currently_terastallized) {
+        } else if (BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client])) {
             return TYPE_MUL_SUPER_EFFECTIVE;
         }
     }
@@ -1951,7 +1958,7 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
                 continue;
             }
         } else if (TypeEffectivenessTable[typeTableEntryNo][0] == move_type) {
-            if (sp->battlemon[defence_client].is_currently_terastallized
+            if (BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client])
                 && defender_tera_type != TYPE_STELLAR) {
                 if (TypeEffectivenessTable[typeTableEntryNo][1] == defender_tera_type) {
                     if (ShouldUseNormalTypeEffCalc(sp, attack_client, defence_client, typeTableEntryNo)
@@ -1983,7 +1990,7 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
             }
         } else if (sp->current_move_index == MOVE_FLYING_PRESS
             && TypeEffectivenessTable[typeTableEntryNo][0] == TYPE_FLYING) {
-            if (sp->battlemon[defence_client].is_currently_terastallized && defender_tera_type != TYPE_STELLAR) {
+            if (BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client]) && defender_tera_type != TYPE_STELLAR) {
                 if (TypeEffectivenessTable[typeTableEntryNo][1] == defender_tera_type) {
                     if (ShouldUseNormalTypeEffCalc(sp, attack_client, defence_client, typeTableEntryNo)
                         && !StrongWindsShouldWeaken(bw, sp, typeTableEntryNo, defender_tera_type)) {
@@ -2083,7 +2090,8 @@ int LONG_CALL ServerDoTypeCalcMod(void *bw UNUSED, struct BattleStruct *sp, int 
     u8 defender_type_1 = GetSanitisedType(BattlePokemonParamGet(sp, defence_client, BATTLE_MON_DATA_TYPE1, NULL));
     u8 defender_type_2 = GetSanitisedType(BattlePokemonParamGet(sp, defence_client, BATTLE_MON_DATA_TYPE2, NULL));
     u8 defender_type_3 = GetSanitisedType(sp->battlemon[defence_client].type3);
-    u8 defender_tera_type = GetSanitisedType(sp->battlemon[defence_client].tera_type);
+    u8 defender_tera_type = IMPLEMENT_TERASTALLIZATION
+        ? GetSanitisedType(sp->battlemon[defence_client].tera_type) : TYPE_TYPELESS;
 
     u32 defender_item_held_effect = BattleItemDataGet(sp, GetBattleMonItem(sp, defence_client), 1);
 
@@ -2121,7 +2129,7 @@ int LONG_CALL ServerDoTypeCalcMod(void *bw UNUSED, struct BattleStruct *sp, int 
                 continue;
             }
         } else if (TypeEffectivenessTable[typeTableEntryNo][0] == move_type) {
-            if (sp->battlemon[defence_client].is_currently_terastallized && defender_tera_type != TYPE_STELLAR) {
+            if (BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client]) && defender_tera_type != TYPE_STELLAR) {
                 if (TypeEffectivenessTable[typeTableEntryNo][1] == defender_tera_type) {
                     if (ShouldUseNormalTypeEffCalc(sp, attack_client, defence_client, typeTableEntryNo)
                         && !StrongWindsShouldWeaken(bw, sp, typeTableEntryNo, defender_tera_type)) {
@@ -2164,7 +2172,7 @@ int LONG_CALL ServerDoTypeCalcMod(void *bw UNUSED, struct BattleStruct *sp, int 
             }
         } else if (sp->current_move_index == MOVE_FLYING_PRESS
             && TypeEffectivenessTable[typeTableEntryNo][0] == TYPE_FLYING) {
-            if (sp->battlemon[defence_client].is_currently_terastallized && defender_tera_type != TYPE_STELLAR) {
+            if (BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client]) && defender_tera_type != TYPE_STELLAR) {
                 if (TypeEffectivenessTable[typeTableEntryNo][1] == defender_tera_type) {
                     damage = TypeCheckCalc(sp, attack_client, TypeEffectivenessTable[typeTableEntryNo][2], damage, base_power, flag);
                     if (TypeEffectivenessTable[typeTableEntryNo][2] == TYPE_MUL_SUPER_EFFECTIVE) { // seems to be useless, modifier isn't used elsewhere
@@ -2195,7 +2203,7 @@ int LONG_CALL ServerDoTypeCalcMod(void *bw UNUSED, struct BattleStruct *sp, int 
     }
 
     if (sp->battlemon[defence_client].species != SPECIES_UNOWN
-        && sp->battlemon[defence_client].is_currently_terastallized && move_type == TYPE_STELLAR) {
+        && BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[defence_client]) && move_type == TYPE_STELLAR) {
         damage = TypeCheckCalc(sp, attack_client, TYPE_MUL_SUPER_EFFECTIVE, damage, base_power, flag);
         modifier *= 2; // seems to be useless, modifier isn't used elsewhere
     }
@@ -2598,6 +2606,7 @@ BOOL LONG_CALL IsPowderMove(u32 moveIndex)
     return output;
 }
 
+#if IMPLEMENT_DYNAMAX
 /**
  * @brief Check if the current move is a Weight move
  * @param moveIndex move index
@@ -2612,6 +2621,7 @@ BOOL LONG_CALL IsDynamaxBannedWeightMove(u32 moveIndex)
     }
     return FALSE;
 }
+#endif
 
 /**
  * @brief Check if the current move is a ball or bomb move
@@ -2740,6 +2750,7 @@ void LONG_CALL getEquivalentAttackAndDefense(struct BattleStruct *sp, u16 attack
     }
 }
 
+#if IMPLEMENT_Z_MOVES
 /**
  * @brief Check if the current move is a Z-Move
  * @param moveIndex move index
@@ -2756,7 +2767,9 @@ BOOL LONG_CALL MoveIsZMove(u32 moveIndex)
     }
     return output;
 }
+#endif
 
+#if IMPLEMENT_DYNAMAX
 /**
  * @brief Check if the current move is a Max Move
  * @param moveIndex move index
@@ -2773,6 +2786,7 @@ BOOL LONG_CALL MoveIsMaxMove(u32 moveIndex)
     }
     return output;
 }
+#endif
 
 /**
  * @brief Check if move is affected by Normalize variants
@@ -2892,7 +2906,7 @@ BOOL LONG_CALL BattleSystem_CheckMoveEffect(void *bw, struct BattleStruct *sp, i
     }
 
     if (sp->battlemon[battlerIdTarget].effect_of_moves & MOVE_EFFECT_FLAG_MINIMIZE
-        && !sp->battlemon[battlerIdTarget].is_currently_dynamaxed
+        && !BATTLE_MON_IS_DYNAMAXED(sp->battlemon[battlerIdTarget])
         && IsMoveInMinimizeVulnerabilityMovesList(move)) {
         sp->waza_status_flag &= ~MOVE_STATUS_MISSED;
         return TRUE;
@@ -3452,7 +3466,7 @@ int LONG_CALL GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct 
         }
         break;
     case MOVE_REVELATION_DANCE:
-        if (ctx->battlemon[battlerId].is_currently_terastallized && ctx->battlemon[battlerId].tera_type != TYPE_STELLAR) {
+        if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[battlerId]) && ctx->battlemon[battlerId].tera_type != TYPE_STELLAR) {
             // Assert that the Tera Type is valid
             GF_ASSERT(TYPE_NORMAL <= ctx->battlemon[battlerId].tera_type && TYPE_STELLAR >= ctx->battlemon[battlerId].tera_type && TYPE_TYPELESS != ctx->battlemon[battlerId].tera_type);
 
@@ -3570,7 +3584,7 @@ int LONG_CALL GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct 
         break;
     case MOVE_TERA_BLAST:
     case MOVE_TERA_STARSTORM:
-        if (ctx->battlemon[battlerId].is_currently_terastallized) {
+        if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[battlerId])) {
             // Assert that the Tera Type is valid
             GF_ASSERT(TYPE_NORMAL <= ctx->battlemon[battlerId].tera_type && TYPE_STELLAR >= ctx->battlemon[battlerId].tera_type && TYPE_TYPELESS != ctx->battlemon[battlerId].tera_type);
 
@@ -3975,7 +3989,7 @@ BOOL LONG_CALL HasType(struct BattleStruct *ctx, int battlerId, int type)
     if (client->species == SPECIES_UNOWN) {
         return FALSE;
     }
-    if (client->is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(*client)) {
         return client->tera_type == type;
     }
     return client->type1 == type || client->type2 == type || client->type3 == type;
@@ -3988,7 +4002,7 @@ BOOL LONG_CALL ChangeToPureType(struct BattleStruct *ctx, int battlerId, int typ
     GF_ASSERT(TYPE_NORMAL <= type && type <= TYPE_STELLAR);
     struct BattlePokemon *client = &ctx->battlemon[battlerId];
 
-    if (client->species == SPECIES_UNOWN || client->is_currently_terastallized) {
+    if (client->species == SPECIES_UNOWN || BATTLE_MON_IS_TERASTALLIZED(*client)) {
         return FALSE;
     }
 
@@ -4013,7 +4027,7 @@ BOOL LONG_CALL AddType(struct BattleStruct *ctx, int battlerId, int type)
     GF_ASSERT(TYPE_NORMAL <= type && type <= TYPE_STELLAR);
     struct BattlePokemon *client = &ctx->battlemon[battlerId];
 
-    if (client->species == SPECIES_UNOWN || client->is_currently_terastallized) {
+    if (client->species == SPECIES_UNOWN || BATTLE_MON_IS_TERASTALLIZED(*client)) {
         return FALSE;
     }
 
@@ -4045,7 +4059,7 @@ BOOL LONG_CALL RemoveType(struct BattleStruct *ctx, int battlerId, int type)
     GF_ASSERT(TYPE_NORMAL <= type && type <= TYPE_STELLAR);
     struct BattlePokemon *client = &ctx->battlemon[battlerId];
 
-    if (client->is_currently_terastallized) {
+    if (BATTLE_MON_IS_TERASTALLIZED(*client)) {
         return FALSE;
     }
 
@@ -4170,7 +4184,7 @@ BOOL LONG_CALL IsPureType(struct BattleStruct *ctx, int battlerId, int type)
 {
     GF_ASSERT(TYPE_NORMAL <= type && type <= TYPE_STELLAR);
     struct BattlePokemon client = ctx->battlemon[battlerId];
-    return client.is_currently_terastallized ? client.tera_type == type : (client.type1 == type && client.type2 == type && client.type3 == TYPE_TYPELESS);
+    return BATTLE_MON_IS_TERASTALLIZED(client) ? client.tera_type == type : (client.type1 == type && client.type2 == type && client.type3 == TYPE_TYPELESS);
 }
 
 /// @brief Check if ability is disabled if user is Transformed

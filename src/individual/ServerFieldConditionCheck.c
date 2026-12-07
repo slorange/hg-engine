@@ -1190,7 +1190,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
 
             for (int i = 0; i < client_set_max; i++) {
                 if (sp->oneTurnFlag[i].roostFlag
-                    && !sp->battlemon[i].is_currently_terastallized
+                    && !BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[i])
                     && !sp->moveConditionsFlags[i].soakFlag
                     && !sp->moveConditionsFlags[i].magicPowderFlag) {
                     int species = PokeOtherFormMonsNoGet(sp->battlemon[i].species, sp->battlemon[i].form_no);

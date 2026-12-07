@@ -638,7 +638,7 @@ void __attribute__((section(".init"))) BattleController_BeforeMove(struct Battle
             && (type != TYPE_TYPELESS)
             && (!IsPureType(ctx, ctx->attack_client, type))
             // Protean cannot activate if the client is Terastallized
-            && (!ctx->battlemon[ctx->attack_client].is_currently_terastallized)
+            && (!BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->attack_client]))
             // Protean should activate only once per switch-in if gen 9 behavior
             && (ctx->battlemon[ctx->attack_client].ability_activated_flag == 0 || PROTEAN_GENERATION < 9)) {
             ctx->battlemon[ctx->attack_client].type1 = type;
@@ -2033,7 +2033,7 @@ BOOL BattleController_CheckMoveFailures1(struct BattleSystem *bsys, struct Battl
         return TRUE;
     }
     // Weight moves into Dynamax
-    if (IsDynamaxBannedWeightMove(currentMoveIndex) && defenceClient.is_currently_dynamaxed) {
+    if (IsDynamaxBannedWeightMove(currentMoveIndex) && BATTLE_MON_IS_DYNAMAXED(defenceClient)) {
         BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, TRUE);
         LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_CANT_USE_MOVE_DYNAMAX_TARGET);
         ctx->next_server_seq_no = CONTROLLER_COMMAND_25;
@@ -2890,7 +2890,7 @@ BOOL BattleController_CheckMoveFailures2(struct BattleSystem *bsys UNUSED, struc
         || (moveEffect == MOVE_EFFECT_SP_ATK_DOWN_2_OPPOSITE_GENDER
             && ((ctx->battlemon[ctx->attack_client].sex == ctx->battlemon[defender].sex) || ctx->battlemon[ctx->attack_client].sex == POKEMON_GENDER_UNKNOWN || MoldBreakerAbilityCheck(ctx, ctx->attack_client, defender, ABILITY_OBLIVIOUS)))
         // Torment into Dynamax
-        || (moveEffect == MOVE_EFFECT_TORMENT && ctx->battlemon[defender].is_currently_dynamaxed)) {
+        || (moveEffect == MOVE_EFFECT_TORMENT && BATTLE_MON_IS_DYNAMAXED(ctx->battlemon[defender]))) {
         ctx->waza_status_flag |= MOVE_STATUS_NO_EFFECT;
         BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, TRUE);
         ctx->server_seq_no = CONTROLLER_COMMAND_25;
@@ -2914,7 +2914,7 @@ BOOL BattleController_CheckWhirlwindFailures(struct BattleSystem *bsys UNUSED, s
 
     if (ctx->moveTbl[ctx->current_move_index].effect == MOVE_EFFECT_FORCE_SWITCH) {
         // 1. Handle Dynamax
-        if (ctx->battlemon[defender].is_currently_dynamaxed) {
+        if (BATTLE_MON_IS_DYNAMAXED(ctx->battlemon[defender])) {
             BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, FALSE);
             ctx->battlerIdTemp = defender;
             LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_FORCE_SWITCH_FAIL_DYNAMAX);
@@ -3762,7 +3762,7 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     case MOVE_ENTRAINMENT: {
         if (AbilityNoEntrainment(GetBattlerAbility(ctx, ctx->attack_client))
             || AbilityCantSupress(GetBattlerAbility(ctx, ctx->defence_client))
-            || ctx->battlemon[ctx->defence_client].is_currently_dynamaxed
+            || BATTLE_MON_IS_DYNAMAXED(ctx->battlemon[ctx->defence_client])
             || GetBattlerAbility(ctx, ctx->defence_client) == ABILITY_TRUANT
             || GetBattlerAbility(ctx, ctx->attack_client) == GetBattlerAbility(ctx, ctx->defence_client)) {
             butItFailedFlag = TRUE;
@@ -3788,7 +3788,7 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     case MOVE_SKILL_SWAP: {
         if (AbilityFailSkillSwap(GetBattlerAbility(ctx, ctx->attack_client))
             || AbilityFailSkillSwap(GetBattlerAbility(ctx, ctx->defence_client))
-            || ctx->battlemon[ctx->defence_client].is_currently_dynamaxed) {
+            || BATTLE_MON_IS_DYNAMAXED(ctx->battlemon[ctx->defence_client])) {
             butItFailedFlag = TRUE;
         }
         break;
@@ -3950,28 +3950,28 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_CONVERSION: {
         if (HasType(ctx, ctx->defence_client, ctx->moveTbl[ctx->battlemon[ctx->defence_client].move[0]].type)
-            || ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
             butItFailedFlag = TRUE;
         }
         break;
     }
     case MOVE_CONVERSION_2: {
         // Type-chart interaction failures are handled in TryConversion2.
-        if (ctx->battlemon[ctx->attack_client].is_currently_terastallized) {
+        if (BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->attack_client])) {
             butItFailedFlag = TRUE;
         }
         break;
     }
     case MOVE_REFLECT_TYPE: {
         if (IsPureType(ctx, ctx->defence_client, TYPE_TYPELESS)
-            || ctx->battlemon[ctx->attack_client].is_currently_terastallized) {
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->attack_client])) {
             butItFailedFlag = TRUE;
         }
         break;
     }
     case MOVE_SOAK: {
         if (IsPureType(ctx, ctx->defence_client, TYPE_WATER)
-            || ctx->battlemon[ctx->defence_client].is_currently_terastallized
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])
             || ctx->battlemon[ctx->defence_client].ability == ABILITY_MULTITYPE
             || ctx->battlemon[ctx->defence_client].ability == ABILITY_RKS_SYSTEM) {
             butItFailedFlag = TRUE;
@@ -3980,7 +3980,7 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_MAGIC_POWDER: {
         if (IsPureType(ctx, ctx->defence_client, TYPE_PSYCHIC)
-            || ctx->battlemon[ctx->defence_client].is_currently_terastallized
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])
             || ctx->battlemon[ctx->defence_client].ability == ABILITY_MULTITYPE
             || ctx->battlemon[ctx->defence_client].ability == ABILITY_RKS_SYSTEM) {
             butItFailedFlag = TRUE;
@@ -3989,14 +3989,14 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_TRICK_OR_TREAT: {
         if (HasType(ctx, ctx->defence_client, TYPE_GHOST)
-            || ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
             butItFailedFlag = TRUE;
         }
         break;
     }
     case MOVE_FORESTS_CURSE: {
         if (HasType(ctx, ctx->defence_client, TYPE_GRASS)
-            || ctx->battlemon[ctx->defence_client].is_currently_terastallized) {
+            || BATTLE_MON_IS_TERASTALLIZED(ctx->battlemon[ctx->defence_client])) {
             butItFailedFlag = TRUE;
         }
         break;
@@ -4586,7 +4586,7 @@ BOOL BattleController_CheckMoveFailures3(struct BattleSystem *bsys UNUSED, struc
 
     // xxx is unaffected
     // OHKO moves against a target with higher level than the user / target is Dynamaxed
-    if (moveEffect == MOVE_EFFECT_ONE_HIT_KO && (ctx->battlemon[ctx->attack_client].level < ctx->battlemon[defender].level || ctx->battlemon[defender].is_currently_dynamaxed)) {
+    if (moveEffect == MOVE_EFFECT_ONE_HIT_KO && (ctx->battlemon[ctx->attack_client].level < ctx->battlemon[defender].level || BATTLE_MON_IS_DYNAMAXED(ctx->battlemon[defender]))) {
         ctx->moveStatusFlagForSpreadMoves[defender] = MOVE_STATUS_ONE_HIT_KO_FAILED;
         BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, TRUE);
         ctx->battlerIdTemp = defender;

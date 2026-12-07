@@ -2,6 +2,7 @@
 #define BATTLE_H
 
 #include "types.h"
+#include "config.h"
 
 #include "constants/battle_constants.h"
 #include "constants/moves.h"
@@ -13,6 +14,10 @@
 #include "save.h"
 #include "sprite.h"
 #include "task.h"
+
+// Keep the battle-mon layout stable while letting disabled checks fold away.
+#define BATTLE_MON_IS_DYNAMAXED(mon) (IMPLEMENT_DYNAMAX && (mon).is_currently_dynamaxed)
+#define BATTLE_MON_IS_TERASTALLIZED(mon) (IMPLEMENT_TERASTALLIZATION && (mon).is_currently_terastallized)
 
 #define CLIENT_MAX 4
 
@@ -3022,7 +3027,11 @@ BOOL LONG_CALL IsPowderMove(u32 moveIndex);
  * @param moveIndex move index
  * @return TRUE if it is a Dynamax banned weight move
  */
+#if IMPLEMENT_DYNAMAX
 BOOL LONG_CALL IsDynamaxBannedWeightMove(u32 moveIndex);
+#else
+static inline BOOL IsDynamaxBannedWeightMove(u32 moveIndex UNUSED) { return FALSE; }
+#endif
 
 /**
  * @brief Check if the current move is a ball or bomb move
@@ -3066,14 +3075,22 @@ void LONG_CALL getEquivalentAttackAndDefense(struct BattleStruct *sp, u16 attack
  * @param moveIndex move index
  * @return `TRUE` if it is a Z-Move
  */
+#if IMPLEMENT_Z_MOVES
 BOOL LONG_CALL MoveIsZMove(u32 moveIndex);
+#else
+static inline BOOL MoveIsZMove(u32 moveIndex UNUSED) { return FALSE; }
+#endif
 
 /**
  * @brief Check if the current move is a Max Move
  * @param moveIndex move index
  * @return `TRUE` if it is a Max Move
  */
+#if IMPLEMENT_DYNAMAX
 BOOL LONG_CALL MoveIsMaxMove(u32 moveIndex);
+#else
+static inline BOOL MoveIsMaxMove(u32 moveIndex UNUSED) { return FALSE; }
+#endif
 
 /**
  * @brief Check if move is affected by Normalize variants

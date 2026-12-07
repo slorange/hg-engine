@@ -590,7 +590,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
 
     // 6.9.14.1 Minimize
     if (sp->battlemon[defender].effect_of_moves & MOVE_EFFECT_FLAG_MINIMIZE
-        && !sp->battlemon[defender].is_currently_dynamaxed
+        && !BATTLE_MON_IS_DYNAMAXED(sp->battlemon[defender])
         && IsMoveInMinimizeVulnerabilityMovesList(moveno)) {
         finalModifier = QMul_RoundUp(finalModifier, UQ412__2_0);
     }
@@ -609,7 +609,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
 
     // 6.9.14.4 Behemoth Blade/Behemoth Bash/Dynamax Cannon
     // https://www.smogon.com/forums/threads/sword-shield-battle-mechanics-research.3655528/post-8319925
-    if ((sp->battlemon[defender].is_currently_dynamaxed)
+    if ((BATTLE_MON_IS_DYNAMAXED(sp->battlemon[defender]))
         && (moveno == MOVE_BEHEMOTH_BLADE || moveno == MOVE_BEHEMOTH_BASH || moveno == MOVE_DYNAMAX_CANNON)) {
         finalModifier = QMul_RoundUp(finalModifier, UQ412__2_0);
     }
@@ -931,7 +931,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
     // https://x.com/Sibuna_Switch/status/1610483831769018368
     // TODO
     if (FALSE) {
-        if (!sp->battlemon[attacker].is_currently_terastallized) {
+        if (!BATTLE_MON_IS_TERASTALLIZED(sp->battlemon[attacker])) {
             damage = QMul_RoundUp(damage, UQ412__0_2);
         } else {
             if (type != sp->battlemon[attacker].tera_type) {
