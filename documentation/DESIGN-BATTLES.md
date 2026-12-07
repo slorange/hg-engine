@@ -42,6 +42,10 @@ After every battle (wild, trainer, flee, or catch):
 
 Because recovery is automatic, and items cannot be used in battle, there is no more use for Potions, Antidotes, X-items, etc. Shop stock shifts toward held items and berries ([Items-4](DESIGN-ITEMS.md#items-4-shops)).
 
+## Trainer move selection
+
+Ordinary trainers and Gym Leaders use the same move-scoring rules. The AI penalizes moves likely to fail, favors immediate knockouts, and adjusts scores for situational effects such as setup and recovery. It also applies first-turn weather scoring. The highest-scoring move wins, with ties broken at random. Double Battles add partner-aware scoring.
+
 ## Equal Party sizes
 
 Deferred to [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters)
@@ -153,6 +157,8 @@ Generate opposing trainer parties, including Gym Leaders and their rematches. Li
 ## Species and party size
 
 Roll each slot from the eligible [dex scope](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope) and apply the shared [level-based evolution rules](DESIGN-WILDS.md#wilds-3-encounter-stage-evolution--devolution). Legendary and Mythical Pokémon, plus Unown and Smeargle are excluded. Each generated trainer party can contain each final species at most once. Different species from the same family can appear together.
+
+Generated teams for [stronger trainers](#trainer-scaling), including Gym Leaders and their rematches, can roll eligible evolved forms at the [early evolution level for a matching item](DESIGN-ITEMS.md#early-evolution-with-matching-items). For example, Forretress becomes eligible at level **25** instead of **31**.
 
 | Badges | One opposing trainer | Each of two opposing trainers |
 | ------ | -------------------- | ----------------------------- |

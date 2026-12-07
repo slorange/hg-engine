@@ -1643,6 +1643,27 @@
       ],
       "symbol": "OVERLAY_ENCOUNTER_GENERATION",
       "resolved": true
+    },
+    "153": {
+      "name": "Battle held-item effects",
+      "description": "Handles Fling, held-item activation and status recovery.",
+      "sources": ["src/individual/BattleHeldItemWorker.c", "src/battle/battle_item.c"],
+      "symbol": "OVERLAY_BATTLE_HELD_ITEM_WORKER",
+      "resolved": true
+    },
+    "154": {
+      "name": "Battle EXP and Pickup",
+      "description": "Prepares KO and capture EXP and awards items from Pickup and Honey Gather.",
+      "sources": ["src/individual/BattleRewardsWorker.c", "src/battle/battle_script_commands.c"],
+      "symbol": "OVERLAY_BATTLE_REWARDS_WORKER",
+      "resolved": true
+    },
+    "155": {
+      "name": "Research Society rewards",
+      "description": "Checks reward availability and processes research reward claims from field scripts.",
+      "sources": ["src/individual/ResearchRewardsWorker.c", "src/research_rewards.c"],
+      "symbol": "OVERLAY_RESEARCH_REWARDS_WORKER",
+      "resolved": true
     }
   }
 }

@@ -162,10 +162,6 @@ Multiple legitimate paths through the world: surface roads, water routes, interc
 
 Build on [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties).
 
-## Notes since the latest playthrough
-- Check whether regular Trainers select moves randomly and whether they can use Gym Leader AI. 
-- Could make Gym Leaders stronger, reduce their evolution requirements to use the early Stone evolutions, better IVs EVs
-
 ## Roster curation
 
 - Create a usable Sketched moveset for Smeargle before adding it to the eligible pool.

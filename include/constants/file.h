@@ -150,6 +150,7 @@
 #define OVERLAY_ENCOUNTER_GENERATION                  152
 #define OVERLAY_BATTLE_HELD_ITEM_WORKER               153
 #define OVERLAY_BATTLE_REWARDS_WORKER                 154
+#define OVERLAY_RESEARCH_REWARDS_WORKER               155
 
 #define MAX_ACTIVE_OVERLAYS 8
 

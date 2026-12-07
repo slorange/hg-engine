@@ -65,9 +65,19 @@ $(BUILD)/rom_gen_battle.ld:$(battle_LINK) $(battle_OUTPUT) $(BUILD)/rom_gen.ld
 	$(PYTHON) scripts/build/generate_ld.py $(BUILD)/rom_gen_battle.ld $(battle_LINK)
 
 
-define INDIVIDUAL_OVERLAY_DEFINE
+# Field research rewards use typed resident imports so direct calls retain Thumb mode.
+RESEARCH_REWARDS_OBJ := $(BUILD)/$(INDIVIDUAL)/ResearchRewardsWorker.o
+INDIVIDUAL_OVERLAY_IMPORTS_ResearchRewardsWorker := $(BUILD)/research_rewards_imports.o
 
-LDFLAGS_$1 = $(BUILD)/rom_gen_battle.ld -T $(C_SUBDIR)/$(INDIVIDUAL)/$1.ld
+$(BUILD)/research_rewards_imports.s: $(LINK) $(RESEARCH_REWARDS_OBJ) $(THUMB_HELP) scripts/build/gen_overlay_imports.py
+	$(PYTHON) scripts/build/gen_overlay_imports.py --resident $(LINK) --output $@ $(RESEARCH_REWARDS_OBJ) $(THUMB_HELP)
+
+$(BUILD)/research_rewards_imports.o: $(BUILD)/research_rewards_imports.s
+	$(CC) -mthumb -mcpu=arm946e-s -c $< -o $@
+
+$(BUILD)/ResearchRewardsWorker_linked.o: overlays.mk
+
+define INDIVIDUAL_OVERLAY_DEFINE
 
 $1_LINK = $(BUILD)/$1_linked.o
 $1_OUTPUT = $(BUILD)/output_$1.bin
@@ -76,8 +86,8 @@ LINKED_OUTPUTS += $(BUILD)/$1_linked.o
 
 ALL_C_SRCS += $(C_SUBDIR)/$(INDIVIDUAL)/$1.c
 
-$(BUILD)/$1_linked.o:$(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP) $(BUILD)/rom_gen_battle.ld $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld
-	$(LD) $(BUILD)/rom_gen_battle.ld -T $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld -o $(BUILD)/$1_linked.o $(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP)
+$(BUILD)/$1_linked.o:$(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP) $2 $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld
+	$(LD) $2 -T $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld -o $(BUILD)/$1_linked.o $(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP)
 
 $(BUILD)/output_$1.bin:$(BUILD)/$1_linked.o
 	$(OBJCOPY) -O binary $(BUILD)/$1_linked.o $(BUILD)/output_$1.bin
@@ -85,7 +95,7 @@ $(BUILD)/output_$1.bin:$(BUILD)/$1_linked.o
 endef
 
 ifneq (1,$(NOSCAN))
-$(foreach overlay, $(INDIVIDUAL_OVERLAYS), $(eval $(call INDIVIDUAL_OVERLAY_DEFINE,$(overlay))))
+$(foreach overlay, $(INDIVIDUAL_OVERLAYS), $(eval $(call INDIVIDUAL_OVERLAY_DEFINE,$(overlay),$(or $(INDIVIDUAL_OVERLAY_IMPORTS_$(overlay)),$(BUILD)/rom_gen_battle.ld))))
 
 $(BUILD)/individual/CalculateBallShakes.o: $(BUILD)/friend_ball_families.inc
 
