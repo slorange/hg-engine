@@ -177,6 +177,7 @@ loadExtension:
     }
 
     if (result == FALSE) {
+        loadedOverlays[i].active = FALSE;
 #ifdef DEBUG_PRINT_OVERLAY_LOADS
         debug_printf("Failed to load overlay_%04d.bin.\n", ovyId);
 #endif // DEBUG_PRINT_OVERLAY_LOADS

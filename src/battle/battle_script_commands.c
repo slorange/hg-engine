@@ -15,7 +15,7 @@
 #include "constants/weather_numbers.h"
 
 #include "battle.h"
-#include "field_pickups.h"
+#include "battle_worker_overlays.h"
 #include "mega.h"
 #include "message.h"
 #include "nitro.h"
@@ -29,15 +29,6 @@
 #ifdef DEBUG_BATTLE_SCENARIOS
 #include "test_battle.h"
 #endif
-
-struct EXP_CALCULATOR {
-    /* 0x00 */ void *bw;
-    /* 0x04 */ struct BattleStruct *sp;
-    /* 0x08 */ u8 unk8[0x28 - 0x8];
-    /* 0x28 */ u32 seq_no;
-    /* 0x2C */ u32 ballID;
-    /* 0x30 */ u32 work[8];
-}; // size = 0x50
 
 typedef BOOL (*btl_scr_cmd_func)(void *bw, struct BattleStruct *sp);
 #define START_OF_NEW_BTL_SCR_CMDS 0xE1
@@ -1304,434 +1295,87 @@ BOOL btl_scr_cmd_27_shouldgetexp(void *bw, struct BattleStruct *sp)
     return FALSE;
 }
 
-// global variables to track experience
-u8 ALIGN4 scratchpad[4] = { 0, 0, 0, 0 };
+// The vanilla EXP task can suspend across frames and free its work on completion.
+static struct BattleExperienceState sExperienceState;
+u8 gPartyEvsGivenThisTask; // Cleared by the task's completion hook before it frees its work.
 
-#define monCount             scratchpad[0]
-#define monCountFromItem     scratchpad[1]
-#define trackPartyExperience scratchpad[2]
-
-#ifdef FULL_PARTY_EXP_SHARE
-static BOOL PartyMonEligibleForFullExpShare(struct PartyPokemon *pp)
+static const struct BattleRewardsApi *OpenBattleRewardsWorker(void)
 {
-    return (GetMonData(pp, MON_DATA_SPECIES, NULL) != 0)
-        && (GetMonData(pp, MON_DATA_HP, NULL) != 0);
+    BOOL loaded = HandleLoadOverlay(OVERLAY_BATTLE_REWARDS_WORKER, 2);
+    GF_ASSERT(loaded);
+    return loaded ? (const void *)BATTLE_WORKER_OVERLAY_ADDRESS : NULL;
 }
 
-static void FullPartyExpShareMarkEligible(struct BattleStruct *sp, void *bw, int client_no, int exp_client_no, struct Party *party)
-{
-    int i;
-
-    for (i = 0; i < party->count; i++) {
-        struct PartyPokemon *pploop = BattleWorkPokemonParamGet(bw, exp_client_no, i);
-
-        if (PartyMonEligibleForFullExpShare(pploop)) {
-            sp->obtained_exp_right_flag[client_no] |= No2Bit(i);
-        }
-    }
-}
-
-static void FullPartyExpShareAssignExp(struct BattleStruct *sp, u32 totalexp)
-{
-    sp->obtained_exp = totalexp;
-    if (sp->obtained_exp == 0) {
-        sp->obtained_exp = 1;
-    }
-    sp->exp_share_obtained_exp = 0;
-}
-#endif // FULL_PARTY_EXP_SHARE
-
-// Living party members earn the KO's EVs even when the level cap blocks EXP.
-// The vanilla grant inside Task_DistributeExp is nop'd (bytereplacement @ 0x02245B3A).
-static BOOL PartyMonEligibleForEffortValues(struct PartyPokemon *pp)
-{
-    if (pp == NULL) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_SPECIES, NULL) == 0) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_IS_EGG, NULL)) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_HP, NULL) == 0) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
-static void GivePartyEffortValuesForFaint(struct EXP_CALCULATOR *expcalc, int exp_client_no)
-{
-    struct BattleStruct *sp = expcalc->sp;
-    struct Party *party = BattleWorkPokePartyGet(expcalc->bw, exp_client_no);
-    int count = BattleWorkPokeCountGet(expcalc->bw, exp_client_no);
-    int i;
-
-    for (i = 0; i < count; i++) {
-        struct PartyPokemon *mon = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
-
-        if (!PartyMonEligibleForEffortValues(mon)) {
-            continue;
-        }
-        DistributeEffortValues(party,
-            (u32)i,
-            sp->battlemon[sp->fainting_client].species,
-            sp->battlemon[sp->fainting_client].form_no);
-    }
-}
-
-/**
- *  @brief task to distribute experience
- *
- *  @param arg0 task structure
- *  @param work exp calculator structure
- */
 void Task_DistributeExp_Extend(void *arg0, void *work)
 {
-    static u8 sPartyEvsGivenThisTask;
-    int sel_mons_no = 0;
-    int client_no;
-#ifndef FULL_PARTY_EXP_SHARE
-    int item;
-    int eqp;
-#endif
-    struct PartyPokemon *pp = NULL;
-    struct EXP_CALCULATOR *expcalc = work;
-    int exp_client_no = 0;
-    struct BattleStruct *sp = expcalc->sp;
-
-    client_no = (sp->fainting_client >> 1) & 1;
-
-    if (expcalc->seq_no < 37) {
-        // grab the pokémon that is actually gaining the experience
-        for (sel_mons_no = expcalc->work[6]; sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no); sel_mons_no++) {
-            pp = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, sel_mons_no);
-            if (pp == NULL) {
-                goto _skipAllThis;
-            }
-#ifdef FULL_PARTY_EXP_SHARE
-            if (PartyMonEligibleForFullExpShare(pp)) {
-                break;
-            }
-#else
-            item = GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
-            eqp = GetItemData(item, ITEM_PARAM_HOLD_EFFECT, 5);
-
-            if ((eqp == HOLD_EFFECT_EXP_SHARE) || (sp->obtained_exp_right_flag[client_no] & No2Bit(sel_mons_no))) {
-                break;
-            }
-#endif
-        }
+    const struct BattleRewardsApi *api = OpenBattleRewardsWorker();
+    if (api == NULL) {
+        return; // Retry on the next task tick.
     }
 
-#if EXPERIENCE_FORMULA_GEN == 5 || EXPERIENCE_FORMULA_GEN > 6 // scaled exp rate
-    struct Party *party = BattleWorkPokePartyGet(expcalc->bw, 0);
-    // u32 mons_getting_exp_from_item = 0;
-    // u32 mons_getting_exp = 0;
-    u32 totalexp = 0;
-
-    // count how many pokémon are getting experience
-    if (!expcalc->work[6]) {
-        monCount = 0;
-        monCountFromItem = 0;
-#ifdef FULL_PARTY_EXP_SHARE
-        FullPartyExpShareMarkEligible(sp, expcalc->bw, client_no, exp_client_no, party);
-#endif
-        for (int i = 0; i < party->count; i++) {
-            struct PartyPokemon *pploop = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
-            if ((GetMonData(pploop, MON_DATA_SPECIES, NULL)) && (GetMonData(pploop, MON_DATA_HP, NULL))) {
-#ifdef FULL_PARTY_EXP_SHARE
-                monCount++;
-#else
-                if (sp->obtained_exp_right_flag[client_no /*(sp->fainting_client >> 1) & 1*/] & No2Bit(i)) {
-                    monCount++;
-                }
-
-                item = GetMonData(pploop, MON_DATA_HELD_ITEM, NULL);
-                eqp = BattleItemDataGet(sp, item, 1);
-
-                if (eqp == HOLD_EFFECT_EXP_SHARE) {
-                    monCountFromItem++;
-                }
-#endif
-            }
-        }
-    }
-
-    if (expcalc->seq_no < 37) // either this or switch to below.  this prevents NULL access though (ideally)
-    {
-        if (sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no)) {
-            // actually calculate the experience
-            u32 Lp = GetMonData(pp, MON_DATA_LEVEL, NULL); // this should contain the level of the person getting experience
-            u32 level = sp->battlemon[sp->fainting_client].level; // need to calculate exp individually for each mon it seems
-
-            u32 base = GetSpeciesBaseExp(sp->battlemon[sp->fainting_client].species, sp->battlemon[sp->fainting_client].form_no); // base experience
-            totalexp = (base * level) / 5;
-
-            u32 top = (2 * level + 10) * (2 * level + 10) * sqrt(2 * level + 10);
-            u32 bottom = (level + Lp + 10) * (level + Lp + 10) * sqrt(level + Lp + 10);
-
-            u32 result = top * totalexp;
-            // top is at minimum 3 (beat a level 3 mon), don't need to worry about it being 0
-            if (/*top != 0 && */ (result / top) != totalexp) {
-                // the only way that this is possible is if an overflow happened--the top value is going to be really high, so we correct the top to prevent overflow
-                // debug_printf("[Task_DistributeExp_Extend] Overflow detected...  result = %d\n", result);
-                // so basically the real bL*5 * top = (-1u) + (result + 1)
-                // max bL*5 * top = 7840980000 (level 1 manages to beat level 100 blissey)
-                // loops around to 3546012704
-                // so now we just need to add the results divided by bottom (and add another 1 to correct for what i'm looking at)
-                totalexp = result + 1;
-                totalexp = (totalexp / bottom) + (-1u / bottom) + 1;
-            } else {
-                totalexp *= top;
-                totalexp /= bottom;
-            }
-
-            // debug_printf("[Task_DistributeExp_Extend] L = %d, Lp = %d, b = %d, top = %d, bottom = %d, exp = %d\n", level, Lp, base, top, bottom, totalexp);
-
-#ifdef FULL_PARTY_EXP_SHARE
-            FullPartyExpShareAssignExp(sp, totalexp);
-#else
-            if (monCountFromItem) {
-                sp->obtained_exp = (totalexp / 2) / monCount;
-                if (sp->obtained_exp == 0) {
-                    sp->obtained_exp = 1;
-                }
-                sp->exp_share_obtained_exp = (totalexp / 2) / monCountFromItem;
-                if (sp->exp_share_obtained_exp == 0) {
-                    sp->exp_share_obtained_exp = 1;
-                }
-            } else {
-                sp->obtained_exp = totalexp / monCount;
-                if (sp->obtained_exp == 0) {
-                    sp->obtained_exp = 1;
-                }
-                sp->exp_share_obtained_exp = 0;
-            }
-#endif
-        }
-    }
-
-#ifdef DEBUG_PRINT_EXPERIENCE_VALUES
-    u8 buf[128];
-    sprintf(buf, "[Task_DistributeExp_Extend] Scaled Rate - experience = %d, Lp = %d", sp->obtained_exp, Lp);
-    debugsyscall(buf);
-    sprintf(buf, ", level = %d, totalexp = %d, ", level, totalexp);
-    debugsyscall(buf);
-    sprintf(buf, "top = %d, bottom = %d\n", top, bottom);
-    debugsyscall(buf);
-#endif
-
-#else // EXPERIENCE_FORMULA_GEN < 5 || EXPERIENCE_FORMULA_GEN == 6 // flat exp rate needs to be calculated
-    if (expcalc->seq_no < 37) // prevents NULL access
-    {
-        u32 totalexp;
-        struct Party *party = BattleWorkPokePartyGet(expcalc->bw, 0);
-
-        // count how many pokémon are getting experience
-        if (!expcalc->work[6]) {
-            monCount = 0;
-            monCountFromItem = 0;
-#ifdef FULL_PARTY_EXP_SHARE
-            FullPartyExpShareMarkEligible(sp, expcalc->bw, client_no, exp_client_no, party);
-#endif
-            for (int i = 0; i < party->count; i++) {
-                struct PartyPokemon *pploop = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
-                if ((GetMonData(pploop, MON_DATA_SPECIES, NULL)) && (GetMonData(pploop, MON_DATA_HP, NULL))) {
-#ifdef FULL_PARTY_EXP_SHARE
-                    monCount++;
-#else
-                    if (sp->obtained_exp_right_flag[client_no /*(sp->fainting_client >> 1) & 1*/] & No2Bit(i)) {
-                        monCount++;
-                    }
-
-                    item = GetMonData(pploop, MON_DATA_HELD_ITEM, NULL);
-                    eqp = BattleItemDataGet(sp, item, 1);
-
-                    if (eqp == HOLD_EFFECT_EXP_SHARE) {
-                        monCountFromItem++;
-                    }
-#endif
-                }
-            }
-        }
-        // multiply by 255/390 (map audino to 255) to not get massively inflated experience rates
-        totalexp = 255 * GetSpeciesBaseExp(sp->battlemon[sp->fainting_client].species, sp->battlemon[sp->fainting_client].form_no) / 390; // PokePersonalParaGet(sp->battlemon[sp->fainting_client].species, PERSONAL_EXP_YIELD);
-        totalexp = (totalexp * sp->battlemon[sp->fainting_client].level) / 7;
-#ifdef FULL_PARTY_EXP_SHARE
-        FullPartyExpShareAssignExp(sp, totalexp);
-#else
-        if (monCountFromItem) {
-            sp->obtained_exp = (totalexp / 2) / monCount;
-            if (sp->obtained_exp == 0) {
-                sp->obtained_exp = 1;
-            }
-            sp->exp_share_obtained_exp = (totalexp / 2) / monCountFromItem;
-            if (sp->exp_share_obtained_exp == 0) {
-                sp->exp_share_obtained_exp = 1;
-            }
-        } else {
-            sp->obtained_exp = totalexp / monCount;
-            if (sp->obtained_exp == 0) {
-                sp->obtained_exp = 1;
-            }
-            sp->exp_share_obtained_exp = 0;
-        }
-#endif
-    }
-
-#ifdef DEBUG_PRINT_EXPERIENCE_VALUES
-    u8 buf[128];
-    sprintf(buf, "[Task_DistributeExp_Extend] Flat Rate - experience = %d", sp->obtained_exp);
-#endif
-
-#endif
-
-    // Once per faint (or capture-exp task). seq_no returns to 0 for every party
-    // slot, so the flag blocks a second payout; state 38 is the task's done step.
-    // A new KO always restarts at slot 0, which clears a flag left by an aborted task.
-    if (expcalc->seq_no == 0 && expcalc->work[6] == 0) {
-        sPartyEvsGivenThisTask = 0;
-    }
-    if (expcalc->seq_no == 0 && !sPartyEvsGivenThisTask) {
-        GivePartyEffortValuesForFaint(expcalc, exp_client_no);
-        sPartyEvsGivenThisTask = 1;
-    }
-
-_skipAllThis:
+    api->prepareExperience(work, &sExperienceState, &gPartyEvsGivenThisTask, FALSE);
+    UnloadOverlayByID(OVERLAY_BATTLE_REWARDS_WORKER);
     Task_DistributeExp(arg0, work);
-    if (expcalc->seq_no == 38) {
-        sPartyEvsGivenThisTask = 0;
-    }
 }
 
 #ifdef IMPLEMENT_CAPTURE_EXPERIENCE
-
 extern u32 gKeepStructureCallbackIntact;
-u32 ALIGN4 store_current_exp_step = 0;
-u32 ALIGN4 store_work_params[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+static u32 sCaptureExperienceStep;
+static u32 sCaptureExperienceWork[8];
+#endif
 
 void LONG_CALL SetBattleSceneState(void *scene, int state);
 
 void BeginCaptureExperience(void *scene, int state)
 {
-    store_current_exp_step = 0;
-    trackPartyExperience = 0;
-    for (int i = 0; i < (s32)NELEMS(store_work_params); i++) {
-        store_work_params[i] = 0;
-    }
+#ifdef IMPLEMENT_CAPTURE_EXPERIENCE
+    sCaptureExperienceStep = 0;
+    sExperienceState.trackPartyExperience = 0;
+    memset(sCaptureExperienceWork, 0, sizeof(sCaptureExperienceWork));
+#endif
     SetBattleSceneState(scene, state);
 }
 
-#endif // IMPLEMENT_CAPTURE_EXPERIENCE
-
-/**
- *  @brief task to distribute capture experience
- *
- *  @param arg0 task structure
- *  @param work
- *  @param get_client_no battler about to faint
- *  @return FALSE if no experience is distributed; else TRUE
- */
-BOOL Task_DistributeExp_capture_experience(void *arg0, void *work, u32 get_client_no)
+BOOL Task_DistributeExp_capture_experience(void *arg0 UNUSED, void *work UNUSED, u32 get_client_no UNUSED)
 {
 #ifdef IMPLEMENT_CAPTURE_EXPERIENCE
-
-    BOOL ret = FALSE;
-    u32 original_work_params[NELEMS(store_work_params)];
     struct EXP_CALCULATOR *expcalc = work;
-
-    // The catch task polls us again while its scene and countdown finish.
-    if (store_current_exp_step == 38 || (BattleTypeGet(expcalc->bw) & BATTLE_TYPE_NO_EXPERIENCE)) {
+    if (sCaptureExperienceStep == 38 || (BattleTypeGet(expcalc->bw) & BATTLE_TYPE_NO_EXPERIENCE)) {
         return TRUE;
     }
 
-    gKeepStructureCallbackIntact = 1; // signal to experience callback that it shouldn't delete the overall pokemon-getting callback since we're technically a parasite here
-
-    // first step:  store the required variables
-    u32 store_fainting_client = expcalc->sp->fainting_client;
-    expcalc->seq_no = store_current_exp_step;
-    for (int i = 0; i < (s32)NELEMS(store_work_params); i++) {
-        original_work_params[i] = expcalc->work[i];
+    const struct BattleRewardsApi *api = OpenBattleRewardsWorker();
+    if (api == NULL) {
+        return FALSE; // Retry on the next catch-task tick.
     }
 
-    // second step:  overwrite required vars for exp calculation.  part is also done in for loop above, oh well
+    u32 originalWork[NELEMS(sCaptureExperienceWork)];
+    u32 originalFaintingClient = expcalc->sp->fainting_client;
+    memcpy(originalWork, expcalc->work, sizeof(originalWork));
+    memcpy(expcalc->work, sCaptureExperienceWork, sizeof(sCaptureExperienceWork));
     expcalc->sp->fainting_client = get_client_no;
-    for (int i = 0; i < (s32)NELEMS(store_work_params); i++) {
-        expcalc->work[i] = store_work_params[i];
+    expcalc->seq_no = sCaptureExperienceStep;
+
+    api->prepareExperience(expcalc, &sExperienceState, &gPartyEvsGivenThisTask, TRUE);
+    UnloadOverlayByID(OVERLAY_BATTLE_REWARDS_WORKER);
+
+    // The EXP completion hook leaves the parent catch task and its work alive.
+    gKeepStructureCallbackIntact = 1;
+    Task_DistributeExp(arg0, expcalc);
+
+    sCaptureExperienceStep = expcalc->seq_no;
+    if (sCaptureExperienceStep == 38) {
+        memset(sCaptureExperienceWork, 0, sizeof(sCaptureExperienceWork));
+    } else {
+        memcpy(sCaptureExperienceWork, expcalc->work, sizeof(sCaptureExperienceWork));
     }
-
-    if (expcalc->seq_no == 0) // set first pokemon gaining experience to a specific one so that it doesn't try to give experience to something that doesn't need it
-    {
-        int sel_mons_no;
-#ifndef FULL_PARTY_EXP_SHARE
-        int item, eqp;
-#endif
-        struct PartyPokemon *pp;
-
-        // grab the pokémon that is actually gaining the experience, factor in experience share here because i don't want to expose the whole main task
-        for (sel_mons_no = 0; sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, 0); sel_mons_no++) {
-            if (!(trackPartyExperience & No2Bit(sel_mons_no))) // if party index has not already been looped over
-            {
-                pp = BattleWorkPokemonParamGet(expcalc->bw, 0, sel_mons_no);
-                if (pp == NULL) {
-                    expcalc->work[6] = BattleWorkPokeCountGet(expcalc->bw, 0);
-                    break;
-                }
-#ifndef FULL_PARTY_EXP_SHARE
-                item = GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
-                eqp = GetItemData(item, ITEM_PARAM_HOLD_EFFECT, 5);
-#endif
-
-#ifdef FULL_PARTY_EXP_SHARE
-                if (PartyMonEligibleForFullExpShare(pp)) {
-                    expcalc->work[6] = sel_mons_no;
-                    trackPartyExperience |= No2Bit(sel_mons_no);
-                    break;
-                }
+    memcpy(expcalc->work, originalWork, sizeof(originalWork));
+    expcalc->sp->fainting_client = originalFaintingClient;
+    expcalc->seq_no = 10; // Continue the parent catch task's wait step.
+    return sCaptureExperienceStep == 38;
 #else
-                if ((eqp == HOLD_EFFECT_EXP_SHARE) || (expcalc->sp->obtained_exp_right_flag[(expcalc->sp->fainting_client >> 1) & 1] & No2Bit(sel_mons_no))) {
-                    expcalc->work[6] = sel_mons_no;
-                    trackPartyExperience |= No2Bit(sel_mons_no);
-                    break;
-                }
+    return TRUE;
 #endif
-            }
-        }
-        if (sel_mons_no >= BattleWorkPokeCountGet(expcalc->bw, 0)) { // invalid party index will end the task
-            expcalc->work[6] = sel_mons_no;
-        }
-    }
-
-    // third step:  run current step of exp distribution
-    Task_DistributeExp_Extend(arg0, expcalc);
-
-    // fourth step:  if exp has finished, reset exp vars and return TRUE so that the parent function can move forward
-    if (expcalc->seq_no == 38) // force nothing else to run
-    {
-        ret = TRUE;
-
-        store_current_exp_step = 38;
-        for (int i = 0; i < (s32)NELEMS(store_work_params); i++) // reset and pass back to main func
-        {
-            store_work_params[i] = 0;
-            expcalc->work[i] = original_work_params[i];
-        }
-    } else // otherwise store the exp step to the variable, restore work params, pass back to main func
-    {
-        store_current_exp_step = expcalc->seq_no;
-        for (int i = 0; i < (s32)NELEMS(store_work_params); i++) {
-            store_work_params[i] = expcalc->work[i];
-            expcalc->work[i] = original_work_params[i];
-        }
-    }
-    expcalc->sp->fainting_client = store_fainting_client; // restore fainting_client to probably 0 but i'm not 100% certain
-
-    expcalc->seq_no = 10; // restore pokemon get sequence to the current state, which is the wait for pokemon step
-
-    return ret;
-
-#endif // IMPLEMENT_CAPTURE_EXPERIENCE
 }
 
 /**
@@ -3985,75 +3629,17 @@ u32 LoadCaptureSuccessSPANumEmitters(u32 id)
     }
 }
 
-extern const u8 sHoneyGatherChanceTable[10];
-
 BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct *sp)
 {
-    int i, j, k;
-    u16 species, item;
-    u8 ability, lvl;
-    struct PartyPokemon *mon;
-    u32 quantityPickedUp = 0, partyIndex = 0, itemPickedUp = ITEM_NONE;
-
-    IncrementBattleScriptPtr(sp, 1);
-
-    for (i = 0; i < Battle_GetClientPartySize(bw, 0); i++) {
-        mon = Battle_GetClientPartyMon(bw, 0, i);
-        species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, 0);
-        item = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
-        ability = GetMonData(mon, MON_DATA_ABILITY, 0);
-        if (ability == ABILITY_PICKUP
-            && species != SPECIES_NONE
-            && species != SPECIES_EGG
-            && item == ITEM_NONE
-            && (BattleRand(bw) % 10) == 0) {
-            lvl = GetMonData(mon, MON_DATA_LEVEL, 0);
-            u32 seed = (u32)BattleRand(bw) << 16;
-            seed |= BattleRand(bw);
-            item = PickupAbility_Roll(lvl, seed);
-            SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-            quantityPickedUp++;
-            partyIndex = i;
-            itemPickedUp = item;
-        }
-        if (ability == ABILITY_HONEY_GATHER
-            && species != SPECIES_NONE
-            && species != SPECIES_EGG
-            && item == ITEM_NONE) {
-            j = 0;
-            k = 10;
-            lvl = GetMonData(mon, MON_DATA_LEVEL, NULL);
-            while (lvl > k) {
-                j++;
-                k += 10;
-            }
-
-            GF_ASSERT(j < 10);
-
-            if ((BattleRand(bw) % 100) < sHoneyGatherChanceTable[j]) {
-                item = ITEM_HONEY;
-                SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-                quantityPickedUp++;
-                partyIndex = i;
-                itemPickedUp = ITEM_HONEY;
-            }
-        }
+    const struct BattleRewardsApi *api = OpenBattleRewardsWorker();
+    if (api == NULL) {
+        sp->battle_progress_flag = 1; // Yield and retry the same opcode.
+        return FALSE;
     }
 
-    sp->calc_work = quantityPickedUp;
-
-    if (quantityPickedUp > 1) {
-        sp->mp.id = BATTLE_MSG_GENERIC_PICKED_UP_ITEM;
-        sp->mp.tag = TAG_NONE;
-    } else if (quantityPickedUp > 0) // aka == 1
-    {
-        sp->mp.id = BATTLE_MSG_PICKED_UP_ITEM;
-        sp->mp.tag = TAG_NICKNAME_ITEM;
-        sp->mp.param[0] = (partyIndex << 8) | 0;
-        sp->mp.param[1] = itemPickedUp;
-    }
-
-    return FALSE;
+    BOOL result = api->generateEndOfBattleItem(bw, sp);
+    UnloadOverlayByID(OVERLAY_BATTLE_REWARDS_WORKER);
+    return result;
 }
 
 /**

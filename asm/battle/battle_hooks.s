@@ -255,6 +255,9 @@ gKeepStructureCallbackIntact:
 
 .global DontFreeMemoryIfCatchExp
 DontFreeMemoryIfCatchExp:
+ldr r0, =gPartyEvsGivenThisTask
+mov r1, #0
+strb r1, [r0]
 ldr r0, =gKeepStructureCallbackIntact
 ldr r0, [r0]
 cmp r0, #0

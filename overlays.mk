@@ -76,7 +76,7 @@ LINKED_OUTPUTS += $(BUILD)/$1_linked.o
 
 ALL_C_SRCS += $(C_SUBDIR)/$(INDIVIDUAL)/$1.c
 
-$(BUILD)/$1_linked.o:$(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP) $(BUILD)/rom_gen_battle.ld
+$(BUILD)/$1_linked.o:$(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP) $(BUILD)/rom_gen_battle.ld $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld
 	$(LD) $(BUILD)/rom_gen_battle.ld -T $(C_SUBDIR)/$(INDIVIDUAL)/linker/$1.ld -o $(BUILD)/$1_linked.o $(patsubst $(C_SUBDIR)/%.c,$(BUILD)/%.o,$(C_SUBDIR)/$(INDIVIDUAL)/$1.c) $(THUMB_HELP)
 
 $(BUILD)/output_$1.bin:$(BUILD)/$1_linked.o
