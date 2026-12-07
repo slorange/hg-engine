@@ -126,5 +126,6 @@ All Pokémon Centers have the following:
 - **Broader story skip** — Azalea/Mahogany Rocket skipped.
 
 ### Misc.
+- **Portable PC** — Tap **PC (X)** or press **X** on the overworld Pokémon screen to open Pokémon Storage.
 - **Unown quest** — The 28 Unown forms are scattered across Johto and Kanto. Each new form you catch permanently boosts every Unown’s stats and increases Hidden Power’s base power for all Pokémon. Unown has a new ability and moveset.
 - Arceus Plates can be used to change a Pokemon's Hidden Power type, and the plates have been buffed as held items from 20% type boost to 35%.

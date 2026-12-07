@@ -15,7 +15,6 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 | [Future-4. Map editing — world connectivity wishlist](#future-4-map-editing--world-connectivity-wishlist) |
 | [Future-7. Trainer party improvements](#future-7-trainer-party-improvements) |
 | [Future-8. Dynamic battle rosters](#future-8-dynamic-battle-rosters) |
-| [Future-9. Portable PC](#future-9-portable-pc) |
 | [Future-10. Living trainers & interactions](#future-10-living-trainers--interactions) |
 | [Future-12. Legendary and Mythical Pokémon](#future-12-legendary-and-mythical-pokémon) |
 | [Future-14. Other potential changes](#future-14-other-potential-changes) |
@@ -239,7 +238,7 @@ During trainer battles, the player can select eligible Pokémon from the field p
 
 The six field Pokémon determine the follower, overworld presentation, party order, and which nonparticipants are next in line for EXP.
 
-The entire collection is the trainer-battle bench. [Future-9](#future-9-portable-pc) provides overworld storage access.
+The entire collection is the trainer-battle bench. The [Portable PC](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub) provides overworld storage access.
 
 > **The player's collection is their team.**
 
@@ -253,17 +252,6 @@ The entire collection is the trainer-battle bench. [Future-9](#future-9-portable
 - wild-battle PC access;
 - battle UI;
 - overworld / trainer / wild battle access vs vanilla party assumptions.
-
----
-
-
-
-
-# Future-9. Portable PC
-
-Open Pokémon Storage from the overworld menu wherever that menu is available. Players can deposit, withdraw, and organize Pokémon without visiting a Pokémon Center.
-
-[Future-8](#future-8-dynamic-battle-rosters) covers choosing Pokémon from storage during battle.
 
 ---
 
@@ -374,7 +362,7 @@ Ideas that do not have their own `Future-*` section yet.
 
 # Priority
 
-Working scores for what to build next. [Future-9](#future-9-portable-pc) is unscored. [Future-14](#future-14-other-potential-changes) is a list of leftovers, not one feature, so it has no row.
+Working scores for what to build next. [Future-14](#future-14-other-potential-changes) groups several ideas and has no score.
 
 **Score** = Vision + Excitement + Uniqueness + Presence − 2 × Difficulty. Difficulty is counted twice because a hard item should have to clear a higher bar, and the other columns tend to rise and fall together. The Difficulty column itself still means “higher is harder.” Ties break toward the higher Vision score.
 
