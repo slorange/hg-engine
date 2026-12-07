@@ -1,4 +1,15 @@
 #0012 Symbol Offset
+# Party Menu return callbacks from the Start Menu and field item paths.
+arm9 PortablePC_HandlePartyReturn 0203CA98
+arm9 PortablePC_HandlePartyReturn 0203D1A0
+arm9 PortablePC_HandlePartyReturn 0203D660
+arm9 PortablePC_HandlePartyReturn 0203D810
+arm9 PortablePC_HandlePartyReturn 0203D93C
+arm9 PortablePC_HandlePartyReturn 0203D9B0
+arm9 PortablePC_HandlePartyReturn 02064BF0
+arm9 PortablePC_HandlePartyReturn 02064EB4
+arm9 PortablePC_HandlePartyReturn 0206530C
+arm9 PortablePC_HandlePartyReturn 020655EC
 arm9 PokeListProc_End_Extend 081015A4
 # 0223E858
 0012 Task_DistributeExp_Extend 0223E858

@@ -321,6 +321,7 @@
 // OPENWORLD_FLY_MAP: full Kanto scroll on Fly/town map + cross-region fly spots (flypoint flags unchanged).
 #define OPENWORLD_FLY_MAP
 
+
 // IMPLEMENT_ACCELERATED_GAME_CLOCK: 30 real minutes = one in-game day (48 game seconds per real second).
 // Real DS RTC remains the input; GF_RTC hooks scale time-of-day for field play. See HACK-NOTES.
 #define IMPLEMENT_ACCELERATED_GAME_CLOCK

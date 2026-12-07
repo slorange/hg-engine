@@ -1,6 +1,9 @@
 #include "include/config.h"
 #include "include/debug.h"
 
+arm9 PortablePC_PrintPartyPrompt 0207DAC4 3
+arm9 PortablePC_HandlePartyInput 0207909C bl
+
 #ifdef SHARED_POKEMON_CENTER
 # Full map-load replacement; preserve r0/r1 by jumping through r3.
 arm9 CenterHub_LoadMap 02052F94 3

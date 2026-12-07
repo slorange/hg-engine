@@ -134,6 +134,12 @@ Field_GetNumBgEvents = 0x0203B6E0 | 1;
 WildEncounters_ReadFromNarc = 0x0203B88C | 1;
 
 sys_AllocMemory = 0x0201AA8C | 1;
+PCBox_LaunchApp = 0x0203E868 | 1;
+PartyMenu_PrintWindowMessage = 0x0207DA64 | 1;
+PartyMenu_DrawMessageFrame = 0x0200E998 | 1;
+PartyMenu_RunNormalSelection = 0x02079308 | 1;
+StartMenu_LaunchPartyTask = 0x0203CA68 | 1;
+StartMenu_ReturnFromPartyTask = 0x0203CA9C | 1;
 sys_FreeMemoryEz = 0x0201AB0C | 1;
 sys_AllocMemoryLo = 0x0201AACC | 1;
 Heap_Alloc = 0x0201AA8C | 1;
