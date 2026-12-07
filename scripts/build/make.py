@@ -502,12 +502,19 @@ def hook():
                 rom2.close()
 
 def verify_shared_workers():
-    # These workers time-share the low slot and must end before the form worker.
+    # Most services time-share the low slot. Switch-in also calls the form worker.
     worker_ids = {153, 154, 155}
     start, end = 0x023C0400, 0x023C2400
+    form_start = 0x023C1900
     with open("base/overarm9.bin", "rb") as table:
         for overlay_id, address, size, bss, *_ in struct.iter_unpack("<8I", table.read()):
             limit = address + size + bss
+            if start <= address < end and limit > end:
+                raise ValueError(f"Overlay {overlay_id} overlaps the battle and field extension start")
+            if overlay_id == 136 and not (address == start and start < limit <= form_start):
+                raise ValueError("Switch-in overlay 136 does not fit below the form worker")
+            if overlay_id == 139 and not (address == form_start and form_start < limit <= end):
+                raise ValueError("Form worker overlay 139 does not fit its load window")
             if overlay_id in worker_ids:
                 if address != start or not start < limit <= end or bss:
                     raise ValueError(f"Worker overlay {overlay_id} does not fit the shared service slot")
@@ -535,9 +542,9 @@ def writeall():
             rom.write(binary.read())
             binary.close()
         # armips/asm/dream_ball.s uses the last 0x100 bytes of the overlay allocation.
-        if rom.tell() > 0x9F00:
+        if rom.tell() > 0xCF00:
             raise ValueError("Overlay 129 code overlaps the Dream Ball graphics hooks")
-        rom.truncate(0xA000)
+        rom.truncate(0xD000)
         with open("base/overarm9.bin", "rb+") as y9Table:
             # update overlay 129 entry
             # determine insertion location

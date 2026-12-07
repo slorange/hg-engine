@@ -23,7 +23,7 @@ def main():
     for p in range(0, len(rom.arm9OverlayTable), 32):
         ident, start, size, bss, _, _, file_id, _ = struct.unpack_from('<8I', rom.arm9OverlayTable, p)
         rows.append(dict(id=ident, start=start, size=size, bss=bss, end=start+size+bss))
-        if (ident, start, size, bss) == (129, 0x023D6000, 0xA000, 0) and file_id < len(rom.files):
+        if ident == 129 and bss == 0 and start + size == 0x023E0000 and file_id < len(rom.files):
             resident = rom.files[file_id]
     stamp = datetime.fromtimestamp(args.rom.stat().st_mtime).isoformat(sep=' ', timespec='seconds')
     metadata = json.loads(Path(__file__).with_name('overlay_descriptions.json').read_text(encoding='utf-8'))

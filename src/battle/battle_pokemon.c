@@ -81,7 +81,7 @@ BOOL LONG_CALL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq
     UnloadOverlayByID(6); // unload overlay 6 so this can be loaded
 
     ovyId = OVERLAY_BATTLEFORMCHANGECHECK;
-    offset = 0x023C2400 | 1;
+    offset = 0x023C1900 | 1;
     HandleLoadOverlay(ovyId, 2);
     internalFunc = (int (*)(void *bw, struct BattleStruct *sp, int *seq_no))(offset);
     ret = internalFunc(bw, sp, seq_no);

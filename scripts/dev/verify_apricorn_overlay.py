@@ -133,7 +133,7 @@ def main():
     field = struct.unpack_from('<8I', rom.arm9OverlayTable, 131*32)
     root = struct.unpack_from('<8I', rom.arm9OverlayTable, 129*32)
     assert field[1] + field[2] + field[3] <= root[1], 'field overlaps resident code'
-    assert root[1] == 0x023D6000 and root[2] + root[3] <= 0xA000
+    assert root[1] == 0x023D3000 and root[2] + root[3] <= 0xD000
     for loaded in (False, True):
         for commit in (False, True):
             m = CraftMachine(rom, loaded)
@@ -184,7 +184,7 @@ def main():
         assert m.r32(m.VARS + 0xC * 4) == 0 and not m.capacity_checks
     verify_tree_colours(rom)
     print('OK: packed tree preflight, ripe and empty trees, and Bag capacity for all nine colours')
-    print(f'OK: packed field transaction quote/commit/failures, Thumb helper calls, dispatcher loaded/unloaded/null guards, no overlap; overlay 129 {root[2]} bytes, {0xA000-root[2]} free')
+    print('OK: packed field transaction quote, commit and failures, Thumb helper calls, dispatcher guards and field/resident ranges')
 
 
 def verify_tree_colours(rom):

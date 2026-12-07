@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OVERLAY129_LOAD = 0x023D6000
+OVERLAY129_LOAD = 0x023D3000
 OVERLAY129_FILE_SKIP = 0x60
 LEVEL_UP_TABLE_SYMBOL = "sLevelUpEvoTablesData"
 LEVEL_UP_ADDR_SYMBOL = "LevelUpEvoTablesFieldAddr"
@@ -62,7 +62,7 @@ def main():
     ):
         address = nm_address(args.field_elf, entry_symbol)
         slot = nm_address(args.overlay_elf, slot_symbol)
-        if not 0x023C8000 <= (address & ~1) < OVERLAY129_LOAD:
+        if not 0x023C2400 <= (address & ~1) < OVERLAY129_LOAD:
             raise SystemExit(f"{entry_symbol} must stay inside the field overlay")
         patch_overlay_bin(args.overlay_bin, slot, address | 1)
         print(f"Patched {slot_symbol} = 0x{address | 1:08X}")

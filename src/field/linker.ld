@@ -2,8 +2,8 @@
 OUTPUT_ARCH(arm)
 MEMORY {
 
-        rom     : ORIGIN = 0x023C8000, LENGTH = 0xE000
-        ewram   : ORIGIN = 0x023C8000, LENGTH = 0xE000
+        rom     : ORIGIN = 0x023C2400, LENGTH = 0x10C00
+        ewram   : ORIGIN = 0x023C2400, LENGTH = 0x10C00
 }
 
 SECTIONS {

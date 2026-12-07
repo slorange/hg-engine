@@ -35,9 +35,9 @@ const $=id=>document.getElementById(id),hex=n=>'0x'+n.toString(16).toUpperCase()
 const metadata=snapshot.metadata.overlays;
 const labels=Object.fromEntries(Object.entries(metadata).map(([id,m])=>[id,m.name]));
 function displayRows(rows,readOverlay){
- const reservedStart=0x9f00,packedSize=0xa000;
  return rows.flatMap(r=>{
-  if(r.id!==129||r.start!==0x023d6000||r.size!==packedSize||r.bss!==0)return [r];
+  if(r.id!==129||r.end!==0x023e0000||r.size<0x160||r.bss!==0)return [r];
+  const packedSize=r.size,reservedStart=0x023dff00-r.start;
   const bytes=readOverlay(r);
   if(bytes?.length!==packedSize)return [r];
   // DreamBall_SpriteMembers in armips/asm/dream_ball.s.

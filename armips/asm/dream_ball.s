@@ -1,8 +1,8 @@
 .nds
 .thumb
 
-.open "base/overlay/overlay_0129.bin", 0x023D6000
-.orga 0x9F00
+.open "base/overlay/overlay_0129.bin", 0x023D3000
+.orga 0xCF00
 .definelabel DreamBallItemId, 576
 
 DreamBall_GetSpriteMember:

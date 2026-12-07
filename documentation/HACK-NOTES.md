@@ -61,7 +61,7 @@ Implementation recipes only — link **to** [DESIGN.md](DESIGN.md) / CHANGELOG /
 | Mart inventories | [Mart expansion (`src/field/mart.c`)](#mart-expansion-srcfieldmartc) → [KB-18](#kb-18--saffron-mart-second-clerk-vanished) |
 | Trade-item evolution | [Trade-item evolution (use on Pokémon)](#trade-item-evolution-use-on-pokémon) |
 | Game Corner TMs | [Game Corner TM prizes](#game-corner-tm-prizes) |
-| Overlay 129 (32 KiB) | [Overlay 129 — engine code budget](#overlay-129-32-kib-engine-overlay) |
+| Overlay 129 | [Overlay 129 — engine code budget](#overlay-129--engine-code-budget) |
 | Wild distance caps | [Wild level caps (distance-based)](#wild-level-caps-distance-based--verified-poc) → [Formula](#formula-and-table), [Runtime](#runtime-pipeline), [Synthetic edges](#editing-synthetic-stage-edges) |
 | Wild ecology shuffle ([Wilds-6](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle)) | [Per-save ecology](#per-save-wild-ecology-shuffle-wilds-6) → [ROM PoC](#ecology-rom-integration-in-rom-poc), [Files](#ecology-file-shorthand), [Mom gen / overlay 131](#mom-gen-overlay-131-vs-host-ecologygen), [Encounter hooks (KB-12)](#kb-12--wild-ecology-encounter-hooks-setencountdata), [129↔131 (KB-11)](#kb-11--undefined-instruction-from-overlay-129--field-code-calls), [Mom freeze (KB-14)](#kb-14--mom-ecology-gen-freeze-overlay-131-compat-pointer) |
 | DSPRE / map IDs | [World placement (DSPRE)](#world-placement-dspre) |
@@ -1937,7 +1937,7 @@ Vanilla HGSS supplies overlay IDs **0–128**. This build adds **129–152**, in
 
 Many individual service overlays reuse **0x023C0400–0x023C4000**. This is an established area for temporarily loaded code, not an automatically safe scratch region. A resident wrapper must arrange loading, call the service, and unload only overlays it owns. Audit the entire nested call chain: loading a second overlay over a still-running caller destroys its code and return target, even if both functions are individually short. Persistent state and callbacks must outlive their overlays appropriately. Not all IDs **133–151** share this range or are mutually exclusive; **134**, **142**, **146**, and **147**, for example, use other regions. The evolution service's alternate placement and ownership handling are a working example; see [Evolution-service overlay relocation](#evolution-service-overlay-relocation).
 
-Overlay **139** (`BattleFormChangeCheck`) starts at **0x023C2400**, rather than the usual **0x023C0400**. Its wrapper in `src/battle/battle_pokemon.c` explicitly unloads vanilla overlay **6**, loads/calls/unloads 139, then restores 6. This is confirmed coexistence handling; the original reason for choosing that exact starting address has not been established. Do not infer that 139 can coexist with every service just because their current compiled ranges appear separate.
+Overlay **139** (`BattleFormChangeCheck`) starts at **0x023C1900** so overlay **136** can call it while 136 is still active in the low slot. Its wrapper continues to unload and restore vanilla overlay **6**. Both extension overlays **130 and 131** start at **0x023C2400** and share the same allocation up to **0x023D3000**. Overlay **129** starts there and occupies **52 KiB** through **0x023E0000**, including the 96-byte Trainer AI prefix and the fixed Dream Ball reservation at **0x023DFF00**. The older size measurements below describe earlier layouts.
 
 Actual ranges are available from the ROM overlay table: **used end = RAM start + initialized code/data size + BSS size**, with end addresses exclusive. These sizes are decompressed RAM footprints, not compressed file sizes, linker capacity or runtime heap usage. `python scripts/dev/dump_overlay_memory.py` exports all entries to `build/overlay_memory_ranges.txt`. `python scripts/dev/build_overlay_viewer.py` generates `build/overlay-memory-viewer.html`, a local browser viewer with address windows, zoom/pan, ID/name filters, code/data versus BSS, descriptions and CSV export. It can also read another local `.nds` directly. Labels and unresolved source hints live in `scripts/dev/overlay_descriptions.json`; unverified vanilla purposes are explicitly unresolved.
 
@@ -2127,7 +2127,7 @@ Stage tables live in **contiguous field overlay rodata** (`sLevelUpEvoTablesData
 
 Scratch survives overlay 129 reload; do not reuse these addresses for other features without updating `rom.ld`.
 
-**Overlay 129 size:** must stay **≤ 40 KiB** — see [Overlay 129 — engine code budget](#overlay-129-32-kib-engine-overlay) (measure `build/output.bin`, field vs 129 split, pointer-patch recipe).
+**Overlay 129 size:** `build/output.bin` must fit between the Trainer AI prefix and Dream Ball reservation. See [Overlay 129 — engine code budget](#overlay-129--engine-code-budget) for the current addresses and field pointer patching.
 
 ### Debug toggles (turn off for normal play)
 
