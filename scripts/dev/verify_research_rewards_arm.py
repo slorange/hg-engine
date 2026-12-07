@@ -25,7 +25,7 @@ class ResearchRewardMachine(Machine):
         )
         start, end = struct.unpack_from("<2I", rom, fat + 8 * file_id)
         self.worker = rom[start:end]
-        assert self.worker_address == 0x023C3000 and size == len(self.worker) and bss == 0
+        assert self.worker_address == 0x023C0400 and size == len(self.worker) and bss == 0
         assert self.worker == (ROOT / "build/output_ResearchRewardsWorker.bin").read_bytes()
 
         names = (

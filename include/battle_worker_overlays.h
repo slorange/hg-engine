@@ -6,8 +6,8 @@
 struct BattleStruct;
 struct BattleSystem;
 
-// Upper 4 KiB of the service window. The lower battle services can stay loaded.
-#define BATTLE_WORKER_OVERLAY_ADDRESS 0x023C3000u
+// Shared service slot. Each worker is loaded only for a synchronous call.
+#define BATTLE_WORKER_OVERLAY_ADDRESS 0x023C0400u
 
 struct BattleHeldItemApi {
     BOOL (*statusRecovery)(struct BattleStruct *ctx, int battlerId, int *seqNo);

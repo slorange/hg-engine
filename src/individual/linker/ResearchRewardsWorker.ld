@@ -1,7 +1,7 @@
 /* Overlay 155 */
 OUTPUT_ARCH(arm)
 MEMORY {
-        rom     : ORIGIN = 0x023C3000, LENGTH = 0x1000
+        rom     : ORIGIN = 0x023C0400, LENGTH = 0x2000
 }
 
 SECTIONS {

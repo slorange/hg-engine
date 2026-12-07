@@ -4,7 +4,7 @@
 #include "types.h"
 
 #define VAR_RESEARCH_CANDY_CLAIMS 0x416F
-#define RESEARCH_REWARDS_WORKER_ADDRESS 0x023C3000u
+#define RESEARCH_REWARDS_WORKER_ADDRESS 0x023C0400u
 
 enum ResearchRewardResult {
     REWARD_GIVEN = 1,

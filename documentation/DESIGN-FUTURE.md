@@ -368,6 +368,7 @@ Ideas that do not have their own `Future-*` section yet.
 - **Weather Ball** — increased catch rate during active weather (rain, sun, hail, sandstorm).
 - **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
 - **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
+- **New key items** - reusable Escape Rope, toggleable Repel
 
 ---
 

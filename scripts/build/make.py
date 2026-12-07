@@ -501,21 +501,19 @@ def hook():
                 HookARM(rom2, code, offset, int(register))
                 rom2.close()
 
-def verify_upper_worker_window():
-    # These workers reuse this window. Lower services may be live during a call.
+def verify_shared_workers():
+    # These workers time-share the low slot and must end before the form worker.
     worker_ids = {153, 154, 155}
-    start, end = 0x023C3000, 0x023C4000
+    start, end = 0x023C0400, 0x023C2400
     with open("base/overarm9.bin", "rb") as table:
         for overlay_id, address, size, bss, *_ in struct.iter_unpack("<8I", table.read()):
             limit = address + size + bss
             if overlay_id in worker_ids:
-                if address != start or not start < limit <= end:
-                    raise ValueError(f"Worker overlay {overlay_id} does not fit the upper worker window")
+                if address != start or not start < limit <= end or bss:
+                    raise ValueError(f"Worker overlay {overlay_id} does not fit the shared service slot")
                 worker_ids.remove(overlay_id)
-            elif size + bss and address < end and limit > start:
-                raise ValueError(f"Overlay {overlay_id} overlaps the upper worker window")
     if worker_ids:
-        raise ValueError(f"Missing upper worker overlays: {sorted(worker_ids)}")
+        raise ValueError(f"Missing shared worker overlays: {sorted(worker_ids)}")
 
 
 def writeall():
@@ -619,7 +617,7 @@ def writeall():
             y9Table.write(struct.pack('<I', 0)) # uncompressed
         #print(f"{INDIVIDUAL_OVERLAYS[i]} written to overlay {newOverlay}...")
 
-    verify_upper_worker_window()
+    verify_shared_workers()
 
     width = max(map(len, table.keys())) + 1
     if os.path.isfile('offsets.ini'):

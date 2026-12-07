@@ -10,6 +10,6 @@ enum FieldPickupAction {
 };
 
 void FieldPickup_Run(SCRIPTCONTEXT *ctx, u16 action);
-u16 PickupAbility_Roll(u8 level, u32 seed);
+u16 LONG_CALL PickupAbility_Roll(u8 level, u32 seed);
 
 #endif
