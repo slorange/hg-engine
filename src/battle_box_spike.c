@@ -14,7 +14,11 @@ enum {
     MENU_PALETTE_OFFSET = 0x1E8,
     MENU_MESSAGE_BANK_OFFSET = 0x1FA8,
     MENU_PROMPT_WINDOW_OFFSET = 0x2050,
+    MENU_PARTY_CACHE_OFFSET = 4,
+    MENU_PARTY_CACHE_ROW_SIZE = 0x50,
     MENU_WAIT_FOR_PARTY_INPUT = 1,
+    PARTY_MENU_VOLUNTARY_SWITCH = 0,
+    PARTY_MENU_FORCED_REPLACEMENT = 1,
     NARC_MESSAGE_DATA = 27,
     PARTY_MESSAGE_BANK = 300,
     PC_BUTTON_MESSAGE = 263,
@@ -60,14 +64,35 @@ struct BattleBoxSpikeMenuArgs {
 
 static struct BattleSetup *sBattleSetup;
 static struct Party *sBattleParty;
-static int sBoxBattleSlot = -1;
-static int sSourceBox;
-static int sSourceSlot;
-static u16 sSourceItem;
-static struct PartyPokemon sParkedMon;
-static BOOL sHasParkedMon;
+// A battle slot keeps its occupant once that Pokémon is committed. PC coordinates
+// below describe the battle's view of storage; the save is updated at writeback.
+struct BattleBoxLoan {
+    BOOL used;
+    int box;
+    int boxSlot;
+    int fieldOrigin;
+    int displaced;
+    u16 startItem;
+};
+
+static struct BattleBoxLoan sLoans[6];
+static struct PartyPokemon sDisplaced[6];
+static u32 sReturnedField;
+static u32 sEntered;
+static int sFieldCount;
+static int sPreviewOrigin;
+static int sBoxOccupant[6];
 static struct PartyPokemon sPendingCapture;
 static BOOL sHasPendingCapture;
+static int sPreviewRow = -1;
+static int sPreviewSlot;
+static int sBrowseBox;
+static int sBrowseSlot;
+static BOOL sPreviewReplacesRow;
+static BOOL sReopenPicker;
+static u8 sPreviousSelection;
+static u8 sPreviousSlotMap;
+static struct PartyPokemon sPreviewOriginal;
 
 struct BattleBoxPicker {
     struct Window window;
@@ -100,6 +125,9 @@ extern void LONG_CALL BattleBoxSpike_NativeLaunch(FieldSystem *field, struct Bat
 extern void LONG_CALL BattleBoxSpike_NativePartyCopy(const struct Party *from, struct Party *to);
 extern int LONG_CALL BattleBoxSpike_NativeMenuInput(void *menu);
 extern int LONG_CALL BattleBoxSpike_NativeActionPage(void *menu);
+extern int LONG_CALL BattleBoxSpike_NativePartyPage(void *menu);
+extern BOOL LONG_CALL BattleBoxSpike_NativeValidateShift(void *menu);
+extern int LONG_CALL BattleBoxSpike_NativeCycleMon(void *menu, int selection, int direction);
 extern void LONG_CALL BattleBoxSpike_NativePrompt(void *menu, int message);
 extern void LONG_CALL BattleBoxSpike_RefreshMenuData(void *menu);
 extern void LONG_CALL BattleBoxSpike_CreateMenuSprites(void *menu);
@@ -120,19 +148,46 @@ void BattleBoxSpike_Launch(FieldSystem *field, struct BattleSetup *setup)
 {
     sBattleSetup = BattleBoxSpike_SupportsBattle(setup->battleType) ? setup : NULL;
     sBattleParty = NULL;
-    sBoxBattleSlot = -1;
-    sHasParkedMon = FALSE;
+    memset(sLoans, 0, sizeof(sLoans));
+    sReturnedField = 0;
+    sEntered = 0;
+    sFieldCount = sBattleSetup != NULL ? setup->party[BATTLER_PLAYER]->count : 0;
     sHasPendingCapture = FALSE;
+    sPreviewRow = -1;
+    sReopenPicker = FALSE;
     BattleBoxSpike_NativeLaunch(field, setup);
 }
 
 static BOOL BattleBoxSpike_HasMenu(const struct BattleBoxSpikeMenuArgs *args)
 {
-    return args->mode == 0 && args->battler == BATTLER_PLAYER
+    return (args->mode == PARTY_MENU_VOLUNTARY_SWITCH || args->mode == PARTY_MENU_FORCED_REPLACEMENT)
+        && args->battler == BATTLER_PLAYER
         && BattleBoxSpike_SupportsBattle(args->battle->battleType);
 }
 
-static int BattleBoxSpike_TryStage(struct BattleBoxSpikeMenuArgs *args, int box, int boxSlot)
+void BattleBoxSpike_RecordSendOut(struct BattleSystem *battle, int client, int slot)
+{
+    if (sBattleSetup != NULL && client == BATTLER_PLAYER && slot >= 0 && slot < 6
+        && battle->storage == sBattleSetup->storagePC)
+        sEntered |= 1U << slot;
+}
+
+static struct BoxPokemon *BattleBoxSpike_BoxOccupant(PCStorage *storage, int box, int slot, int *origin)
+{
+    *origin = -1;
+    for (int i = 0; i < 6; i++) {
+        if (!sLoans[i].used || sLoans[i].fieldOrigin >= 0 || sLoans[i].box != box || sLoans[i].boxSlot != slot)
+            continue;
+        if (sBoxOccupant[i] >= 0) {
+            *origin = sBoxOccupant[i];
+            return &sDisplaced[*origin].box;
+        }
+        return NULL;
+    }
+    return PCStorage_GetMonByIndexPair(storage, box, slot);
+}
+
+static int BattleBoxSpike_Preview(struct BattleBoxSpikeMenuArgs *args, int box, int boxSlot)
 {
     struct BattleSystem *battle = args->battle;
     if (sBattleSetup == NULL)
@@ -144,24 +199,19 @@ static int BattleBoxSpike_TryStage(struct BattleBoxSpikeMenuArgs *args, int box,
     int selection = args->displayParty->count;
     int capacity = NELEMS(party->members);
 
-    if (sBoxBattleSlot >= 0) {
-        for (int i = 0; i < selection; i++) {
-            if (args->slotMap[i] == sBoxBattleSlot)
-                return i;
-        }
-        return -1;
-    }
-
     if (storage == NULL || battle->storage != storage || slot < 1 || slot > capacity
-        || slot != selection || slot != sBattleSetup->party[BATTLER_PLAYER]->count
+        || slot != selection
         || args->displayParty == party)
         return -1;
 
     BOOL full = slot == capacity;
+    int active = battle->sp->sel_mons_no[BATTLER_PLAYER];
+    BattleBoxSpike_RecordSendOut(battle, BATTLER_PLAYER, active);
     if (full) {
-        slot--;
-        // The active Pokémon still owns the battle state that is written back to this slot.
-        if (battle->sp->sel_mons_no[BATTLER_PLAYER] == slot)
+        do {
+            slot--;
+        } while (slot >= 0 && (slot == active || sLoans[slot].used || (sEntered & (1U << slot))));
+        if (slot < 0)
             return -1;
         for (selection = 0; selection < capacity; selection++) {
             if (args->slotMap[selection] == slot)
@@ -173,47 +223,101 @@ static int BattleBoxSpike_TryStage(struct BattleBoxSpikeMenuArgs *args, int box,
         return -1;
     }
 
-    struct BoxPokemon *boxed = PCStorage_GetMonByIndexPair(storage, box, boxSlot);
-    if (!GetBoxMonData(boxed, MON_DATA_SPECIES_EXISTS, NULL)
+    int origin;
+    struct BoxPokemon *boxed = BattleBoxSpike_BoxOccupant(storage, box, boxSlot, &origin);
+    if (boxed == NULL || !GetBoxMonData(boxed, MON_DATA_SPECIES_EXISTS, NULL)
         || GetBoxMonData(boxed, MON_DATA_IS_EGG, NULL) || boxed->checksum_fail)
         return -1;
 
     struct PartyPokemon candidate;
     memset(&candidate, 0, sizeof(candidate));
-    CopyBoxPokemonToPokemon(boxed, &candidate);
+    if (origin >= 0)
+        CopyPokemonToPokemon(&sDisplaced[origin], &candidate);
+    else
+        CopyBoxPokemonToPokemon(boxed, &candidate);
     if (full) {
+        struct PartyPokemon *row = Party_GetMonByIndex(args->displayParty, selection);
+        CopyPokemonToPokemon(row, &sPreviewOriginal);
+        CopyPokemonToPokemon(&candidate, row);
+    } else if (!Party_AddMon(args->displayParty, &candidate)) {
+        return -1;
+    }
+    sPreviousSelection = args->selection;
+    sPreviousSlotMap = args->slotMap[selection];
+    args->slotMap[selection] = slot;
+    sPreviewRow = selection;
+    sPreviewSlot = slot;
+    sPreviewOrigin = origin;
+    sPreviewReplacesRow = full;
+    sBrowseBox = box;
+    sBrowseSlot = boxSlot;
+    return selection;
+}
+
+BOOL BattleBoxSpike_ValidateShift(void *menu)
+{
+    if (!BattleBoxSpike_NativeValidateShift(menu))
+        return FALSE;
+    if (sPreviewRow < 0)
+        return TRUE;
+
+    struct BattleBoxSpikeMenuArgs *args = *(struct BattleBoxSpikeMenuArgs **)menu;
+    struct BattleSystem *battle = args->battle;
+    struct Party *party = BattleWorkPokePartyGet(battle, BATTLER_PLAYER);
+    struct PartyPokemon *candidate = Party_GetMonByIndex(args->displayParty, sPreviewRow);
+    int slot = sPreviewSlot;
+    if (sPreviewReplacesRow) {
         struct PartyPokemon *last = Party_GetMonByIndex(party, slot);
-        CopyPokemonToPokemon(last, &sParkedMon);
-        CopyPokemonToPokemon(&candidate, last);
-        CopyPokemonToPokemon(&candidate, Party_GetMonByIndex(args->displayParty, selection));
+        CopyPokemonToPokemon(last, &sDisplaced[slot]);
+        CopyPokemonToPokemon(candidate, last);
         for (unsigned i = 0; i < NELEMS(battle->sp->obtained_exp_right_flag); i++)
             battle->sp->obtained_exp_right_flag[i] &= ~(1U << slot);
-        sHasParkedMon = TRUE;
     } else {
-        if (!Party_AddMon(party, &candidate))
-            return -1;
-        if (!Party_AddMon(args->displayParty, &candidate)) {
-            Party_RemoveMon(party, slot);
-            return -1;
-        }
+        if (!Party_AddMon(party, candidate))
+            return FALSE;
 
         // The picker serializes six indices. Ensure the new index is in its visible range.
         u8 *order = battle->sp->list_row[BATTLER_PLAYER];
-        for (int i = slot + 1; i < capacity; i++) {
+        for (int i = slot + 1; i < (int)NELEMS(party->members); i++) {
             if (order[i] == slot) {
                 order[i] = order[slot];
                 break;
             }
         }
         order[slot] = slot;
-        args->slotMap[selection] = slot;
     }
     sBattleParty = party;
-    sBoxBattleSlot = slot;
-    sSourceBox = box;
-    sSourceSlot = boxSlot;
-    sSourceItem = GetBoxMonData(boxed, MON_DATA_HELD_ITEM, NULL);
-    return selection;
+    struct BattleBoxLoan *loan = &sLoans[slot];
+    loan->used = TRUE;
+    loan->box = sBrowseBox;
+    loan->boxSlot = sBrowseSlot;
+    loan->fieldOrigin = sPreviewOrigin;
+    loan->displaced = sPreviewReplacesRow ? slot : -1;
+    sBoxOccupant[slot] = loan->displaced;
+    if (sPreviewOrigin >= 0) {
+        sReturnedField |= 1U << sPreviewOrigin;
+        // The original loan owns this coordinate. Update its visible occupant.
+        for (int i = 0; i < 6; i++) {
+            if (i != slot && sLoans[i].used && sLoans[i].fieldOrigin < 0
+                && sLoans[i].box == loan->box && sLoans[i].boxSlot == loan->boxSlot) {
+                sBoxOccupant[i] = loan->displaced;
+                break;
+            }
+        }
+        loan->startItem = GetMonData(Party_GetMonByIndex(sBattleSetup->party[BATTLER_PLAYER], sPreviewOrigin),
+            MON_DATA_HELD_ITEM, NULL);
+    } else {
+        loan->startItem = GetMonData(candidate, MON_DATA_HELD_ITEM, NULL);
+    }
+    sPreviewRow = -1;
+    return TRUE;
+}
+
+int BattleBoxSpike_CycleMon(void *menu, int selection, int direction)
+{
+    if (sPreviewRow >= 0)
+        return 0xFF;
+    return BattleBoxSpike_NativeCycleMon(menu, selection, direction);
 }
 
 void BattleBoxSpike_PrintPrompt(void *menu, int message)
@@ -369,7 +473,7 @@ static int BattleBoxPicker_IconY(int slot)
 
 static void BattleBoxPicker_DrawIcon(int slot, struct BoxPokemon *mon)
 {
-    if (!GetBoxMonData(mon, MON_DATA_SPECIES_EXISTS, NULL))
+    if (mon == NULL || !GetBoxMonData(mon, MON_DATA_SPECIES_EXISTS, NULL))
         return;
 
     u32 species = GetBoxMonData(mon, MON_DATA_SPECIES, NULL);
@@ -448,8 +552,10 @@ static void BattleBoxPicker_Draw(void)
     BattleBoxPicker_Print(24 + FontID_String_GetCenterAlignmentX(1, picker->text, 0, 208), 0);
 
     memset(picker->iconPalette, 0, sizeof(picker->iconPalette));
-    for (int i = 0; i < MONS_PER_BOX; i++)
-        BattleBoxPicker_DrawIcon(i, PCStorage_GetMonByIndexPair(storage, picker->box, i));
+    for (int i = 0; i < MONS_PER_BOX; i++) {
+        int origin;
+        BattleBoxPicker_DrawIcon(i, BattleBoxSpike_BoxOccupant(storage, picker->box, i, &origin));
+    }
 
     BattleBoxPicker_Label("A Select", 8, PICKER_FOOTER + 2);
     BattleBoxPicker_Label("B Back", 199, PICKER_FOOTER + 2);
@@ -457,14 +563,38 @@ static void BattleBoxPicker_Draw(void)
     BattleBoxPicker_Upload();
 }
 
-static int BattleBoxSpike_ShowAction(void *menu, int selection, BOOL reload)
+static void BattleBoxSpike_RefreshParty(void *menu, int removedRow)
+{
+    BattleBoxSpike_DestroyMenuSprites(menu);
+    // The native refresh only visits rows below the current party count.
+    if (removedRow >= 0)
+        memset((u8 *)menu + MENU_PARTY_CACHE_OFFSET + removedRow * MENU_PARTY_CACHE_ROW_SIZE, 0, MENU_PARTY_CACHE_ROW_SIZE);
+    BattleBoxSpike_RefreshMenuData(menu);
+    BattleBoxSpike_CreateMenuSprites(menu);
+}
+
+int BattleBoxSpike_ReturnToParty(void *menu)
+{
+    if (sPreviewRow >= 0) {
+        struct BattleBoxSpikeMenuArgs *args = *(struct BattleBoxSpikeMenuArgs **)menu;
+        if (sPreviewReplacesRow)
+            CopyPokemonToPokemon(&sPreviewOriginal, Party_GetMonByIndex(args->displayParty, sPreviewRow));
+        else
+            Party_RemoveMon(args->displayParty, sPreviewRow);
+        args->slotMap[sPreviewRow] = sPreviousSlotMap;
+        args->selection = sPreviousSelection;
+        int removedRow = sPreviewReplacesRow ? -1 : sPreviewRow;
+        sPreviewRow = -1;
+        sReopenPicker = TRUE;
+        BattleBoxSpike_RefreshParty(menu, removedRow);
+    }
+    return BattleBoxSpike_NativePartyPage(menu);
+}
+
+static int BattleBoxSpike_ShowAction(void *menu, int selection)
 {
     struct BattleBoxSpikeMenuArgs *args = *(struct BattleBoxSpikeMenuArgs **)menu;
-    if (reload) {
-        BattleBoxSpike_DestroyMenuSprites(menu);
-        BattleBoxSpike_RefreshMenuData(menu);
-        BattleBoxSpike_CreateMenuSprites(menu);
-    }
+    BattleBoxSpike_RefreshParty(menu, -1);
     args->selection = selection;
     PlaySE(SEQ_SE_DP_SELECT);
     return BattleBoxSpike_NativeActionPage(menu);
@@ -504,10 +634,10 @@ static int BattleBoxPicker_Input(void *menu, struct BattleBoxSpikeMenuArgs *args
         slot = (slot + PICKER_COLUMNS) % MONS_PER_BOX;
 
     if (select) {
-        int selection = BattleBoxSpike_TryStage(args, box, slot);
+        int selection = BattleBoxSpike_Preview(args, box, slot);
         if (selection >= 0) {
             BattleBoxPicker_Close();
-            return BattleBoxSpike_ShowAction(menu, selection, TRUE);
+            return BattleBoxSpike_ShowAction(menu, selection);
         }
         PlaySE(SEQ_SE_DP_CUSTOM06);
     }
@@ -533,19 +663,22 @@ int BattleBoxSpike_HandleMenu(void *menu)
         return BattleBoxSpike_NativeMenuInput(menu);
     if (sPicker != NULL)
         return BattleBoxPicker_Input(menu, args);
-    if (!(gSystem.newKeys & PAD_BUTTON_X) && !BattleBoxSpike_TappedPrompt(prompt))
+    if (!sReopenPicker && !(gSystem.newKeys & PAD_BUTTON_X) && !BattleBoxSpike_TappedPrompt(prompt))
         return BattleBoxSpike_NativeMenuInput(menu);
     struct BattleBoxPaletteBuffer *palette = *(void **)((u8 *)menu + MENU_PALETTE_OFFSET);
     if (BattleBoxSpike_MenuIsFading(palette))
         return MENU_WAIT_FOR_PARTY_INPUT;
 
-    if (sBoxBattleSlot >= 0) {
-        int selection = BattleBoxSpike_TryStage(args, sSourceBox, sSourceSlot);
-        if (selection >= 0)
-            return BattleBoxSpike_ShowAction(menu, selection, FALSE);
-    } else if (sBattleSetup != NULL && sBattleSetup->storagePC != NULL && BattleBoxPicker_Open(args, prompt, palette)) {
+    BOOL reopen = sReopenPicker;
+    sReopenPicker = FALSE;
+    if (sBattleSetup != NULL && sBattleSetup->storagePC != NULL && BattleBoxPicker_Open(args, prompt, palette)) {
+        if (reopen) {
+            sPicker->box = sBrowseBox;
+            sPicker->slot = sBrowseSlot;
+        }
         BattleBoxPicker_Draw();
-        PlaySE(SEQ_SE_DP_SELECT);
+        if (!reopen)
+            PlaySE(SEQ_SE_DP_SELECT);
         return MENU_WAIT_FOR_PARTY_INPUT;
     }
 
@@ -553,36 +686,37 @@ int BattleBoxSpike_HandleMenu(void *menu)
     return MENU_WAIT_FOR_PARTY_INPUT;
 }
 
-static void BattleBoxSpike_DepositResult(struct PartyPokemon *mon, PCStorage *storage)
+static void BattleBoxSpike_DepositResult(struct PartyPokemon *mon, PCStorage *storage, int box, int slot)
 {
     struct BoxPokemon result = mon->box;
-    struct BoxPokemon *original = PCStorage_GetMonByIndexPair(storage, sSourceBox, sSourceSlot);
+    struct BoxPokemon *original = PCStorage_GetMonByIndexPair(storage, box, slot);
     if (!result.party_lock && !result.box_lock
         && result.pid == original->pid
         && GetBoxMonData(&result, MON_DATA_SPECIES, NULL) != SPECIES_NONE
         && !result.checksum_fail
         && !GetBoxMonData(&result, MON_DATA_IS_EGG, NULL)
         && GetBoxMonData(&result, MON_DATA_OTID, NULL) == GetBoxMonData(original, MON_DATA_OTID, NULL))
-        PCStorage_PlaceMonInBoxByIndexPair(storage, sSourceBox, sSourceSlot, &result);
+        PCStorage_PlaceMonInBoxByIndexPair(storage, box, slot, &result);
 }
 
 u16 BattleBoxSpike_GetStartItem(const struct Party *party, int slot, u16 startItem)
 {
-    if (party == sBattleParty && slot == sBoxBattleSlot)
-        return sSourceItem;
+    if (party == sBattleParty && sLoans[slot].used)
+        return sLoans[slot].startItem;
     return startItem;
 }
 
 struct PartyPokemon *BattleBoxSpike_GetParkedMon(const struct Party *party, int slot)
 {
-    if (sHasParkedMon && party == sBattleParty && slot == sBoxBattleSlot)
-        return &sParkedMon;
+    if (party == sBattleParty && sLoans[slot].used && sLoans[slot].displaced >= 0
+        && !(sReturnedField & (1U << slot)))
+        return &sDisplaced[slot];
     return NULL;
 }
 
 int BattleBoxSpike_CapturePartyCount(const struct Party *party)
 {
-    return party->count - (party == sBattleParty && !sHasParkedMon);
+    return party == sBattleParty ? sFieldCount : party->count;
 }
 
 BOOL BattleBoxSpike_AddCapturedMon(struct Party *party, struct PartyPokemon *caught)
@@ -590,7 +724,7 @@ BOOL BattleBoxSpike_AddCapturedMon(struct Party *party, struct PartyPokemon *cau
     if (Party_AddMon(party, caught))
         return TRUE;
 
-    if (party != sBattleParty || sHasParkedMon || sHasPendingCapture || party->count != sBoxBattleSlot + 1)
+    if (party != sBattleParty || sFieldCount >= 6 || sHasPendingCapture)
         return FALSE;
 
     // The box Pokémon still needs its battle slot for capture rewards. Reuse that slot at writeback.
@@ -602,20 +736,29 @@ BOOL BattleBoxSpike_AddCapturedMon(struct Party *party, struct PartyPokemon *cau
 void BattleBoxSpike_CopyPartyResult(struct Party *from, struct Party *to)
 {
     if (sBattleSetup != NULL && from == sBattleSetup->party[BATTLER_PLAYER]) {
-        if (sBoxBattleSlot >= 0 && from->count > sBoxBattleSlot) {
-            struct PartyPokemon *mon = Party_GetMonByIndex(from, sBoxBattleSlot);
-            BattleBoxSpike_DepositResult(mon, sBattleSetup->storagePC);
-            if (sHasParkedMon)
-                CopyPokemonToPokemon(&sParkedMon, mon);
+        int count = from->count < 6 ? from->count : 6;
+        for (int i = 0; i < count; i++) {
+            const struct BattleBoxLoan *loan = &sLoans[i];
+            if (!loan->used)
+                continue;
+            struct PartyPokemon *mon = Party_GetMonByIndex(from, i);
+            if (loan->fieldOrigin >= 0)
+                CopyPokemonToPokemon(mon, &sDisplaced[loan->fieldOrigin]);
             else
-                Party_RemoveMon(from, sBoxBattleSlot);
+                BattleBoxSpike_DepositResult(mon, sBattleSetup->storagePC, loan->box, loan->boxSlot);
+        }
+        for (int i = count - 1; i >= 0; i--) {
+            if (!sLoans[i].used)
+                continue;
+            if (sLoans[i].displaced >= 0)
+                CopyPokemonToPokemon(&sDisplaced[i], Party_GetMonByIndex(from, i));
+            else
+                Party_RemoveMon(from, i);
         }
         if (sHasPendingCapture)
             Party_AddMon(from, &sPendingCapture);
         sBattleSetup = NULL;
         sBattleParty = NULL;
-        sBoxBattleSlot = -1;
-        sHasParkedMon = FALSE;
         sHasPendingCapture = FALSE;
     }
     BattleBoxSpike_NativePartyCopy(from, to);

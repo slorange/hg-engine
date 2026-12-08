@@ -8,6 +8,12 @@ arm9 PortablePC_HandlePartyInput 0207909C bl
 arm9 BattleBoxSpike_Launch 0205068A bl
 arm9 BattleBoxSpike_CopyPartyResult 020523E2 bl
 0008 BattleBoxSpike_HandleMenu 0221BEF6 bl
+0008 BattleBoxSpike_ReturnToParty 0221BF32 bl
+0008 BattleBoxSpike_ValidateShift 0221C348 bl
+0008 BattleBoxSpike_CycleMon 0221C3F2 bl
+0008 BattleBoxSpike_CycleMon 0221C41E bl
+0008 BattleBoxSpike_CycleMon 0221C4F4 bl
+0008 BattleBoxSpike_CycleMon 0221C520 bl
 0008 BattleBoxSpike_PrintPrompt 0221F544 bl
 0008 BattleBoxSpike_CapturePartyCount 02222D3A bl
 0012 BattleBoxSpike_AddCapturedMon 02246F18 bl

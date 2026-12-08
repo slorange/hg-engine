@@ -27,6 +27,7 @@ void ClientPokemonEncountAppear(void *bw, struct CLIENT_PARAM *cp);
 void ClientPokemonAppear(void *bw, struct CLIENT_PARAM *cp);
 int MessageParam_GetNickname(struct BattleSystem *bw, struct BattleStruct *sp, int para);
 void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITCH_MESSAGE_PARAM *smp, BattleMessage *mp);
+extern void LONG_CALL BattleBoxSpike_RecordSendOut(struct BattleSystem *battle, int client, int slot);
 void CT_EncountSendOutMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct ENCOUNT_SEND_OUT_MESSAGE_PARAM *esomp, BattleMessage *mp);
 // void BattleFormChange(int client, int form_no, void* bw, struct BattleStruct *sp, bool8 SwitchAbility);
 void TryRevertFormChange(struct BattleStruct *sp, void *bw, int client_no);
@@ -513,6 +514,7 @@ void BattleSystem_AdjustMessageForSide(struct BattleSystem *battleSystem, struct
  */
 void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITCH_MESSAGE_PARAM *smp, BattleMessage *mp)
 {
+    BattleBoxSpike_RecordSendOut(bw, cp->client_no, smp->sel_mons_no);
     if (cp->client_type & 1) {
         struct Party *party;
         u32 ability = 0;
@@ -588,6 +590,7 @@ void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITC
  */
 void CT_EncountSendOutMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct ENCOUNT_SEND_OUT_MESSAGE_PARAM *esomp, BattleMessage *mp)
 {
+    BattleBoxSpike_RecordSendOut(bw, cp->client_no, esomp->sel_mons_no[BATTLER_PLAYER]);
     u32 fight_type;
     int client1 = 0;
     int client2 = 0;
