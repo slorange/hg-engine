@@ -942,6 +942,7 @@ void BattleRecordItemsToRestoreAtStart(struct BattleSystem *bw UNUSED)
 }
 
 extern struct PartyPokemon *LONG_CALL BattleBoxSpike_GetParkedMon(const struct Party *party, int slot);
+extern u16 LONG_CALL BattleBoxSpike_GetStartItem(const struct Party *party, int slot, u16 startItem);
 
 static void BattleEndReconcileHeldItem(struct BattleSystem *bw, struct PartyPokemon *pp, u16 startItem)
 {
@@ -974,11 +975,10 @@ static void BattleEndReconcilePlayerHeldItems(struct BattleSystem *bw)
     for (i = 0; i < count; i++) {
         u16 startItem = newBS.itemsToRestore[i];
         struct PartyPokemon *parked = BattleBoxSpike_GetParkedMon(party, i);
-        if (parked != NULL) {
+        if (parked != NULL)
             BattleEndReconcileHeldItem(bw, parked, startItem);
-            startItem = ITEM_NONE;
-        }
-        BattleEndReconcileHeldItem(bw, BattleWorkPokemonParamGet(bw, BATTLER_PLAYER, i), startItem);
+        BattleEndReconcileHeldItem(bw, BattleWorkPokemonParamGet(bw, BATTLER_PLAYER, i),
+            BattleBoxSpike_GetStartItem(party, i, startItem));
     }
 
     for (i = 0; i < (int)NELEMS(newBS.itemsToRestore); i++) {
