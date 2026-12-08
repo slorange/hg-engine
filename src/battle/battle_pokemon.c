@@ -941,11 +941,30 @@ void BattleRecordItemsToRestoreAtStart(struct BattleSystem *bw UNUSED)
     }
 }
 
+extern struct PartyPokemon *LONG_CALL BattleBoxSpike_GetParkedMon(const struct Party *party, int slot);
+
+static void BattleEndReconcileHeldItem(struct BattleSystem *bw, struct PartyPokemon *pp, u16 startItem)
+{
+    if (pp == NULL || GetMonData(pp, MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
+        return;
+    }
+
+    u16 endItem = (u16)GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
+    if (startItem == endItem) {
+        return;
+    }
+
+    if (endItem != ITEM_NONE) {
+        BattleEndTryBagHeldLoot(bw, endItem);
+    }
+    BattleEndSetPartyHeldItem(pp, startItem);
+}
+
 static void BattleEndReconcilePlayerHeldItems(struct BattleSystem *bw)
 {
     int i;
     int count;
-    struct PartyPokemon *pp;
+    struct Party *party = BattleWorkPokePartyGet(bw, BATTLER_PLAYER);
 
     count = BattleWorkPokeCountGet(bw, 0);
     if (count > (int)NELEMS(newBS.itemsToRestore)) {
@@ -954,22 +973,12 @@ static void BattleEndReconcilePlayerHeldItems(struct BattleSystem *bw)
 
     for (i = 0; i < count; i++) {
         u16 startItem = newBS.itemsToRestore[i];
-        u16 endItem;
-
-        pp = BattleWorkPokemonParamGet(bw, 0, i);
-        if (pp == NULL || GetMonData(pp, MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
-            continue;
+        struct PartyPokemon *parked = BattleBoxSpike_GetParkedMon(party, i);
+        if (parked != NULL) {
+            BattleEndReconcileHeldItem(bw, parked, startItem);
+            startItem = ITEM_NONE;
         }
-
-        endItem = (u16)GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
-        if (startItem == endItem) {
-            continue;
-        }
-
-        if (endItem != ITEM_NONE) {
-            BattleEndTryBagHeldLoot(bw, endItem);
-        }
-        BattleEndSetPartyHeldItem(pp, startItem);
+        BattleEndReconcileHeldItem(bw, BattleWorkPokemonParamGet(bw, BATTLER_PLAYER, i), startItem);
     }
 
     for (i = 0; i < (int)NELEMS(newBS.itemsToRestore); i++) {
