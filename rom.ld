@@ -167,6 +167,7 @@ FillWindowPixelBuffer = 0x0201D978 |1;
 ConvertNumToString = 0x0208C87C |1;
 StringPut = 0x0208C778 |1;
 CopyWindowToVram = 0x0201D578 |1;
+CopyWindowPixelsToVram = 0x0201D8A0 | 1;
 
 /*ItemUse*/
 SetUpItemScript = 0x02064A8C |1;

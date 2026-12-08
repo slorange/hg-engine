@@ -78,6 +78,8 @@ See [`scripts/README.md`](scripts/README.md) for the inventory.
 
 **User testing workflow:** The user handles all emulator playtesting. Agents build and verify **`test.nds`** (repo root) and hand it off without launching the ROM or opening an emulator. The user loads **`test.nds`** in DeSmuME and uses a **new save** after intro/flag/starting-city changes.
 
+**Phone playtesting:** After each successful `test.nds` build, confirm the ROM was updated, then copy it to `E:\syncthing\Wandering Heart ROM\test.nds`, replacing the previous build. Verify the copy before handing it off. The Syncthing folder is outside the repository workspace and may require sandbox approval.
+
 **Agent build command** (this machine, repo at `e:\Code\hg-engine`):
 
 ```bat
