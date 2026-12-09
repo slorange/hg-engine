@@ -17,6 +17,7 @@ arm9 BattleBoxSpike_CopyPartyResult 020523E2 bl
 0008 BattleBoxSpike_PrintPrompt 0221F544 bl
 0008 BattleBoxSpike_CapturePartyCount 02222D3A bl
 0012 BattleBoxSpike_AddCapturedMon 02246F18 bl
+0012 BattleBoxSpike_CommitBattleDisplay 022397B2 bl
 
 #ifdef SHARED_POKEMON_CENTER
 # Full map-load replacement; preserve r0/r1 by jumping through r3.

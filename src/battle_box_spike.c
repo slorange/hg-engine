@@ -30,21 +30,32 @@ enum {
     PICKER_ROWS = 5,
     PICKER_CELL_WIDTH = 40,
     PICKER_LEFT = 8,
-    PICKER_TOP = 16,
+    PICKER_BAR_HEIGHT = 24,
+    PICKER_TOP = PICKER_BAR_HEIGHT,
     PICKER_ICON_SIZE = 32,
-    PICKER_FOOTER = PICKER_TOP + PICKER_ROWS * PICKER_ICON_SIZE,
+    PICKER_ROW_PITCH = 28,
+    PICKER_ICON_HEIGHT = 26,
+    PICKER_GRID_INSET = 3,
+    PICKER_CURSOR_STROKE = 2,
+    PICKER_CURSOR_EXTEND = 2,
+    PICKER_CHAR_BASE = 4,
+    PICKER_FOOTER = PICKER_HEIGHT * 8 - PICKER_BAR_HEIGHT,
     ICON_PALETTE_FIRST = 8,
     ICON_PALETTE_COUNT = 3,
+    PICKER_PALETTE_COUNT = ICON_PALETTE_COUNT + 1,
+    PICKER_UI_PALETTE = ICON_PALETTE_FIRST + ICON_PALETTE_COUNT,
     ICON_PALETTE_COLORS = 16,
-    ICON_PALETTE_WHITE = 3,
     ICON_NCLR_DATA_OFFSET = 40,
     ICON_NCGR_DATA_OFFSET = 48,
-    SUB_DISPLAY_OBJ = 1 << 12,
+    PICKER_HIDDEN_PLANES = 0x1E00, // Sub BG1–3 and OBJ
+    SUB_DISPLAY_BG0 = 1 << 8,
+    SUB_DISPLAY_PLANES = PICKER_HIDDEN_PLANES | SUB_DISPLAY_BG0,
 };
 
 #define SUB_DISPLAY_CONTROL (*(volatile u32 *)0x04001000)
 #define SUB_BG0_CONTROL (*(volatile u16 *)0x04001008)
 #define SUB_BG_PALETTE ((volatile u16 *)0x05000400)
+#define PICKER_RGB(r, g, b) ((r) | ((g) << 5) | ((b) << 10))
 
 _Static_assert(PICKER_COLUMNS * PICKER_ROWS == MONS_PER_BOX, "Box grid must fit every slot");
 
@@ -99,20 +110,24 @@ struct BattleBoxPicker {
     String *text;
     volatile u16 *charMemory;
     u16 *bgTilemap;
-    BOOL objectsVisible;
+    u32 hiddenPlanes;
     int box;
     int slot;
     u8 iconPalette[MONS_PER_BOX];
-    u16 savedPalette[ICON_PALETTE_COUNT * ICON_PALETTE_COLORS];
-    u16 savedUnfaded[ICON_PALETTE_COUNT * ICON_PALETTE_COLORS];
-    u16 savedFaded[ICON_PALETTE_COUNT * ICON_PALETTE_COLORS];
+    u16 savedBgControl;
+    u16 savedPalette[PICKER_PALETTE_COUNT * ICON_PALETTE_COLORS];
+    u16 savedUnfaded[PICKER_PALETTE_COUNT * ICON_PALETTE_COLORS];
+    u16 savedFaded[PICKER_PALETTE_COUNT * ICON_PALETTE_COLORS];
+    u16 savedBackdrop[3];
     u16 *unfaded;
     u16 *faded;
     u16 tilemap[PICKER_TILES];
-    u16 tiles[PICKER_TILES * 16];
+    u16 tiles[PICKER_TILES * 32];
 };
 
 static struct BattleBoxPicker *sPicker;
+static volatile BOOL sActionPageReady;
+static u32 sActionPlanes;
 
 struct BattleBoxPaletteBuffer {
     u16 *unfaded;
@@ -125,6 +140,7 @@ extern void LONG_CALL BattleBoxSpike_NativeLaunch(FieldSystem *field, struct Bat
 extern void LONG_CALL BattleBoxSpike_NativePartyCopy(const struct Party *from, struct Party *to);
 extern int LONG_CALL BattleBoxSpike_NativeMenuInput(void *menu);
 extern int LONG_CALL BattleBoxSpike_NativeActionPage(void *menu);
+extern void LONG_CALL BattleBoxSpike_NativeBattleBgTransfer(void *bgConfig);
 extern int LONG_CALL BattleBoxSpike_NativePartyPage(void *menu);
 extern BOOL LONG_CALL BattleBoxSpike_NativeValidateShift(void *menu);
 extern int LONG_CALL BattleBoxSpike_NativeCycleMon(void *menu, int selection, int direction);
@@ -137,7 +153,6 @@ extern BOOL LONG_CALL Party_RemoveMon(struct Party *party, int slot);
 extern void LONG_CALL CopyPokemonToPokemon(const struct PartyPokemon *from, struct PartyPokemon *to);
 extern BOOL PCStorage_PlaceMonInBoxByIndexPair(PCStorage *storage, u32 box, u32 slot, struct BoxPokemon *mon);
 extern void *LONG_CALL Heap_Alloc(u32 heap, u32 size);
-extern void LONG_CALL CopyWindowPixelsToVram(struct Window *window);
 
 static BOOL BattleBoxSpike_SupportsBattle(u32 battleType)
 {
@@ -355,9 +370,7 @@ static BOOL BattleBoxPicker_Open(struct BattleBoxSpikeMenuArgs *args, const stru
     struct BattleBoxPaletteBuffer *paletteBuffers)
 {
     u16 control = SUB_BG0_CONTROL;
-    u32 charOffset = ((control >> 2) & 15) * 0x4000;
-    if (prompt->bgId != PICKER_BG || prompt->pixelBuffer == NULL || (control & 0xC080)
-        || charOffset + PICKER_TILES * 32 > 0x20000)
+    if (prompt->bgId != PICKER_BG || prompt->pixelBuffer == NULL || (control & 0xC080))
         return FALSE;
 
     // Each native BgConfig layer is 0x2C bytes, with its tilemap pointer at offset 8.
@@ -369,7 +382,7 @@ static BOOL BattleBoxPicker_Open(struct BattleBoxSpikeMenuArgs *args, const stru
     const struct BattleBoxPaletteBuffer *subBg = &paletteBuffers[1];
     int paletteOffset = ICON_PALETTE_FIRST * ICON_PALETTE_COLORS;
     if (subBg->unfaded == NULL || subBg->faded == NULL
-        || subBg->size < (paletteOffset + ICON_PALETTE_COUNT * ICON_PALETTE_COLORS) * sizeof(u16))
+        || subBg->size < (paletteOffset + PICKER_PALETTE_COUNT * ICON_PALETTE_COLORS) * sizeof(u16))
         return FALSE;
 
     struct BattleBoxPicker *picker = Heap_Alloc(args->heap, sizeof(*picker));
@@ -380,7 +393,7 @@ static BOOL BattleBoxPicker_Open(struct BattleBoxSpikeMenuArgs *args, const stru
         Heap_Free(picker);
         return FALSE;
     }
-    WindowTemplate template = {PICKER_BG, 0, 0, PICKER_WIDTH, PICKER_HEIGHT, prompt->paletteNum, 0};
+    WindowTemplate template = {PICKER_BG, 0, 0, PICKER_WIDTH, PICKER_HEIGHT, PICKER_UI_PALETTE, 0};
     memset(&picker->window, 0, sizeof(picker->window));
     AddWindow(prompt->bgConfig, &picker->window, &template);
     if (picker->window.pixelBuffer == NULL) {
@@ -389,26 +402,27 @@ static BOOL BattleBoxPicker_Open(struct BattleBoxSpikeMenuArgs *args, const stru
         return FALSE;
     }
 
-    picker->charMemory = (volatile u16 *)(0x06200000 + charOffset);
+    picker->charMemory = (volatile u16 *)(0x06200000 + PICKER_CHAR_BASE * 0x4000);
+    picker->savedBgControl = control;
     picker->bgTilemap = tilemap;
     memcpy(picker->tilemap, tilemap, sizeof(picker->tilemap));
     for (unsigned i = 0; i < NELEMS(picker->tiles); i++)
         picker->tiles[i] = picker->charMemory[i];
-    u16 palette[ICON_PALETTE_COUNT * ICON_PALETTE_COLORS];
-    ReadFromNarcMemberByIdPair(palette, ARC_POKEICON, PokeIconPalArcIndexGet(), ICON_NCLR_DATA_OFFSET, sizeof(palette));
     volatile u16 *subPalette = SUB_BG_PALETTE + paletteOffset;
-    picker->unfaded = subBg->unfaded + paletteOffset;
-    picker->faded = subBg->faded + paletteOffset;
-    for (unsigned i = 0; i < NELEMS(palette); i++) {
+    picker->unfaded = subBg->unfaded;
+    picker->faded = subBg->faded;
+    for (unsigned i = 0; i < NELEMS(picker->savedPalette); i++) {
         picker->savedPalette[i] = subPalette[i];
-        picker->savedUnfaded[i] = picker->unfaded[i];
-        picker->savedFaded[i] = picker->faded[i];
-        picker->unfaded[i] = palette[i];
-        picker->faded[i] = palette[i];
-        subPalette[i] = palette[i];
+        picker->savedUnfaded[i] = picker->unfaded[paletteOffset + i];
+        picker->savedFaded[i] = picker->faded[paletteOffset + i];
     }
-    picker->objectsVisible = (SUB_DISPLAY_CONTROL & SUB_DISPLAY_OBJ) != 0;
-    SUB_DISPLAY_CONTROL &= ~SUB_DISPLAY_OBJ;
+    picker->savedBackdrop[0] = SUB_BG_PALETTE[0];
+    picker->savedBackdrop[1] = picker->unfaded[0];
+    picker->savedBackdrop[2] = picker->faded[0];
+    picker->hiddenPlanes = SUB_DISPLAY_CONTROL & PICKER_HIDDEN_PLANES;
+    SUB_DISPLAY_CONTROL &= ~PICKER_HIDDEN_PLANES;
+    // Use an 8bpp screen so neighboring scanlines can use different icon palettes.
+    SUB_BG0_CONTROL = (control & ~(15 << 2)) | (PICKER_CHAR_BASE << 2) | (1 << 7);
     PCStorage *storage = sBattleSetup->storagePC;
     picker->box = storage->curBox >= 0 && storage->curBox < NUM_PC_BOXES ? storage->curBox : 0;
     picker->slot = 0;
@@ -416,30 +430,53 @@ static BOOL BattleBoxPicker_Open(struct BattleBoxSpikeMenuArgs *args, const stru
     return TRUE;
 }
 
-static void BattleBoxPicker_Close(void)
+static void BattleBoxPicker_Close(BOOL enteringActionPage)
 {
     struct BattleBoxPicker *picker = sPicker;
     void *bgConfig = picker->window.bgConfig;
+    u32 savedPlanes = (SUB_DISPLAY_CONTROL & SUB_DISPLAY_BG0) | picker->hiddenPlanes;
+    SUB_DISPLAY_CONTROL &= ~SUB_DISPLAY_BG0;
     for (unsigned i = 0; i < NELEMS(picker->tiles); i++)
         picker->charMemory[i] = picker->tiles[i];
     for (unsigned i = 0; i < NELEMS(picker->savedPalette); i++) {
-        picker->unfaded[i] = picker->savedUnfaded[i];
-        picker->faded[i] = picker->savedFaded[i];
-        SUB_BG_PALETTE[ICON_PALETTE_FIRST * ICON_PALETTE_COLORS + i] = picker->savedPalette[i];
+        int index = ICON_PALETTE_FIRST * ICON_PALETTE_COLORS + i;
+        picker->unfaded[index] = picker->savedUnfaded[i];
+        picker->faded[index] = picker->savedFaded[i];
+        SUB_BG_PALETTE[index] = picker->savedPalette[i];
     }
+    picker->unfaded[0] = picker->savedBackdrop[1];
+    picker->faded[0] = picker->savedBackdrop[2];
+    SUB_BG_PALETTE[0] = picker->savedBackdrop[0];
     LoadRectToBgTilemapRect(bgConfig, PICKER_BG, picker->tilemap, 0, 0, PICKER_WIDTH, PICKER_HEIGHT);
-    ScheduleBgTilemapBufferTransfer(bgConfig, PICKER_BG);
-    if (picker->objectsVisible)
-        SUB_DISPLAY_CONTROL |= SUB_DISPLAY_OBJ;
+    // Restore the visible map before switching from the picker's 8bpp tiles
+    // back to 4bpp. A scheduled upload leaves the old map live until VBlank.
+    u32 screenOffset = ((picker->savedBgControl >> 8) & 31) * 0x800;
+    volatile u16 *screen = (volatile u16 *)(0x06200000 + screenOffset);
+    for (unsigned i = 0; i < NELEMS(picker->tilemap); i++)
+        screen[i] = picker->tilemap[i];
+    SUB_BG0_CONTROL = picker->savedBgControl;
+    if (enteringActionPage)
+        sActionPlanes = savedPlanes;
+    else
+        SUB_DISPLAY_CONTROL = (SUB_DISPLAY_CONTROL & ~SUB_DISPLAY_PLANES) | savedPlanes;
     RemoveWindow(&picker->window);
     String_Delete(picker->text);
     Heap_Free(picker);
     sPicker = NULL;
 }
 
-static void BattleBoxPicker_Print(int x, int y)
+void BattleBoxSpike_CommitBattleDisplay(void *bgConfig)
 {
-    AddTextPrinterParameterizedWithColor(&sPicker->window, 1, sPicker->text, x, y, 0xFF, 0x01020F, NULL);
+    BattleBoxSpike_NativeBattleBgTransfer(bgConfig);
+    if (sActionPageReady) {
+        SUB_DISPLAY_CONTROL = (SUB_DISPLAY_CONTROL & ~SUB_DISPLAY_PLANES) | sActionPlanes;
+        sActionPageReady = FALSE;
+    }
+}
+
+static void BattleBoxPicker_Print(int x, int y, u32 colors)
+{
+    AddTextPrinterParameterizedWithColor(&sPicker->window, 1, sPicker->text, x, y, 0xFF, colors, NULL);
 }
 
 static void BattleBoxPicker_Label(const char *label, int x, int y)
@@ -458,7 +495,44 @@ static void BattleBoxPicker_Label(const char *label, int x, int y)
     }
     encoded[i] = 0xFFFF;
     CopyU16ArrayToString(sPicker->text, encoded);
-    BattleBoxPicker_Print(x, y);
+    BattleBoxPicker_Print(x, y, 0x090A06);
+}
+
+static void BattleBoxPicker_SetTheme(u8 wallpaper)
+{
+    static const u16 wallColors[] = {
+        PICKER_RGB(25, 29, 22), PICKER_RGB(25, 27, 30), PICKER_RGB(30, 27, 19), PICKER_RGB(28, 28, 19),
+        PICKER_RGB(27, 25, 22), PICKER_RGB(30, 24, 20), PICKER_RGB(27, 30, 31), PICKER_RGB(25, 24, 28),
+        PICKER_RGB(30, 29, 22), PICKER_RGB(23, 28, 30), PICKER_RGB(24, 29, 27), PICKER_RGB(26, 29, 31),
+        PICKER_RGB(30, 25, 26), PICKER_RGB(25, 27, 28), PICKER_RGB(28, 27, 30), PICKER_RGB(28, 29, 27),
+        PICKER_RGB(31, 25, 26), PICKER_RGB(27, 25, 30), PICKER_RGB(27, 29, 24), PICKER_RGB(29, 28, 21),
+        PICKER_RGB(28, 30, 31), PICKER_RGB(28, 26, 31), PICKER_RGB(31, 29, 21), PICKER_RGB(30, 27, 28),
+    };
+    unsigned theme = wallpaper;
+    if (wallpaper >= BONUS_WALLPAPER_MIN && wallpaper < BONUS_WALLPAPER_MAX)
+        theme = DEFAULT_WALLPAPER_MAX + wallpaper - BONUS_WALLPAPER_MIN;
+    else if (wallpaper >= DEFAULT_WALLPAPER_MAX)
+        theme = WALLPAPER_SIMPLE;
+    u16 backdrop = wallColors[theme];
+    u16 palettes[PICKER_PALETTE_COUNT * ICON_PALETTE_COLORS] = {0};
+    ReadFromNarcMemberByIdPair(palettes, ARC_POKEICON, PokeIconPalArcIndexGet(), ICON_NCLR_DATA_OFFSET,
+        ICON_PALETTE_COUNT * ICON_PALETTE_COLORS * sizeof(u16));
+    u16 ui[ICON_PALETTE_COLORS] = {
+        0, PICKER_RGB(6, 8, 12), PICKER_RGB(16, 18, 19), backdrop,
+        PICKER_RGB(14, 19, 23), PICKER_RGB(15, 23, 30), PICKER_RGB(9, 18, 27), PICKER_RGB(6, 13, 22),
+        PICKER_RGB(29, 29, 25), PICKER_RGB(31, 31, 31), PICKER_RGB(4, 10, 18),
+    };
+    ui[15] = palettes[15]; // Match the original dark outline across UI and icon tiles.
+    memcpy(palettes + ICON_PALETTE_COUNT * ICON_PALETTE_COLORS, ui, sizeof(ui));
+    for (unsigned i = 0; i < NELEMS(palettes); i++) {
+        int index = ICON_PALETTE_FIRST * ICON_PALETTE_COLORS + i;
+        sPicker->unfaded[index] = palettes[i];
+        sPicker->faded[index] = palettes[i];
+        SUB_BG_PALETTE[index] = palettes[i];
+    }
+    sPicker->unfaded[0] = backdrop;
+    sPicker->faded[0] = backdrop;
+    SUB_BG_PALETTE[0] = backdrop;
 }
 
 static int BattleBoxPicker_IconX(int slot)
@@ -468,7 +542,12 @@ static int BattleBoxPicker_IconX(int slot)
 
 static int BattleBoxPicker_IconY(int slot)
 {
-    return PICKER_TOP + slot / PICKER_COLUMNS * PICKER_ICON_SIZE;
+    return PICKER_TOP + PICKER_GRID_INSET + slot / PICKER_COLUMNS * PICKER_ROW_PITCH;
+}
+
+static u8 *BattleBoxPicker_TileScanline(u8 *tiles, int width, int tileX, int y)
+{
+    return tiles + ((y / 8) * width + tileX) * 32 + (y % 8) * 4;
 }
 
 static void BattleBoxPicker_DrawIcon(int slot, struct BoxPokemon *mon)
@@ -484,53 +563,111 @@ static void BattleBoxPicker_DrawIcon(int slot, struct BoxPokemon *mon)
     if (palette >= ICON_PALETTE_COUNT)
         return;
 
-    // The first frame has 16 row-major 4bpp tiles. Replace transparent pixels
-    // with the white shared by all three icon palettes to cover the party BG.
+    // The first frame has 16 row-major 4bpp tiles. Transparent pixels reveal the box backdrop.
     u8 tiles[PICKER_ICON_SIZE * PICKER_ICON_SIZE / 2];
     ReadFromNarcMemberByIdPair(tiles, ARC_POKEICON, member, ICON_NCGR_DATA_OFFSET, sizeof(tiles));
-    int x = BattleBoxPicker_IconX(slot) / 8;
-    int y = BattleBoxPicker_IconY(slot) / 8;
-    for (int row = 0; row < PICKER_ICON_SIZE / 8; row++) {
-        u8 *dest = (u8 *)sPicker->window.pixelBuffer + ((y + row) * PICKER_WIDTH + x) * 32;
-        const u8 *src = tiles + row * (PICKER_ICON_SIZE / 8) * 32;
-        for (int i = 0; i < (PICKER_ICON_SIZE / 8) * 32; i++) {
-            u8 pixels = src[i];
-            if (!(pixels & 0x0F))
-                pixels |= ICON_PALETTE_WHITE;
-            if (!(pixels & 0xF0))
-                pixels |= ICON_PALETTE_WHITE << 4;
-            dest[i] = pixels;
+    int first = PICKER_ICON_SIZE;
+    int last = -1;
+    for (int line = 0; line < PICKER_ICON_SIZE; line++) {
+        for (int col = 0; col < PICKER_ICON_SIZE / 8; col++) {
+            u8 *src = BattleBoxPicker_TileScanline(tiles, PICKER_ICON_SIZE / 8, col, line);
+            if (src[0] || src[1] || src[2] || src[3]) {
+                if (first > line)
+                    first = line;
+                last = line;
+                break;
+            }
+        }
+    }
+    int height = last - first + 1;
+    if (height <= 0)
+        return;
+    int visible = height < PICKER_ICON_HEIGHT ? height : PICKER_ICON_HEIGHT;
+    int x = BattleBoxPicker_IconX(slot);
+    int y = BattleBoxPicker_IconY(slot);
+    FillWindowPixelRect(&sPicker->window, 0, x, y, PICKER_ICON_SIZE, PICKER_ICON_HEIGHT);
+    int top = y + (PICKER_ICON_HEIGHT - visible) / 2;
+    for (int line = 0; line < visible; line++) {
+        int input = first + line * (height - 1) / (visible > 1 ? visible - 1 : 1);
+        for (int col = 0; col < PICKER_ICON_SIZE / 8; col++) {
+            u8 *dest = BattleBoxPicker_TileScanline(sPicker->window.pixelBuffer, PICKER_WIDTH, x / 8 + col, top + line);
+            u8 *src = BattleBoxPicker_TileScanline(tiles, PICKER_ICON_SIZE / 8, col, input);
+            memcpy(dest, src, 4);
         }
     }
     sPicker->iconPalette[slot] = ICON_PALETTE_FIRST + palette;
 }
 
-static void BattleBoxPicker_DrawCursor(int slot, u8 color)
-{
-    int x = BattleBoxPicker_IconX(slot);
-    int y = BattleBoxPicker_IconY(slot) + 3;
-    FillWindowPixelRect(&sPicker->window, color, x - 2, y, 2, PICKER_ICON_SIZE - 6);
-    FillWindowPixelRect(&sPicker->window, color, x + PICKER_ICON_SIZE, y, 2, PICKER_ICON_SIZE - 6);
-}
-
 static void BattleBoxPicker_Upload(void)
 {
-    u16 tile = sPicker->window.paletteNum << 12;
-    for (int i = 0; i < PICKER_TILES; i++)
-        sPicker->bgTilemap[i] = tile + i;
-    for (int slot = 0; slot < MONS_PER_BOX; slot++) {
-        if (sPicker->iconPalette[slot] == 0)
-            continue;
-        int x = BattleBoxPicker_IconX(slot) / 8;
-        int y = BattleBoxPicker_IconY(slot) / 8;
-        for (int row = 0; row < PICKER_ICON_SIZE / 8; row++) {
-            u16 *tile = sPicker->bgTilemap + (y + row) * PICKER_WIDTH + x;
-            for (int col = 0; col < PICKER_ICON_SIZE / 8; col++)
-                tile[col] = (tile[col] & 0x0FFF) | (sPicker->iconPalette[slot] << 12);
+    struct BattleBoxPicker *picker = sPicker;
+    int cursorLeft = BattleBoxPicker_IconX(picker->slot) - PICKER_CURSOR_STROKE;
+    int cursorRight = cursorLeft + PICKER_ICON_SIZE + 2 * PICKER_CURSOR_STROKE;
+    int cursorTop = BattleBoxPicker_IconY(picker->slot) - PICKER_CURSOR_EXTEND;
+    int cursorBottom = cursorTop + PICKER_ICON_HEIGHT + 2 * PICKER_CURSOR_EXTEND;
+    int cursorInk = PICKER_UI_PALETTE * 16 + 15;
+
+    // The native window is a 4bpp canvas. Expand each scanline into 8bpp VRAM
+    // using the palette of the icon covering it, then composite the cursor.
+    for (int y = 0; y < PICKER_HEIGHT * 8; y++) {
+        int offset = y - PICKER_TOP - PICKER_GRID_INSET;
+        int row = offset / PICKER_ROW_PITCH;
+        BOOL inIconRow = offset >= 0 && row < PICKER_ROWS && offset % PICKER_ROW_PITCH < PICKER_ICON_HEIGHT;
+        BOOL inCursor = y >= cursorTop && y < cursorBottom;
+        BOOL cursorEdge = inCursor
+            && (y < cursorTop + PICKER_CURSOR_STROKE || y >= cursorBottom - PICKER_CURSOR_STROKE);
+        for (int tx = 0; tx < PICKER_WIDTH; tx++) {
+            int x = tx * 8;
+            int palette = PICKER_UI_PALETTE;
+            if (inIconRow && x >= PICKER_LEFT && x < PICKER_LEFT + PICKER_COLUMNS * PICKER_CELL_WIDTH) {
+                int col = (x - PICKER_LEFT) / PICKER_CELL_WIDTH;
+                int iconPalette = picker->iconPalette[row * PICKER_COLUMNS + col];
+                if (iconPalette != 0 && (x - PICKER_LEFT) % PICKER_CELL_WIDTH < PICKER_ICON_SIZE)
+                    palette = iconPalette;
+            }
+            u8 *src = BattleBoxPicker_TileScanline(picker->window.pixelBuffer, PICKER_WIDTH, tx, y);
+            volatile u16 *dest = picker->charMemory + ((y / 8) * PICKER_WIDTH + tx) * 32 + (y % 8) * 4;
+            for (int pair = 0; pair < 4; pair++, x += 2) {
+                int low = src[pair] & 15;
+                int high = src[pair] >> 4;
+                if (low)
+                    low += palette * 16;
+                if (high)
+                    high += palette * 16;
+                // Both cursor edges are even-aligned, as are VRAM writes.
+                if (inCursor && x >= cursorLeft && x < cursorRight
+                    && (cursorEdge || x < cursorLeft + PICKER_CURSOR_STROKE || x >= cursorRight - PICKER_CURSOR_STROKE))
+                    low = high = cursorInk;
+                dest[pair] = low | (high << 8);
+            }
         }
     }
-    CopyWindowPixelsToVram(&sPicker->window);
-    ScheduleBgTilemapBufferTransfer(sPicker->window.bgConfig, PICKER_BG);
+    for (int i = 0; i < PICKER_TILES; i++)
+        picker->bgTilemap[i] = i;
+    ScheduleBgTilemapBufferTransfer(picker->window.bgConfig, PICKER_BG);
+}
+
+static void BattleBoxPicker_Button(int x, int y, int width, const char *label, int labelX)
+{
+    struct Window *window = &sPicker->window;
+    FillWindowPixelRect(window, 1, x, y, width, PICKER_BAR_HEIGHT);
+    FillWindowPixelRect(window, 6, x + 1, y + 1, width - 2, PICKER_BAR_HEIGHT - 2);
+    BattleBoxPicker_Label(label, x + labelX, y + 4);
+    // Only shade fill pixels. The printer also draws its background color
+    // between glyphs, so drawing the bevel first would leave visible gaps.
+    for (int line = 0; line < PICKER_BAR_HEIGHT; line++) {
+        if (line >= 3 && line < PICKER_BAR_HEIGHT - 3)
+            continue;
+        int py = y + line;
+        int shade = line == 0 || line == PICKER_BAR_HEIGHT - 1 ? 1 : line < 3 ? 5 : 7;
+        for (int px = x + 1; px < x + width - 1; px++) {
+            u8 *byte = (u8 *)window->pixelBuffer
+                + ((py / 8) * PICKER_WIDTH + px / 8) * 32 + (py % 8) * 4 + (px % 8) / 2;
+            int shift = (px % 2) * 4;
+            if (((*byte >> shift) & 15) == 6)
+                *byte = (*byte & ~(15 << shift)) | (shade << shift);
+        }
+    }
 }
 
 static void BattleBoxPicker_Draw(void)
@@ -538,18 +675,18 @@ static void BattleBoxPicker_Draw(void)
     struct BattleBoxPicker *picker = sPicker;
     PCStorage *storage = sBattleSetup->storagePC;
     struct Window *window = &picker->window;
-    FillWindowPixelBuffer(window, 1);
-    FillWindowPixelRect(window, 15, 2, 1, 252, 14);
-    FillWindowPixelRect(window, 15, 2, PICKER_TOP, 252, PICKER_FOOTER - PICKER_TOP);
-    FillWindowPixelRect(window, 15, 2, PICKER_FOOTER + 1, 252, 14);
-    BattleBoxPicker_Label("L", 8, 0);
-    BattleBoxPicker_Label("R", 239, 0);
+    BattleBoxPicker_SetTheme(storage->wallpapers[picker->box]);
+    FillWindowPixelBuffer(window, 4);
+    FillWindowPixelRect(window, 8, 33, 1, 190, PICKER_BAR_HEIGHT - 2);
+    FillWindowPixelRect(window, 3, 2, PICKER_TOP, 252, PICKER_FOOTER - PICKER_TOP);
+    BattleBoxPicker_Button(2, 0, 29, "L", 11);
+    BattleBoxPicker_Button(225, 0, 29, "R", 11);
 
     u16 name[BOX_NAME_LENGTH + 1];
     memcpy(name, storage->box_names[picker->box], BOX_NAME_LENGTH * sizeof(u16));
     name[BOX_NAME_LENGTH] = 0xFFFF;
     CopyU16ArrayToString(picker->text, name);
-    BattleBoxPicker_Print(24 + FontID_String_GetCenterAlignmentX(1, picker->text, 0, 208), 0);
+    BattleBoxPicker_Print(34 + FontID_String_GetCenterAlignmentX(1, picker->text, 0, 188), 4, 0x010208);
 
     memset(picker->iconPalette, 0, sizeof(picker->iconPalette));
     for (int i = 0; i < MONS_PER_BOX; i++) {
@@ -557,9 +694,8 @@ static void BattleBoxPicker_Draw(void)
         BattleBoxPicker_DrawIcon(i, BattleBoxSpike_BoxOccupant(storage, picker->box, i, &origin));
     }
 
-    BattleBoxPicker_Label("A Select", 8, PICKER_FOOTER + 2);
-    BattleBoxPicker_Label("B Back", 199, PICKER_FOOTER + 2);
-    BattleBoxPicker_DrawCursor(picker->slot, 1);
+    BattleBoxPicker_Button(2, PICKER_FOOTER, 74, "A Select", 8);
+    BattleBoxPicker_Button(190, PICKER_FOOTER, 64, "B Back", 9);
     BattleBoxPicker_Upload();
 }
 
@@ -597,7 +733,11 @@ static int BattleBoxSpike_ShowAction(void *menu, int selection)
     BattleBoxSpike_RefreshParty(menu, -1);
     args->selection = selection;
     PlaySE(SEQ_SE_DP_SELECT);
-    return BattleBoxSpike_NativeActionPage(menu);
+    int state = BattleBoxSpike_NativeActionPage(menu);
+    // The battle VBlank handler reveals the new page after uploading its maps
+    // and OAM. Until then the party graphics are only used as working data.
+    sActionPageReady = TRUE;
+    return state;
 }
 
 static int BattleBoxPicker_Input(void *menu, struct BattleBoxSpikeMenuArgs *args)
@@ -608,21 +748,24 @@ static int BattleBoxPicker_Input(void *menu, struct BattleBoxSpikeMenuArgs *args
     int touchY = gSystem.touchY;
     BOOL touch = gSystem.touchNew;
     if ((keys & (PAD_BUTTON_B | PAD_BUTTON_X)) || (touch && touchY >= PICKER_FOOTER && touchX >= 190)) {
-        BattleBoxPicker_Close();
+        BattleBoxPicker_Close(FALSE);
         PlaySE(SEQ_SE_DP_SELECT);
         return MENU_WAIT_FOR_PARTY_INPUT;
     }
 
     int box = picker->box;
     int slot = picker->slot;
-    BOOL select = (keys & PAD_BUTTON_A) != 0;
+    BOOL select = (keys & PAD_BUTTON_A) != 0 || (touch && touchY >= PICKER_FOOTER && touchX < 76);
     if ((keys & PAD_BUTTON_L) || (touch && touchY < PICKER_TOP && touchX < 32))
         box = (box + NUM_PC_BOXES - 1) % NUM_PC_BOXES;
     else if ((keys & PAD_BUTTON_R) || (touch && touchY < PICKER_TOP && touchX >= 224))
         box = (box + 1) % NUM_PC_BOXES;
     else if (touch && touchY >= PICKER_TOP && touchY < PICKER_FOOTER
         && touchX >= PICKER_LEFT && touchX < PICKER_LEFT + PICKER_COLUMNS * PICKER_CELL_WIDTH) {
-        slot = (touchY - PICKER_TOP) / PICKER_ICON_SIZE * PICKER_COLUMNS + (touchX - PICKER_LEFT) / PICKER_CELL_WIDTH;
+        int row = (touchY - PICKER_TOP - PICKER_GRID_INSET / 2) / PICKER_ROW_PITCH;
+        if (row >= PICKER_ROWS)
+            row = PICKER_ROWS - 1;
+        slot = row * PICKER_COLUMNS + (touchX - PICKER_LEFT) / PICKER_CELL_WIDTH;
         select = TRUE;
     } else if (keys & PAD_KEY_LEFT)
         slot = (slot + MONS_PER_BOX - 1) % MONS_PER_BOX;
@@ -636,7 +779,7 @@ static int BattleBoxPicker_Input(void *menu, struct BattleBoxSpikeMenuArgs *args
     if (select) {
         int selection = BattleBoxSpike_Preview(args, box, slot);
         if (selection >= 0) {
-            BattleBoxPicker_Close();
+            BattleBoxPicker_Close(TRUE);
             return BattleBoxSpike_ShowAction(menu, selection);
         }
         PlaySE(SEQ_SE_DP_CUSTOM06);
@@ -647,9 +790,7 @@ static int BattleBoxPicker_Input(void *menu, struct BattleBoxSpikeMenuArgs *args
         picker->slot = slot;
         BattleBoxPicker_Draw();
     } else if (slot != picker->slot) {
-        BattleBoxPicker_DrawCursor(picker->slot, 15);
         picker->slot = slot;
-        BattleBoxPicker_DrawCursor(slot, 1);
         BattleBoxPicker_Upload();
     }
     return MENU_WAIT_FOR_PARTY_INPUT;

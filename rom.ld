@@ -522,6 +522,7 @@ BattleBoxSpike_NativeLaunch = 0x0203E3C4 | 1;
 BattleBoxSpike_NativePartyCopy = 0x020748B8 | 1;
 BattleBoxSpike_NativeMenuInput = 0x0221C14C | 1;
 BattleBoxSpike_NativeActionPage = 0x0221C924 | 1;
+BattleBoxSpike_NativeBattleBgTransfer = 0x0201EEB4 | 1;
 BattleBoxSpike_NativePartyPage = 0x0221C918 | 1;
 BattleBoxSpike_NativeValidateShift = 0x0221D91C | 1;
 BattleBoxSpike_NativeCycleMon = 0x0221D614 | 1;
