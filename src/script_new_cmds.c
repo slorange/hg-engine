@@ -44,6 +44,7 @@
 #define SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION    33
 #define SCRIPT_NEW_CMD_CAVE_FLASH_WARP              34
 #define SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE      35
+#define SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP           36
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -384,6 +385,14 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+#ifdef ALLOW_SAVE_CHANGES
+    case SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP: {
+        void *save = ctx->fsys->savedata;
+        SetScriptVar(0x800C, arg0 == 0 ? DaycareBreeding_GetPendingEggCount(save)
+                                     : DaycareBreeding_CollectAll(save));
+        break;
+    }
+#endif
     case SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE: {
         Daycare *daycare = Save_Daycare_Get(ctx->fsys->savedata);
         struct BoxPokemon *mon = &daycare->mons[1].mon;

@@ -43,6 +43,9 @@ void LONG_CALL InitStoredMons(struct SAVE_MISC_DATA *saveMiscData)
 void LONG_CALL Sav2_Misc_init_new_fields(struct SAVE_MISC_DATA *saveMiscData)
 {
     InitStoredMons(saveMiscData);
+#ifdef ALLOW_SAVE_CHANGES
+    memset(&saveMiscData->daycareEggQueue, 0, sizeof(saveMiscData->daycareEggQueue));
+#endif
     memset(saveMiscData->unownRoamerBattle, 0, sizeof(saveMiscData->unownRoamerBattle));
     saveMiscData->unownRoamerLastMap = 0;
     saveMiscData->unownRoamerRoute[0] = 0;

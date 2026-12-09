@@ -15,6 +15,15 @@
 
 #define OT_ID_PRESET 1
 
+#define DAYCARE_EGG_CAPACITY 5
+
+struct DaycareEggQueue {
+    u32 magic;
+    u8 count;
+    u8 head;
+    struct BoxPokemon eggs[DAYCARE_EGG_CAPACITY];
+};
+
 typedef enum GymmickType {
     GYMMICK_NONE,
     GYMMICK_ECRUTEAK,
@@ -133,6 +142,7 @@ struct SAVE_MISC_DATA {
 #if defined(IMPLEMENT_ECOLOGY_GENERATION)
     struct EcologyWorldSave ecologyWorldSave;
 #endif
+    struct DaycareEggQueue daycareEggQueue;
 
 #endif
 };

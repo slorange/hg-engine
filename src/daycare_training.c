@@ -1,11 +1,17 @@
 #include "config.h"
 #include "constants/maps.h"
+#include "constants/save_arrays.h"
 #include "daycare_training.h"
 #include "game_clock.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "save.h"
 
+#ifdef DAYCARE_FAST_TEST
+#define IV_INTERVAL_SECONDS DAYCARE_FAST_TEST_SECONDS
+#else
 #define IV_INTERVAL_SECONDS (GAME_CLOCK_REAL_SECONDS_PER_GAME_DAY / 12)
+#endif
 #define IV_TRAINING_PRICE 300
 #define IV_TRAINING_MARKER 0xA7000000u
 #define DAYCARE_PARTY_HEAP 4
@@ -100,6 +106,9 @@ BOOL DaycareTraining_FieldMovementAllowed(FieldSystem *field)
             Daycare *daycare = Save_Daycare_Get(field->savedata);
             BOOL gainedFirst = TrainOneSecond(&daycare->mons[0]);
             BOOL gainedSecond = TrainOneSecond(&daycare->mons[1]);
+#ifdef ALLOW_SAVE_CHANGES
+            DaycareBreeding_Tick(field->savedata, daycare);
+#endif
             if (gainedFirst || gainedSecond) {
                 BOOL complete = TRUE;
                 for (u32 slot = 0; slot < 2; slot++) {
@@ -161,18 +170,40 @@ u16 DaycareTraining_BufferCost(DaycareMon *entry, MessageFormat *format)
 int Save_Daycare_MoveMonToParty(struct Party *party, DaycareMon *entry, MessageFormat *format)
 {
     struct BoxPokemon *boxMon = &entry->mon;
-    struct PartyPokemon *mon = AllocMonZeroed(DAYCARE_PARTY_HEAP);
     u32 species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
+    if (species == SPECIES_NONE) {
+        return SPECIES_NONE;
+    }
 
     BufferBoxMonNickname(format, 0, boxMon);
-    CopyBoxPokemonToPokemon(boxMon, mon);
-    if (BoxMonIsHoldingMail(boxMon)) {
-        SetMonData(mon, MON_DATA_MAIL_STRUCT, DaycareMail_GetMailPtr(&entry->mail));
+    BOOL hasMail = BoxMonIsHoldingMail(boxMon);
+    if (party->count >= party->maxPossibleCount) {
+        // A Box Pokémon has no space for the message attached to held Mail.
+        if (hasMail) {
+            return SPECIES_NONE;
+        }
+        struct BoxPokemon stored = *boxMon;
+        if (!PCStorage_PlaceMonInFirstEmptySlotInAnyBox(
+                SaveArray_Get(SaveBlock2_get(), SAVE_PC_STORAGE), &stored)) {
+            return SPECIES_NONE;
+        }
+    } else {
+        struct PartyPokemon *mon = AllocMonZeroed(DAYCARE_PARTY_HEAP);
+        if (mon == NULL) {
+            return SPECIES_NONE;
+        }
+        CopyBoxPokemonToPokemon(boxMon, mon);
+        if (hasMail) {
+            SetMonData(mon, MON_DATA_MAIL_STRUCT, DaycareMail_GetMailPtr(&entry->mail));
+        }
+        RecalcPartyPokemonStats(mon);
+        BOOL added = Party_AddMon(party, mon);
+        Heap_Free(mon);
+        if (!added) {
+            return SPECIES_NONE;
+        }
     }
-    RecalcPartyPokemonStats(mon);
-    Party_AddMon(party, mon);
     BoxMonInit(boxMon);
     entry->steps = 0;
-    Heap_Free(mon);
     return species;
 }

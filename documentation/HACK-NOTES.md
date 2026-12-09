@@ -1032,7 +1032,11 @@ See [Future-7](DESIGN-FUTURE.md#future-7-trainer-party-improvements) for the tra
 
 **Design:** [Battle-2](DESIGN-BATTLES.md#rare-candies) — EXP stops at badge cap; **Rare Candies may exceed the cap**.
 
-**Day Care IV training:** `src/daycare_training.c` reuses the high three bytes of each native deposit’s step word for a marker, elapsed seconds, and IVs gained. The low byte still advances native breeding. Native deposit, withdrawal, and slot compaction handle the word with the Pokémon. The trainer uses the clock phase before applying the rest offset and continues while the field loop runs a child application, including battles. Time spent in Day Care worker scripts pauses progress so a withdrawal quote stays stable. Standard script member **265** handles worker dialogue. The native Day-Care Man call trigger **5** now announces IV completion using bank **661**, entries **12–13**.
+**Day Care IV training:** `src/daycare_training.c` reuses the high three bytes of each native deposit’s step word for a marker, elapsed seconds, and IVs gained. Native deposit, withdrawal, and slot compaction handle the word with the Pokémon. The trainer uses the clock phase before applying the rest offset and continues while the field loop runs a child application, including battles. Time spent in Day Care worker scripts pauses progress so a withdrawal quote stays stable. Standard script member **265** handles worker dialogue. The native Day-Care Man call trigger **5** now announces IV completion using bank **661**, entries **12–13**.
+
+**Day Care breeding:** `src/daycare_breeding.c` calls the native PID and egg builders when production succeeds, copies the boxed egg into a five-entry queue in `SAVE_MISC_DATA`, and restores the party hatch-cycle counter after calling the native builder. Step-based production is bypassed while party egg hatching still uses steps. The indoor worker’s state ignores the egg queue so deposits and withdrawals remain available. The outdoor worker uses native accept/decline dialogue and consumes the oldest egg after a successful pickup or explicit decline. The expanded Misc record changes the save layout.
+
+**Save migration:** Run `python scripts/dev/migrate_daycare_save.py old.dsv converted.dsv` to convert the pre-breeding Wandering Heart layout to the egg-queue layout. Use matching `.sav` or `.dsv` extensions. The tool checks both save banks, preserves the gameplay and PC data, and creates a separate file with an empty egg queue.
 
 | Piece | Where |
 |-------|--------|

@@ -11,13 +11,15 @@
 #include "pokemon.h"
 #include "save.h"
 
-#ifdef FULL_PARTY_EXP_SHARE
-static BOOL PartyMonEligibleForFullExpShare(struct PartyPokemon *pp)
+static BOOL CanReceiveBattleRewards(struct PartyPokemon *pp)
 {
-    return (GetMonData(pp, MON_DATA_SPECIES, NULL) != 0)
-        && (GetMonData(pp, MON_DATA_HP, NULL) != 0);
+    return pp != NULL
+        && GetMonData(pp, MON_DATA_SPECIES, NULL) != SPECIES_NONE
+        && !GetMonData(pp, MON_DATA_IS_EGG, NULL)
+        && GetMonData(pp, MON_DATA_HP, NULL) != 0;
 }
 
+#ifdef FULL_PARTY_EXP_SHARE
 static void FullPartyExpShareMarkEligible(struct BattleStruct *sp, void *bw, int client_no, int exp_client_no, struct Party *party)
 {
     int i;
@@ -25,8 +27,10 @@ static void FullPartyExpShareMarkEligible(struct BattleStruct *sp, void *bw, int
     for (i = 0; i < party->count; i++) {
         struct PartyPokemon *pploop = BattleWorkPokemonParamGet(bw, exp_client_no, i);
 
-        if (PartyMonEligibleForFullExpShare(pploop)) {
+        if (CanReceiveBattleRewards(pploop)) {
             sp->obtained_exp_right_flag[client_no] |= No2Bit(i);
+        } else {
+            sp->obtained_exp_right_flag[client_no] &= ~No2Bit(i);
         }
     }
 }
@@ -43,23 +47,6 @@ static void FullPartyExpShareAssignExp(struct BattleStruct *sp, u32 totalexp)
 
 // Living party members earn the KO's EVs even when the level cap blocks EXP.
 // The vanilla grant inside Task_DistributeExp is nop'd (bytereplacement @ 0x02245B3A).
-static BOOL PartyMonEligibleForEffortValues(struct PartyPokemon *pp)
-{
-    if (pp == NULL) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_SPECIES, NULL) == 0) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_IS_EGG, NULL)) {
-        return FALSE;
-    }
-    if (GetMonData(pp, MON_DATA_HP, NULL) == 0) {
-        return FALSE;
-    }
-    return TRUE;
-}
-
 static void GivePartyEffortValuesForFaint(struct EXP_CALCULATOR *expcalc, int exp_client_no)
 {
     struct BattleStruct *sp = expcalc->sp;
@@ -70,7 +57,7 @@ static void GivePartyEffortValuesForFaint(struct EXP_CALCULATOR *expcalc, int ex
     for (i = 0; i < count; i++) {
         struct PartyPokemon *mon = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
 
-        if (!PartyMonEligibleForEffortValues(mon)) {
+        if (!CanReceiveBattleRewards(mon)) {
             continue;
         }
         DistributeEffortValues(party,
@@ -104,13 +91,14 @@ static void SelectCaptureExperienceRecipient(struct EXP_CALCULATOR *expcalc, str
 #endif
 
 #ifdef FULL_PARTY_EXP_SHARE
-            if (PartyMonEligibleForFullExpShare(pp)) {
+            if (CanReceiveBattleRewards(pp)) {
                 expcalc->work[6] = sel_mons_no;
                 state->trackPartyExperience |= No2Bit(sel_mons_no);
                 break;
             }
 #else
-            if ((eqp == HOLD_EFFECT_EXP_SHARE) || (expcalc->sp->obtained_exp_right_flag[(expcalc->sp->fainting_client >> 1) & 1] & No2Bit(sel_mons_no))) {
+            if (CanReceiveBattleRewards(pp) && ((eqp == HOLD_EFFECT_EXP_SHARE)
+                || (expcalc->sp->obtained_exp_right_flag[(expcalc->sp->fainting_client >> 1) & 1] & No2Bit(sel_mons_no)))) {
                 expcalc->work[6] = sel_mons_no;
                 state->trackPartyExperience |= No2Bit(sel_mons_no);
                 break;
@@ -154,14 +142,15 @@ static void PrepareExperience(struct EXP_CALCULATOR *expcalc, struct BattleExper
                 return;
             }
 #ifdef FULL_PARTY_EXP_SHARE
-            if (PartyMonEligibleForFullExpShare(pp)) {
+            if (CanReceiveBattleRewards(pp)) {
                 break;
             }
 #else
             item = GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
             eqp = GetItemData(item, ITEM_PARAM_HOLD_EFFECT, 5);
 
-            if ((eqp == HOLD_EFFECT_EXP_SHARE) || (sp->obtained_exp_right_flag[client_no] & No2Bit(sel_mons_no))) {
+            if (CanReceiveBattleRewards(pp)
+                && ((eqp == HOLD_EFFECT_EXP_SHARE) || (sp->obtained_exp_right_flag[client_no] & No2Bit(sel_mons_no)))) {
                 break;
             }
 #endif
@@ -183,7 +172,7 @@ static void PrepareExperience(struct EXP_CALCULATOR *expcalc, struct BattleExper
 #endif
         for (int i = 0; i < party->count; i++) {
             struct PartyPokemon *pploop = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
-            if ((GetMonData(pploop, MON_DATA_SPECIES, NULL)) && (GetMonData(pploop, MON_DATA_HP, NULL))) {
+            if (CanReceiveBattleRewards(pploop)) {
 #ifdef FULL_PARTY_EXP_SHARE
                 state->monCount++;
 #else
@@ -281,7 +270,7 @@ static void PrepareExperience(struct EXP_CALCULATOR *expcalc, struct BattleExper
 #endif
             for (int i = 0; i < party->count; i++) {
                 struct PartyPokemon *pploop = BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, i);
-                if ((GetMonData(pploop, MON_DATA_SPECIES, NULL)) && (GetMonData(pploop, MON_DATA_HP, NULL))) {
+                if (CanReceiveBattleRewards(pploop)) {
 #ifdef FULL_PARTY_EXP_SHARE
                     state->monCount++;
 #else

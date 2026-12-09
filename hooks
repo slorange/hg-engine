@@ -370,6 +370,16 @@ arm9 Save_Daycare_MoveMonToParty 0206BFC4 3
 arm9 DaycareTraining_BufferGrowth 0206C110 2
 arm9 DaycareTraining_BufferCost 0206C14C 2
 arm9 DaycareTraining_DisableEggCall 0209316C 1
+#ifdef ALLOW_SAVE_CHANGES
+arm9 DaycareBreeding_NoStepGrowth 020292EC 1
+arm9 DaycareBreeding_HasEgg 020292F8 1
+arm9 DaycareBreeding_InheritIVs 0206C304 2
+arm9 DaycareBreeding_KeepBabyForm 0206C71C 2
+arm9 DaycareBreeding_BinaryCompatibility 0206D02C 1
+arm9 DaycareBreeding_ScrCmdState 0204CB7C 1
+arm9 DaycareBreeding_ScrCmdDecline 0204CBAC 1
+arm9 DaycareBreeding_ScrCmdCollect 0204CBC4 1
+#endif
 
 arm9 GetItemFieldUseFunc 02064980 2
 

@@ -9,11 +9,14 @@ from tools.append_scr_seq_script import script_offset
 from tools.patch_zone_event_r32_badge import object_fields, pack_bg, parse_zone_event
 
 
-def patch_daycare_training(path: Path) -> None:
+def patch_daycare_training(path: Path, pickup: bytes) -> None:
     data = bytearray(path.read_bytes())
 
     def jump(source: int, target: int) -> bytes:
         return struct.pack("<Hi", 22, target - source - 6)
+
+    def jump_if_equal(source: int, target: int) -> bytes:
+        return struct.pack("<HBi", 28, 1, target - source - 7)
 
     # Both deposit branches already buffer the newly deposited Pokémon's name.
     for normal_message in (23, 41):
@@ -35,11 +38,46 @@ def patch_daycare_training(path: Path) -> None:
     data[subscription:subscription + 6] = jump(subscription, acknowledgement)
     data.extend(struct.pack("<HB4H", 45, 15, 50, 53, 97, 2))
 
-    # Checking an Egg must not clear the native trigger now used for training.
-    for offset in (0x86, 0x94):
-        if data[offset:offset + 3] != bytes.fromhex("95 00 05"):
-            raise ValueError(f"{path}: expected the Egg call clear at {offset:#x}")
-        data[offset:offset + 3] = struct.pack("<HB", 190, 7)
+    # Redirect the pending-egg branch to the pickup menu. The reused phone
+    # trigger belongs to IV training, so neither egg branch should clear it.
+    if data[0x86:0x89] != bytes.fromhex("95 00 05") or data[0x94:0x9A] != bytes.fromhex("95 00 05 2d 00 01"):
+        raise ValueError(f"{path}: unexpected pending-egg branches")
+    data[0x86:0x89] = struct.pack("<HB", 190, 7)
+    data[0x94:0x9A] = jump(0x94, len(data))
+    data.extend(pickup)
+
+    # Let a full party reach the normal selection, quote, and funds checks.
+    if data[0x498:0x4A9] != bytes.fromhex("4c 01 0c 80 11 00 0c 80 06 00 1c 00 01 33 01 00 00"):
+        raise ValueError(f"{path}: unexpected withdrawal party-size check")
+    data[0x498:0x49E] = jump(0x498, 0x4A9)
+
+    # Run the native retrieval before the fee is deducted. Its species result
+    # is zero if neither destination can receive the Pokémon.
+    retrieve = bytes.fromhex("69 01 02 80 01 80")
+    if data[0x566:0x56C] != retrieve:
+        raise ValueError(f"{path}: unexpected retrieval command")
+    data[0x566:0x56C] = jump(0x566, len(data))
+    data.extend(struct.pack("<3H", 41, 0x800A, 34))
+    data.extend(struct.pack("<2H", 332, 0x800C))  # GetPartyCount
+    data.extend(struct.pack("<3H", 17, 0x800C, 6))
+    # Skip over the party branch and set the PC receipt only for a full party.
+    branch = len(data)
+    data.extend(jump_if_equal(branch, branch + 7 + 6))
+    data.extend(jump(len(data), len(data) + 12))
+    data.extend(struct.pack("<3H", 41, 0x800A, 57))
+    data.extend(retrieve)
+    data.extend(struct.pack("<3H", 17, 0x8002, 0))
+    data.extend(jump_if_equal(len(data), 0x5DC))
+    data.extend(jump(len(data), 0x56C))
+
+    receipt = bytes.fromhex("2d 00 22 4c 00 02 80 00 00")
+    if data.count(receipt) != 1:
+        raise ValueError(f"{path}: unexpected withdrawal receipt")
+    source = data.index(receipt)
+    data[source:source + 6] = jump(source, len(data))
+    data.extend(struct.pack("<2H", 47, 0x800A))
+    data.extend(receipt[3:])
+    data.extend(jump(len(data), source + len(receipt)))
     path.write_bytes(data)
 
 
@@ -87,7 +125,7 @@ def main() -> None:
         offset = route_data.index(reward, script_offset(route_data, 5))
         struct.pack_into("<H", route_data, offset + len(reward) - 2, 644)  # ITEM_PIXIE_PLATE
         route.write_bytes(route_data)
-        patch_daycare_training(directory / "2_265")
+        patch_daycare_training(directory / "2_265", Path("build/daycare_egg_pickup.bin").read_bytes())
     else:
         raise ValueError(f"Unknown Route 34 patch mode: {mode}")
 

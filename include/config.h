@@ -328,6 +328,10 @@
 #define GAME_CLOCK_GAME_SECONDS_PER_REAL_SECOND 48
 #define GAME_CLOCK_REAL_SECONDS_PER_GAME_DAY   1800
 
+// Daycare playtesting: award IV points and produce eligible eggs every three gameplay seconds.
+#define DAYCARE_FAST_TEST
+#define DAYCARE_FAST_TEST_SECONDS 3u
+
 // Champions-specific move configurations. Set to 0 to use Scarlet/Violet values.
 #define CHAMPIONS_POWER_CHANGES         1
 #define CHAMPIONS_TYPE_CHANGES          1
