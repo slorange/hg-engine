@@ -27,6 +27,7 @@ void ClientPokemonEncountAppear(void *bw, struct CLIENT_PARAM *cp);
 void ClientPokemonAppear(void *bw, struct CLIENT_PARAM *cp);
 int MessageParam_GetNickname(struct BattleSystem *bw, struct BattleStruct *sp, int para);
 void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITCH_MESSAGE_PARAM *smp, BattleMessage *mp);
+extern void LONG_CALL BattleBoxSpike_RecordSendOut(struct BattleSystem *battle, int client, int slot);
 void CT_EncountSendOutMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct ENCOUNT_SEND_OUT_MESSAGE_PARAM *esomp, BattleMessage *mp);
 // void BattleFormChange(int client, int form_no, void* bw, struct BattleStruct *sp, bool8 SwitchAbility);
 void TryRevertFormChange(struct BattleStruct *sp, void *bw, int client_no);
@@ -513,6 +514,7 @@ void BattleSystem_AdjustMessageForSide(struct BattleSystem *battleSystem, struct
  */
 void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITCH_MESSAGE_PARAM *smp, BattleMessage *mp)
 {
+    BattleBoxSpike_RecordSendOut(bw, cp->client_no, smp->sel_mons_no);
     if (cp->client_type & 1) {
         struct Party *party;
         u32 ability = 0;
@@ -588,6 +590,7 @@ void CT_SwitchInMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct SWITC
  */
 void CT_EncountSendOutMessageParamMake(void *bw, struct CLIENT_PARAM *cp, struct ENCOUNT_SEND_OUT_MESSAGE_PARAM *esomp, BattleMessage *mp)
 {
+    BattleBoxSpike_RecordSendOut(bw, cp->client_no, esomp->sel_mons_no[BATTLER_PLAYER]);
     u32 fight_type;
     int client1 = 0;
     int client2 = 0;
@@ -941,11 +944,31 @@ void BattleRecordItemsToRestoreAtStart(struct BattleSystem *bw UNUSED)
     }
 }
 
+extern struct PartyPokemon *LONG_CALL BattleBoxSpike_GetParkedMon(const struct Party *party, int slot);
+extern u16 LONG_CALL BattleBoxSpike_GetStartItem(const struct Party *party, int slot, u16 startItem);
+
+static void BattleEndReconcileHeldItem(struct BattleSystem *bw, struct PartyPokemon *pp, u16 startItem)
+{
+    if (pp == NULL || GetMonData(pp, MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
+        return;
+    }
+
+    u16 endItem = (u16)GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
+    if (startItem == endItem) {
+        return;
+    }
+
+    if (endItem != ITEM_NONE) {
+        BattleEndTryBagHeldLoot(bw, endItem);
+    }
+    BattleEndSetPartyHeldItem(pp, startItem);
+}
+
 static void BattleEndReconcilePlayerHeldItems(struct BattleSystem *bw)
 {
     int i;
     int count;
-    struct PartyPokemon *pp;
+    struct Party *party = BattleWorkPokePartyGet(bw, BATTLER_PLAYER);
 
     count = BattleWorkPokeCountGet(bw, 0);
     if (count > (int)NELEMS(newBS.itemsToRestore)) {
@@ -954,22 +977,11 @@ static void BattleEndReconcilePlayerHeldItems(struct BattleSystem *bw)
 
     for (i = 0; i < count; i++) {
         u16 startItem = newBS.itemsToRestore[i];
-        u16 endItem;
-
-        pp = BattleWorkPokemonParamGet(bw, 0, i);
-        if (pp == NULL || GetMonData(pp, MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
-            continue;
-        }
-
-        endItem = (u16)GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
-        if (startItem == endItem) {
-            continue;
-        }
-
-        if (endItem != ITEM_NONE) {
-            BattleEndTryBagHeldLoot(bw, endItem);
-        }
-        BattleEndSetPartyHeldItem(pp, startItem);
+        struct PartyPokemon *parked = BattleBoxSpike_GetParkedMon(party, i);
+        if (parked != NULL)
+            BattleEndReconcileHeldItem(bw, parked, startItem);
+        BattleEndReconcileHeldItem(bw, BattleWorkPokemonParamGet(bw, BATTLER_PLAYER, i),
+            BattleBoxSpike_GetStartItem(party, i, startItem));
     }
 
     for (i = 0; i < (int)NELEMS(newBS.itemsToRestore); i++) {

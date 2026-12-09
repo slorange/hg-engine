@@ -88,6 +88,7 @@ DaycareMail_GetMailPtr = 0x020292F4 | 1;
 Daycare_LearnLevelUpMoves = 0x0206BF60 | 1;
 BoxMonIsHoldingMail = 0x02070028 | 1;
 Party_AddMon = 0x02074524 | 1;
+Party_RemoveMon = 0x0207456C | 1;
 Heap_Free = 0x0201AB0C | 1;
 SetMonPersonality = 0x0207235C | 1;
 GetNatureFromPersonality = 0x0206FE2C |1;
@@ -166,6 +167,7 @@ FillWindowPixelBuffer = 0x0201D978 |1;
 ConvertNumToString = 0x0208C87C |1;
 StringPut = 0x0208C778 |1;
 CopyWindowToVram = 0x0201D578 |1;
+CopyWindowPixelsToVram = 0x0201D8A0 | 1;
 
 /*ItemUse*/
 SetUpItemScript = 0x02064A8C |1;
@@ -515,6 +517,20 @@ Summary_PrintCurrentOverMax = 0x0208C8C8 | 1;
 Summary_PrintStatStringAccountForStat = 0x0208C7F8 | 1;
 Summary_PrintStringGeneric = 0x0208C850 | 1;
 CopyBoxPokemonToPokemon = 0x02071780 | 1;
+CopyPokemonToPokemon = 0x0207188C | 1;
+BattleBoxSpike_NativeLaunch = 0x0203E3C4 | 1;
+BattleBoxSpike_NativePartyCopy = 0x020748B8 | 1;
+BattleBoxSpike_NativeMenuInput = 0x0221C14C | 1;
+BattleBoxSpike_NativeActionPage = 0x0221C924 | 1;
+BattleBoxSpike_NativeBattleBgTransfer = 0x0201EEB4 | 1;
+BattleBoxSpike_NativePartyPage = 0x0221C918 | 1;
+BattleBoxSpike_NativeValidateShift = 0x0221D91C | 1;
+BattleBoxSpike_NativeCycleMon = 0x0221D614 | 1;
+BattleBoxSpike_NativePrompt = 0x0221E340 | 1;
+BattleBoxSpike_RefreshMenuData = 0x0221D184 | 1;
+BattleBoxSpike_CreateMenuSprites = 0x022205E0 | 1;
+BattleBoxSpike_DestroyMenuSprites = 0x02220A50 | 1;
+BattleBoxSpike_MenuIsFading = 0x02003B44 | 1;
 
 GetExpByGrowthRateAndLevel = 0x0206FD30 | 1;
 

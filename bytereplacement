@@ -5,6 +5,9 @@
 # Restore the native Options launcher in base ROMs previously built with the portable PC prototype.
 arm9 0203D350 01 F0 68 FD
 
+# Restore the native battle picker launcher after the hold-L spike.
+0012 02248E9C 1A F0 1E FA
+
 # Bug-Catching Contest: 240 game minutes (4 hours), preserving the existing clock.
 # FieldSystem_UpdateBugContest: cmp r0, #20 -> cmp r0, #240.
 0001 021E7A7E F0 28

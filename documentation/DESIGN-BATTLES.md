@@ -15,7 +15,7 @@
 | [Battle-3. Gyms](#battle-3-gyms) | IMPLEMENTED |
 | [Battle-4. Experience](#battle-4-experience) | IMPLEMENTED |
 | [Battle-5. Generated trainer & Gym parties](#battle-5-generated-trainer--gym-parties) | IMPLEMENTED |
-| Dynamic battle rosters | Moved — [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters) |
+| [Battle-6. In-battle PC and six-slot rosters](#battle-6-in-battle-pc-and-six-slot-rosters) | IMPLEMENTED |
 
 ---
 
@@ -144,7 +144,7 @@ The same non-fainted party members receive that KO’s EVs, including Pokémon a
 
 Combined with level caps, increased EXP should naturally push players to raise more Pokémon instead of just a permanent six.
 
-Will change with the dynamic rosters of [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters)
+In battles with [PC access](#battle-6-in-battle-pc-and-six-slot-rosters), each EXP award uses the battle party at that moment. Smaller roster limits and EXP priority are deferred to [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters).
 
 ---
 
@@ -211,3 +211,19 @@ After building the moveset, give each generated Pokémon one item uniformly at r
 Leave player progression items, field utility items, evolution-only items, Berry Juice, EV and friendship berries, and Leppa, Jaboca, Rowap, Ganlon, Apicot, Custap, Micle, and Enigma Berries out of generated trainer sets.
 
 See [Future-7](DESIGN-FUTURE.md#future-7-trainer-party-improvements) for the next tuning pass.
+
+---
+
+# Battle-6. In-battle PC and six-slot rosters
+
+**Status: IMPLEMENTED**
+
+The field party supplies the usual lead. In supported single trainer and wild battles, **PC (X)** opens the box picker from the party screen during a voluntary switch or when the game asks for a replacement after a faint. Players can preview a boxed Pokémon's summary and moves, return to the box, or choose **Shift** to send it out.
+
+The player can send out up to six distinct Pokémon. Sending one out commits its slot for the rest of the battle, including after it faints. A boxed Pokémon uses an empty slot when one is available. With a full battle party, the game searches from the last slot upward for a field Pokémon that has yet to enter. The displaced Pokémon appears in the exact box slot the newcomer left and can be selected later. Pokémon already committed can be switched back in from the battle party.
+
+[Full-party EXP](#battle-4-experience) applies to eligible Pokémon in the battle party at the time of each award, including benched Pokémon. A benched Pokémon can earn EXP before it enters and still be eligible for displacement. A displaced Pokémon keeps gains earned before the swap and stops receiving new awards while it is in the box.
+
+After battle, the temporary swaps are undone. Each Pokémon returns to its original field-party or box position with any EXP, evolutions, and moves earned during the fight. In a wild battle, the field party's original capacity determines where a catch goes. The field party continues to determine overworld party order and the follower. See [Portable PC](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub) for overworld storage.
+
+See [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters) for battle-specific roster sizes, wipeout rules, and opponent benches.

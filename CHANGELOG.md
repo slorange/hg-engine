@@ -86,6 +86,7 @@ All Pokémon Centers have the following:
 
 ### Battles & QoL
 
+- **Battle PC** — Access PC from the party screen in battle to switch in a boxed Pokémon or replace one that fainted, keeping the limit of six Pokémon allowed to enter per battle.
 - **Badge-based player level cap** — party Pokémon stop gaining levels from EXP at **10 + 4×badges** ( **80** at 16 badges; **100** after becoming Champion). **Rare Candies** can still raise level above the current cap.
 - **Full-party EXP share** — every non-fainted party member receives the **full** EXP for each KO. Those same Pokémon also receive that KO’s **EVs**, including ones already at the level cap.
 - **Full heal after every battle** — HP, PP, and status restored for the party (wild and trainer).
