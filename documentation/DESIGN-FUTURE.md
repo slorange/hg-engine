@@ -202,56 +202,23 @@ Defer Power Herb, White Herb, Flame Orb, Toxic Orb, Black Sludge, Big Root, Ligh
 
 # Future-8. Dynamic battle rosters
 
-## Dynamic roster rules
+[Battle-6](DESIGN-BATTLES.md#battle-6-in-battle-pc-and-six-slot-rosters) covers the implemented six-slot player roster and PC access. The remaining work concerns battle-specific roster sizes, defeat rules, EXP, and opponent benches.
 
-**Each trainer's entire collection is their bench. The actual battle roster forms dynamically as Pokémon are revealed.**
+## Battle-specific roster sizes and defeat
 
-Suppose a battle is 4v4. The player does not choose four Pokémon before battle. They initially choose one send-out; the opponent does the same.
+Set the number of Pokémon each side can commit for a trainer battle, such as four per side in a 4v4. Reevaluate how roster slots are counted and how wipeouts end the battle at smaller limits. Decide whether an eligible boxed Pokémon should be offered when the last usable battle-party Pokémon faints and a roster slot is still available. The current game can end the battle in that situation, including after a solo party member faints.
 
-Whenever the player may send out or switch, they may select:
+Consider allowing each side to commit at most one Pokémon of a given species per battle.
 
-1. a Pokémon already committed to this battle; or
-2. an unused Pokémon from their entire collection.
+Extend battle PC access and roster tracking to Double Battles, including when both active Pokémon need replacements.
 
-The first time a unique Pokémon enters, it **permanently consumes one roster slot**. After the agreed number of unique Pokémon have entered, **the roster is locked**. Fainted Pokémon continue to occupy slots. The opponent follows the same rules.
+## EXP recipients with smaller rosters
 
-- Consider allowing each side to commit at most one Pokémon of a given species per battle. Once a species is committed, a second individual of that species would be ineligible for the rest of the battle.
+At each EXP award, cap the number of recipients at the roster size. Give priority to eligible Pokémon that have entered the battle, then fill remaining places from eligible field Pokémon that have yet to enter, in field-party order. Skip fainted or level-capped Pokémon and continue down the list until the places are filled or the list is exhausted.
 
-## EXP recipients
+## Opponent benches and counter-picking
 
-At each EXP award, up to as many Pokémon can gain EXP as there are roster slots per side. In a 4v4 battle, up to four of the player's Pokémon receive EXP.
-
-1. Give priority to Pokémon that have entered the battle so far, including any selected from storage.
-2. Fill any remaining EXP slots with eligible Pokémon that have yet to enter, starting at the top of the field party.
-
-Skip Pokémon that are fainted or already at the level cap and continue down the priority list until all EXP slots are filled or no eligible Pokémon remain. For example, if two Pokémon have entered a 4v4 and one is level-capped, the other participant and the first three eligible nonparticipants in field-party order receive EXP.
-
-## Counter-picking and information
-
-Dynamic counter-picking is intentional. Neither side initially knows the other's full collection. Revealing a counter spends a roster slot — **advantage and commitment**. NPC AI should eventually understand this rather than selecting independently.
-
-## Battle collection access
-
-During trainer battles, the player can select eligible Pokémon from the field party and boxes when choosing a lead, switching, or replacing a fainted Pokémon. Collection selection is also planned for wild battles. The selection rules and interface for wild battles are open.
-
-## Field party vs full collection
-
-The six field Pokémon determine the follower, overworld presentation, party order, and which nonparticipants are next in line for EXP.
-
-The entire collection is the trainer-battle bench. The [Portable PC](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub) provides overworld storage access.
-
-> **The player's collection is their team.**
-
-## Technical investigation
-
-- accessing boxed Pokémon from battle;
-- introducing a boxed Pokémon into an active battle;
-- tracking committed roster slots;
-- dynamically generated opponent collections;
-- opponent counter-picking AI;
-- wild-battle PC access;
-- battle UI;
-- overworld / trainer / wild battle access vs vanilla party assumptions.
+Give opponents a collection larger than their committed roster and have the AI choose when to commit a new Pokémon. Both sides begin with limited information about the other side's collection. Revealing a counter spends a roster slot.
 
 ---
 
@@ -357,6 +324,7 @@ Ideas that do not have their own `Future-*` section yet.
 - **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
 - **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
 - **New key items** - reusable Escape Rope, toggleable Repel
+- **More frequent Headbutt & Fishing encounters**
 
 ---
 
@@ -376,11 +344,11 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | **Presence** | How often a player feels it on a normal run. A **1** is a single side track; a **5** shows up every session. |
 | **Depends on** | What should exist first. |
 
-| Item | Score | Vision | Excitement | Difficulty | Uniqueness | Presence | Depends on |
+| Item | Score | Vision | Excitement | Difficulty | Uniqueness | Presence | Notes |
 | ---- | :---: | :----: | :--------: | :--------: | :--------: | :------: | ---------- |
-| [Future-8](#future-8-dynamic-battle-rosters) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | — |
+| [Future-8](#future-8-dynamic-battle-rosters) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | Partially implemented |
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
-| [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | — |
+| [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | Partially implemented |
 | [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |
 | [Future-1](#future-1-daycare-breeding--ev-training) Daycare, Breeding & EV Training | 4 | 2 | 3 | 2 | 2 | 1 | — |
 | [Future-4](#future-4-map-editing--world-connectivity-wishlist) Map connectivity | 2 | 4 | 2 | 4 | 1 | 3 | — |
