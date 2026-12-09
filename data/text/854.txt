@@ -11,3 +11,5 @@ And this TM is from me.
 You may now buy TM70 Flash\nfrom Poké Marts.
 You may now buy TM05 Headbutt\nfrom Poké Marts.
 Choose a TM as your reward!
+This cave is too dark to enter.
+{STRVAR_1 1, 0, 0} used Flash!

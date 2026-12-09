@@ -723,6 +723,7 @@ SCR_SEQ_DEPENDENCIES_DIR := armips/scr_seq
 SCR_SEQ_PATCH_ONLY := $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_t20_mom_script0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_falkner_gym_slot1.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_falkner_gym_slot2.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_falkner_gym_slot3.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_falkner_gym_slot4.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_falkner_gym_slot5.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_morty_gym_slot1.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_pryce_gym_slot1.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_pryce_gym_hm_ext.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_jasmine_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_clair_gym_slot13.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_brock_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_misty_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_surge_gym_slot23.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_janine_gym_slot1.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_blue_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_erika_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_sabrina_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_blaine_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_bugsy_gym_slot1.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_whitney_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_chuck_gym_slot0.s $(SCR_SEQ_DEPENDENCIES_DIR)/kanto_waters_landings.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_unown.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_plates.s $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_fossils.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_research_advice.s
+SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
 SCR_SEQ_DEPENDENCIES := $(filter-out $(SCR_SEQ_PATCH_ONLY),$(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.s))
 SCR_SEQ_NEW_BARK_PATCH_DEPS := scripts/build/patch_new_bark_intro.py tools/patch_scr_seq_t20_mom.py
 SCR_SEQ_VIOLET_GATE_PATCH := scripts/build/patch_violet_gate_recorder.py
@@ -743,7 +744,6 @@ $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 
 $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) armips/include/gym_pokemon_hint_menu.inc $(SCR_SEQ_NEW_BARK_PATCH_DEPS) $(SCR_SEQ_VIOLET_GATE_PATCH) armips/include/openworld_story_skip_flags.inc include/config.h scripts/build/patch_bug_contest_daily.py scripts/build/patch_route30_apricorn_box.py scripts/build/patch_route30_story.py tools/append_scr_seq_script.py scripts/build/patch_shard_traders.py scripts/build/patch_field_hm_badges.py scripts/build/patch_r32_outdoor_rod_guru.py scripts/build/patch_center_relearner.py scripts/build/patch_center_apricorn.py scripts/build/patch_center_abra.py scripts/build/patch_center_rest.py scripts/build/patch_center_researchers.py
 	$(PYTHON) tools/extract_scr_seq_vanilla.py $(SCR_SEQ_DIR)
-	$(PYTHON) scripts/build/patch_field_hm_badges.py $(SCR_SEQ_DIR)
 	$(PYTHON) scripts/build/patch_bug_contest_daily.py $(SCR_SEQ_DIR)
 	$(PYTHON) -m scripts.build.patch_route36_rock_smash $(SCR_SEQ_DIR)/2_243
 	$(PYTHON) -m scripts.build.patch_goldenrod_story $(SCR_SEQ_DIR)
@@ -753,6 +753,8 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) armips/include/gy
 	$(PYTHON) -m scripts.build.patch_violet_story $(SCR_SEQ_DIR)/2_857 $(SCR_SEQ_DIR)/2_630 $(SCR_SEQ_DIR)/2_018
 	$(PYTHON) -m scripts.build.patch_union_cave_plate header $(SCR_SEQ_DIR)/2_319
 	for file in $(SCR_SEQ_DEPENDENCIES); do $(ARMIPS) $$file; done
+	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
+	$(PYTHON) scripts/build/patch_field_hm_badges.py $(SCR_SEQ_DIR) --cave-flash $(BUILD)/cave_flash.bin
 	$(PYTHON) -m scripts.build.patch_ilex_kimono scripts $(SCR_SEQ_DIR)/2_092 $(BUILD)/ilex_kimono.bin $(BUILD)/ilex_headbutt.bin
 	$(PYTHON) tools/patch_scr_seq_r32_badge.py $(SCR_SEQ_DIR)/2_232
 	$(PYTHON) -m scripts.build.patch_route42_story scripts $(SCR_SEQ_DIR)

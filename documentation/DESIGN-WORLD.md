@@ -102,7 +102,7 @@ Field abilities unlock by **badges earned** (any Gym order): when badge count hi
 
 | Badges | Unlock | Notes |
 | ------ | ------ | ----- |
-| 1 | **Flash** | Dark Cave and Rock Tunnel: a message at the entrance until this unlock. Sold as a TM in the general shop. |
+| 1 | **Flash TM** | Sold in the general shop. Cave entry depends on whether a Pokémon knows Flash. |
 | 2 | **Cut** (HM01) |  |
 | 3 | **Rock Smash** (HM06) |  |
 | 4 | **Headbutt** | Sold as a TM in the general shop. |
@@ -120,6 +120,8 @@ Badge counts not in the table get Badge + TM only
 ## Flash and Headbutt
 
 TM05 has been changed from Roar to Headbutt. Badge **1** puts Flash in the general shop. Badge **4** puts Headbutt there. The Leader who crosses that count mentions the shop instead of handing over an HM.
+
+Walking into Dark Cave or Rock Tunnel requires a Pokémon that knows Flash. The game checks the party first, then the PC in box and slot order. If it finds a user, that Pokémon automatically uses Flash after entry and the cave stays lit between its floors or sections. Otherwise, the player sees “This cave is too dark to enter”. Entry has no badge or TM requirement.
 
 ---
 

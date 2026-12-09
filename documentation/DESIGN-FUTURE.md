@@ -212,6 +212,8 @@ Consider allowing each side to commit at most one Pokémon of a given species pe
 
 Extend battle PC access and roster tracking to Double Battles, including when both active Pokémon need replacements.
 
+Use the vanilla PC hand cursor and each box’s selected wallpaper artwork in the battle box picker.
+
 ## EXP recipients with smaller rosters
 
 At each EXP award, cap the number of recipients at the roster size. Give priority to eligible Pokémon that have entered the battle, then fill remaining places from eligible field Pokémon that have yet to enter, in field-party order. Skip fainted or level-capped Pokémon and continue down the list until the places are filled or the list is exhausted.

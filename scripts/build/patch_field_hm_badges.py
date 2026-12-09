@@ -18,6 +18,7 @@ MOVE_CHECKS = (
     (2540, 250), (2627, 250),  # Whirlpool
     (2701, 29), (2769, 29),  # Headbutt
 )
+SHARED_FIELD_MOVE_SLOTS = 19
 NICKNAME_CHECKS = (189, 742, 1410, 1985, 2111, 2482, 2639, 2785)
 # (Native animation offsets, follower action, continuation). Strength has
 # no follower opcode in this block. Headbutt's alternate path falls through.
@@ -79,15 +80,38 @@ def patch_member(data: bytes, verify: bool = False) -> bytes:
     return bytes(result)
 
 
+def append_cave_flash(data: bytes, script: bytes) -> bytes:
+    table_end = 4 * SHARED_FIELD_MOVE_SLOTS
+    if struct.unpack_from("<H", data, table_end)[0] != 0xFD13:
+        raise ValueError("expected cave Flash at shared field-move slot 19")
+
+    # Several entries point into other scripts. Insert only a table entry
+    # so their targets and all relative jumps in the bodies stay intact.
+    offsets = struct.unpack_from(f"<{SHARED_FIELD_MOVE_SLOTS}i", data)
+    table = struct.pack(f"<{SHARED_FIELD_MOVE_SLOTS}i", *(offset + 4 for offset in offsets))
+    flash_offset = len(data) - table_end
+    return table + struct.pack("<i", flash_offset) + data[table_end:] + script
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--cave-flash", type=Path)
     args = parser.parse_args()
     path = args.directory / "2_146"
-    patched = patch_member(path.read_bytes(), args.verify)
+    data = path.read_bytes()
+    table_end = 4 * SHARED_FIELD_MOVE_SLOTS
+    if args.verify and struct.unpack_from("<H", data, table_end + 4)[0] == 0xFD13:
+        flash_start = table_end + 4 + struct.unpack_from("<i", data, table_end)[0]
+        offsets = struct.unpack_from(f"<{SHARED_FIELD_MOVE_SLOTS}i", data)
+        table = struct.pack(f"<{SHARED_FIELD_MOVE_SLOTS}i", *(offset - 4 for offset in offsets))
+        data = table + data[table_end + 4:flash_start]
+    patched = patch_member(data, args.verify)
     patch_member(patched, verify=True)
     if not args.verify:
+        if args.cave_flash:
+            patched = append_cave_flash(patched, args.cave_flash.read_bytes())
         path.write_bytes(patched)
     print("Direct field move scripts verified")
 

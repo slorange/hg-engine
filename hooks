@@ -35,6 +35,18 @@ arm9 CenterHub_LoadMap 02052F94 3
 0001 GetTraversalMoveUser 021F3100 3
 0001 CollectionMoveTerrainCheck 021E7534 bl
 0001 TryCollectionWaterfall 021F252E bl
+# Walking and directional warps in the field controller.
+0001 CaveFlash_Entrance 021E73EC bl
+0001 CaveFlash_Entrance 021E783C bl
+0001 CaveFlash_Panel 021E7856 bl
+0001 CaveFlash_Transition 021E71F8 bl
+0001 CaveFlash_Transition 021E723E bl
+0001 CaveFlash_Transition 021E72AC bl
+0001 CaveFlash_Transition 021E740E bl
+0001 CaveFlash_Transition 021E77D6 bl
+0001 CaveFlash_Transition 021E7812 bl
+0001 CaveFlash_Transition 021E787A bl
+arm9 CaveFlash_MapWeather 020530B2 bl
 #mega
 0012 LoadMegaOam 0226715C 1
 0012 MegaButtonCheck 02267F04 2

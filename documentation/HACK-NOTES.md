@@ -574,7 +574,7 @@ Surge Gym interior keeps the trash-can puzzle (no cut trees there).
 
 **Status (Nov 2026):** all **16** Leaders playtested — badge, level-cap line, HM or mart mention, TM choice, and rematch. **Morty**’s pre–Burned Tower elder line is still blank ([KB-8](TODO.md#known-bugs)). Whitney’s first win still cries and withholds the badge; the reward block runs on the talk after the chase.
 
-**Design:** [World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves), [Battle-3](DESIGN-BATTLES.md#first-defeat-rewards) — after badge fanfare, grant field ability by **`count_badges`** (any-order Gyms), then TM. **Flash / Headbutt not implemented yet** (badge rows 1 and 4 grant badge + TM only). Headbutt battle teach needs a **custom TM** (not in vanilla); see [World-3 § Headbutt & Flash](DESIGN-WORLD.md#headbutt--flash--battle-teaching-vanilla-vs-target).
+**Design:** [World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves), [Battle-3](DESIGN-BATTLES.md#first-defeat-rewards) — after the badge fanfare, choose the field reward by **`count_badges`** (any-order Gyms), then award the Gym TM. Badge counts **1** and **4** announce shop availability for Flash and Headbutt respectively. Cave entry checks for a Pokémon that knows Flash.
 
 | What | Where |
 |------|--------|
@@ -607,7 +607,7 @@ Surge Gym interior keeps the trash-can puzzle (no cut trees there).
 
 **Text bank indexing:** `msgenc` treats every line as a message index, including blank lines. Vanilla dumps of `558.txt` / `614.txt` have a blank line between each string — leader scripts must use indices **0, 2, 4, 6, 8** for pre / post / badge / TM / already-beaten. **`622.txt` compacted (0–4).** `606.txt` keeps two placeholder lines at 3–4 so TM = 5 and already-beaten = 6 (Steelix trade strings stay at 7+). **`631.txt` (Blackthorn Gym)** is compact (one string per line, **14** messages) — Clair leader uses **3** pre, **4** post-win, **7** TM flavor; TM intro is **`854` index 9** via `non_npc_msg_extern` (same as Morty). **Before editing any gym text bank, decode indices** (`tools/msgenc -d … build/text/7_NNN`) — off-by-one in `631` shows post-win “Take it.” before battle or bag-full text after TM.
 
-**HM rows (badges earned → reward):** 2 Cut, 3 Rock Smash, 5 Fly, 6 Surf, 7 Strength, 10 Whirlpool, 13 Waterfall, 16 Rock Climb. **1** / **4**: bank **854** lines — Flash / Headbutt TMs **in Poké Marts** (messaging only until mart tables ship). Other counts without an HM row: badge + TM only.
+**HM rows (badges earned → reward):** 2 Cut, 3 Rock Smash, 5 Fly, 6 Surf, 7 Strength, 10 Whirlpool, 13 Waterfall, 16 Rock Climb. Counts **1** and **4** use bank **854** to announce **TM70 Flash** and **TM05 Headbutt** in Poké Marts. The badge-count inventory lives in `src/field/mart.c`. Other counts without an HM row award the badge and Gym TM.
 
 **Flow:** win dialogue → `GiveBadge` → receipt → `SEQ_ME_BADGE` → shared level-cap line → **`count_badges`** → HM line (if row) + `SEQ_ME_WAZA` + silent `giveitem` → shared TM intro + fanfare + TM + Leader flavor text.
 
@@ -670,7 +670,13 @@ Flash and Headbutt have **no** `TestBadgeFlag` call in vanilla field-move checks
 
 **Test:** new save with `OPENWORLD_TESTING_GRANTS` → Mom HM02 → teach Fly → party menu Fly without Storm Badge; Goldenrod dept mart still gates shelves by badge count; Gym-granted HM (e.g. Cut as 2nd badge) usable without owning that Leader’s vanilla badge flag.
 
-**Direct field moves from storage:** Cut, Rock Smash, Strength, Rock Climb, Surf, Waterfall, Whirlpool, and Headbutt use command **208**, subcommands **31–33**, to find the first non-Egg Pokémon that knows the move, buffer its nickname, and play the shared show-Pokémon effect where applicable. The search checks the party first, then the PC in box and slot order. The learned move and the action's normal terrain and state requirements determine eligibility. Fly and Flash use a field-party Pokémon through the Pokémon menu.
+**Direct field moves from storage:** Cut, Rock Smash, Strength, Rock Climb, Surf, Waterfall, Whirlpool, and Headbutt use command **208**, subcommands **31–33**, to find the first non-Egg Pokémon that knows the move, buffer its nickname, and play the shared show-Pokémon effect where applicable. The search checks the party first, then the PC in box and slot order. The learned move and the action's normal terrain and state requirements determine eligibility. Fly uses a field-party Pokémon through the Pokémon menu.
+
+**Automatic Flash:** The outdoor warps from Routes 31, 45, and 46 into Dark Cave and both Route 10 entrances into Rock Tunnel start shared field-move script **10019** (member **146**, slot **19**). It uses the same collection lookup and nickname buffer. Command **208/34** enters at the original destination anchor, then the script applies the native Flash weather effect. Map setup carries that lighting between sections of the same cave.
+
+`armips/scr_seq/scr_seq_cave_flash.s` uses message bank **854**, indexes **13–14**. Every entrance is approached from the south. On denial, the script moves the player south one tile and moves an active follower north at the same time if it occupies that tile.
+
+`scripts/build/patch_field_hm_badges.py` adds slot **19** by shifting the existing entry offsets together and preserving the shared script body. Several entries point into other scripts, so rebuilding the member as a list of separate script bodies breaks those shared entry points. After a build, run `python scripts/build/patch_field_hm_badges.py build/a012 --verify` to check the direct field-move patches.
 
 **Traversal hooks:** The native traversal tasks in overlay **1** share a performer resolver at **0x021F3100**. It supplies a temporary copy of a boxed Pokémon for the duration of the serialized field task. Shore Surf checks the collection at **0x021E7534** during the A-button interaction. Waterfall checks at **0x021F252E**, after the movement handler confirms direction, Surf state, and waterfall terrain.
 
@@ -678,7 +684,7 @@ Flash and Headbutt have **no** `TestBadgeFlag` call in vanilla field-move checks
 
 **Playtest status:** The user confirmed **Cut, Headbutt, and Surf** in DeSmuME before the lag fix. Retest overworld movement in the rebuilt ROM and test **Waterfall, Whirlpool, Rock Smash, Rock Climb, and Strength** with a boxed-only move user. Include both Waterfall directions, prompt cancellation, and a check that having the HM in the Bag is insufficient when no Pokémon knows the move. Verify the packed script inputs with `python3 scripts/build/patch_field_hm_badges.py build/a012 --verify`.
 
-**Out of scope (for now):** `FLAG_GOT_HM02`, Flash dungeon scripts, and changes to Surf terrain restrictions ([Future-14 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection)).
+**Out of scope (for now):** `FLAG_GOT_HM02` and changes to Surf terrain restrictions ([Future-14 § Field HMs from the full collection](DESIGN-FUTURE.md#field-hms-from-the-full-collection)).
 
 ### Fly map — Kanto destinations
 

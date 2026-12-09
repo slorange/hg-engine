@@ -8,7 +8,6 @@ Behavior inherited from HG-Engine.
 
 - **Fast text** — dialogue prints nearly instantly, regardless of the text-speed setting.
 - **60 FPS battles** — battles run at 60 frames per second. The overworld keeps the usual speed.
-- **No overworld poison** — a poisoned Pokémon does not lose HP while walking.
 - **PC boxes** — **30** boxes instead of 18.
 - **Repel prompt** — when a Repel runs out, the game offers another: Max Repel, then Super Repel, then Repel.
 - **Friendship evolutions** — need **160** friendship instead of 220.
@@ -24,7 +23,7 @@ Behavior inherited from HG-Engine.
 
 ### New game & starting experience
 
-- **Shortened Professor Oak intro** dialogue.
+- Shortened Professor Oak intro dialogue.
 - **Starting city** — choose from **18 cities** at the start of the game.
 - **Starter selection** — choose three starters, **one per type**, from Gen 1–4 at the start of the game.
 - After starter selection, the player receives — Running Shoes, Pokédex, S.S. Ticket, Magnet Train Pass, Bicycle, Berry Pots, 5 of each basic berry, 5 Poké Balls, Pokégear.
@@ -86,6 +85,7 @@ All Pokémon Centers have the following:
 
 ### Battles & QoL
 
+- **Portable PC** — Tap **PC (X)** or press **X** on the overworld Pokémon screen to open Pokémon Storage.
 - **Battle PC** — Access PC from the party screen in battle to switch in a boxed Pokémon or replace one that fainted, keeping the limit of six Pokémon allowed to enter per battle.
 - **Badge-based player level cap** — party Pokémon stop gaining levels from EXP at **10 + 4×badges** ( **80** at 16 badges; **100** after becoming Champion). **Rare Candies** can still raise level above the current cap.
 - **Full-party EXP share** — every non-fainted party member receives the **full** EXP for each KO. Those same Pokémon also receive that KO’s **EVs**, including ones already at the level cap.
@@ -127,6 +127,5 @@ All Pokémon Centers have the following:
 - **Broader story skip** — Azalea/Mahogany Rocket skipped.
 
 ### Misc.
-- **Portable PC** — Tap **PC (X)** or press **X** on the overworld Pokémon screen to open Pokémon Storage.
 - **Unown quest** — The 28 Unown forms are scattered across Johto and Kanto. Each new form you catch permanently boosts every Unown’s stats and increases Hidden Power’s base power for all Pokémon. Unown has a new ability and moveset.
 - Arceus Plates can be used to change a Pokemon's Hidden Power type, and the plates have been buffed as held items from 20% type boost to 35%.

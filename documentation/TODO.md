@@ -15,6 +15,7 @@ Currently, none :-)
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Battle PC** - Thoroughly playtest single trainer and wild battles with full and partial parties. Cover repeated swaps, fainted replacements, the six-Pokémon limit, captures, and wipeouts. Verify that Pokémon return to their original party or box slots with the correct EXP, evolutions, moves, and held items.
 - **Gym ecology hints above the catch cap** - Choose a wild hint whose lowest ordinary encounter level exceeds the current catch cap. Verify that the Leader gives the correct minimum badge count. After reaching that count, request the same hint on a rematch and verify that the badge warning is gone.
 - **Power Plant / Machine Part** - Verify that the Power Plant is in the expected state when the Magnet Train is available without the quest.
 - **Ruins of Alph and roaming Unown** - On a fresh run, solve all four picture puzzles and verify each records completion. Check that neither roamer appears before the fourth puzzle and that it unlocks both. Find level 45 `!` in Johto and `?` in Kanto. Verify fleeing, HP and status persistence, the catch cap, and that a knocked-out roamer returns after the next League clear while a caught one stays gone.
@@ -25,7 +26,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ## World ([DESIGN-WORLD.md](DESIGN-WORLD.md))
 
-- **Dark Cave & Rock Tunnel (Flash)** - Entrance message until Flash (1 badge).
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
 - **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Earth, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
@@ -63,6 +63,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Safari Zone**
 - **Swarms**
 - **Rival Kanto Encounter locations**
+- **New Apricorn tree locations**
 
 ---
 

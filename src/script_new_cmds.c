@@ -41,6 +41,7 @@
 #define SCRIPT_NEW_CMD_FIND_FIELD_MOVE_USER         31
 #define SCRIPT_NEW_CMD_BUFFER_FIELD_MOVE_USER       32
 #define SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION    33
+#define SCRIPT_NEW_CMD_CAVE_FLASH_WARP              34
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -52,6 +53,7 @@ extern void *LONG_CALL CutAnimation_Start(FieldSystem *, int, struct PartyPokemo
 extern BOOL LONG_CALL CutAnimation_Wait(SCRIPTCONTEXT *);
 extern void LONG_CALL AbraTravel_SetNative(SCRIPTCONTEXT *, ScrCmdFunc);
 extern void LONG_CALL StartWaterfallInteraction(FieldSystem *, int);
+extern void LONG_CALL FieldWarp_Script(void *task, int map, int warp, int x, int z, int direction);
 
 // The native script compares the result with 6 for "no move user".
 // Values starting at 7 encode a box and slot, never a party index.
@@ -394,6 +396,10 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
     case SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION:
         return PlayFieldMoveAnimation(ctx, VarGet(ctx->fsys, arg0));
+    case SCRIPT_NEW_CMD_CAVE_FLASH_WARP:
+        FieldWarp_Script(ctx->taskman, VarGet(ctx->fsys, 0x8000),
+                         VarGet(ctx->fsys, 0x8001), 0, 0, VarGet(ctx->fsys, 0x8002));
+        return TRUE;
     case SCRIPT_NEW_CMD_RESEARCH_PROGRESS:
         ReadResearchProgress(ctx->fsys->savedata);
         break;
