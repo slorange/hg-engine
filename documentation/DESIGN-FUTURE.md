@@ -24,56 +24,55 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 
 # Future-1. Daycare, Breeding & EV Training
 
-Egg production, IV improvement, and EV training progress by in-game days.
+Egg production, IV training, and EV training progress during gameplay.
 
 ## Daycare
 
 ### Breeding
 
-- Remove all incense requirements. Pokémon always produce their baby forms where applicable.
-- Retain vanilla breeding compatibility and Everstone Nature inheritance.
+- Preserve vanilla breeding eligibility and classify each pair as compatible or incompatible. All compatible pairs produce eggs at the same rate regardless of species or original Trainer.
+- Randomize egg production, averaging one egg every six minutes of gameplay (five per in-game day).
+- Store up to five uncollected eggs. Production pauses while storage is full.
+- Uncollected eggs stay in storage when the player swaps or withdraws either parent. Each egg remains available until the player accepts or declines it.
+- Remove incense requirements. Pokémon always produce their baby forms where applicable.
+- Preserve Everstone Nature inheritance.
 - Calculate each offspring IV independently using `max(random(0, 31), floor((parentA_IV + parentB_IV) / 2))`.
 
 ### IV training
 
-- Replace passive EXP gain with IV improvement.
-- Each training interval increases a random IV by 1, capped at 31.
-- Charge per successful IV increase upon withdrawal.
-
-### Open decisions
-
-- Egg production frequency.
-- IV improvement frequency and price.
-- Whether selecting an already-maxed IV wastes the training attempt.
+- Replace passive EXP gain with IV training.
+- Each Pokémon gains 12 IV points per in-game day, one point at a time. Each point goes to a randomly selected stat below 31. The same stat can be selected multiple times.
+- Charge ₽300 per IV point gained, payable upon withdrawal.
+- Training and billing stop for each Pokémon when all six IVs reach 31.
+- The player receives a Pokégear call when training brings all Pokémon currently deposited to perfect IVs.
 
 ## EV Boot Camp
 
-Repurpose the former Kanto Daycare into an EV training facility inspired by Gen VIII Poké Jobs.
+Convert the Kanto Daycare into an EV training facility.
 
 - Accept up to five Pokémon simultaneously.
 - Select one of the six stats for all enrolled Pokémon to train.
-- Each Pokémon gains 36 EVs per day, reaching 252 in seven days from zero.
+- Each Pokémon gains 72 EVs in the selected stat per in-game day.
+- Charge ₽50 per EV gained, payable upon withdrawal.
+- Pokémon remain enrolled until withdrawn.
 - Respect the 252 per-stat and 510 total EV caps.
-- When the total cap is reached, remove EVs from random other non-zero stats to accommodate gains in the selected stat.
-- Charge upon withdrawal based on the daily rate × Pokémon count × training days.
-
-### Open decisions
-
-- Daily training price.
-- Fixed-duration or open-ended enrollment.
-- Whether days after reaching the selected stat’s cap are billable.
+- Automatically remove EVs from randomly selected other stats with EVs when needed to make room for gains in the selected stat.
+- Training and billing stop for each Pokémon when its selected stat reaches 252 EVs.
+- The player receives a Pokégear call when training brings all Pokémon currently enrolled to 252 EVs in the selected stat.
 
 ## EV removal
 
 - Existing EV-reducing berries adjust individual stats.
-- An NPC in the shared Pokémon Center resets all EVs on a selected Pokémon.
-- Boot camp training redistributes EVs automatically.
-
-The EV reset service price is open.
+- Pokémon Center NPCs offer free full EV resets for a selected Pokémon.
+- EV Boot Camp redistributes EVs automatically.
 
 ## Time progression
 
-Determine whether advancing in-game days through the resting system counts toward breeding and training.
+- Breeding and training follow the existing in-game clock, which runs at one in-game day per 30 minutes of gameplay.
+- IV and EV points accrue throughout gameplay as training time accumulates, without waiting for a day rollover.
+- Sleeping and time spent offline do not advance breeding, IV training, or EV training.
+- Pokégear notifications are limited to the Daycare IV training and EV Boot Camp completion calls. Each service calls once per training cycle.
+- If a Pokémon already meets the training goal at enrollment, the facility worker tells the player immediately in person. Enrollment itself never triggers a completion call.
 
 ---
 

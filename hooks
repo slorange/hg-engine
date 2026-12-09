@@ -363,6 +363,13 @@ arm9 GF_Snd_LoadSeq 02004764 1
 arm9 GF_Snd_LoadSeqEx 02004784 2
 
 arm9 StoreFieldSysPtr 0203E028 1
+arm9 DaycareTraining_FieldMovementAllowed 0203E13C 1
+arm9 DaycareTraining_CountBreedingStep 02029324 2
+arm9 DaycareTraining_CurrentLevel 0206C0A0 3
+arm9 Save_Daycare_MoveMonToParty 0206BFC4 3
+arm9 DaycareTraining_BufferGrowth 0206C110 2
+arm9 DaycareTraining_BufferCost 0206C14C 2
+arm9 DaycareTraining_DisableEggCall 0209316C 1
 
 arm9 GetItemFieldUseFunc 02064980 2
 
@@ -465,9 +472,6 @@ arm9 CanUseItemOnMonInParty_hook 020902BC 5
 
 0012 ImplementLevelCap_hook 02245A28 3
 arm9 Pokemon_TryLevelUp 02070DB4 1
-# r1 carries steps / DaycareMon*, so use the unused fourth argument register.
-arm9 GetDaycareUpdatedLevel 0206C0A0 3
-arm9 Save_Daycare_MoveMonToParty 0206BFC4 3
 #ifndef UNCAP_CANDIES_FROM_LEVEL_CAP
 arm9 CapRareCandies 0208FEEA 1
 #endif

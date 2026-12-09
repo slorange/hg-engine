@@ -66,6 +66,16 @@ static u32 GameClock_PhaseSecFromRealTime(const struct RTCTime *real)
     return tod % (u32)GAME_CLOCK_REAL_SECONDS_PER_GAME_DAY;
 }
 
+BOOL GameClock_GetUnadjustedPhase(u32 *phase)
+{
+    struct GFRtcWork *work = GAME_CLOCK_RTC_WORK;
+    if (!work->getDateTimeSuccess) {
+        return FALSE;
+    }
+    *phase = GameClock_PhaseSecFromRealTime(&work->time);
+    return TRUE;
+}
+
 static void GameClock_PhaseToTimeOfDay(u32 phaseSec, struct RTCTime *time)
 {
     u32 gameSecInDay;

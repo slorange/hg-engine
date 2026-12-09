@@ -593,7 +593,8 @@ typedef struct FollowMon {
 } FollowMon;
 
 typedef struct FieldSystem {
-    /*  0x0 */ u8 unk0[0x8];
+    /*  0x0 */ struct FieldProcessManager *processManager;
+    /*  0x4 */ void *fieldMapWork;
     /*  0x8 */ void *bg_config;
     /*  0xc */ void *savedata; // SAVEDATA* savedata;
     /* 0x10 */ void *taskman; // TaskManager* taskman;
@@ -607,7 +608,9 @@ typedef struct FieldSystem {
     /* 0x40 */ FIELD_PLAYER_AVATAR *playerAvatar;
     /* 0x44 */ u8 unk44[0x8];
     /* 0x4C */ void *fog_data;
-    /* 0x50 */ u8 unk50[0x5C];
+    /* 0x50 */ u8 unk50[0x1C];
+    /* 0x6C */ BOOL runningFieldMap;
+    /* 0x70 */ u8 unk70[0x3C];
     /* 0xAC */ u32 unkAC;
     /* 0xB0 */ u8 unkB0[0x4];
     /* 0xB4 */ s64 unkB4;
@@ -734,7 +737,7 @@ typedef struct DaycareMail {
     u8 padding_5E[2];
 } DaycareMail;
 
-typedef struct DaycareMon {
+typedef struct __attribute__((packed, aligned(4))) DaycareMon {
     struct BoxPokemon mon;
     DaycareMail mail;
     u32 steps;

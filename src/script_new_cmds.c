@@ -2,6 +2,7 @@
 #include "../include/apricorn_craft.h"
 #include "../include/apricorn_tree.h"
 #include "../include/abra_travel.h"
+#include "../include/daycare_training.h"
 #include "../include/game_clock.h"
 #include "../include/constants/file.h"
 #include "../include/constants/item.h"
@@ -42,6 +43,7 @@
 #define SCRIPT_NEW_CMD_BUFFER_FIELD_MOVE_USER       32
 #define SCRIPT_NEW_CMD_PLAY_FIELD_MOVE_ANIMATION    33
 #define SCRIPT_NEW_CMD_CAVE_FLASH_WARP              34
+#define SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE      35
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -382,6 +384,15 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE: {
+        Daycare *daycare = Save_Daycare_Get(ctx->fsys->savedata);
+        struct BoxPokemon *mon = &daycare->mons[1].mon;
+        if (GetBoxMonData(mon, MON_DATA_SPECIES, NULL) == SPECIES_NONE) {
+            mon = &daycare->mons[0].mon;
+        }
+        SetScriptVar(0x8002, DaycareTraining_IsPerfect(mon) ? 51 : arg0);
+        break;
+    }
     case SCRIPT_NEW_CMD_FIND_FIELD_MOVE_USER:
         // The move index takes the final byte of the replaced CheckMoveInParty.
         SetScriptVar(0x800C, FindCollectionMoveUser(ctx->fsys->savedata,
