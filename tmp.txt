@@ -1,0 +1,67 @@
+<Day Care Lady>
+
+<No pokemon intro>
+Welcome to the Pokémon Day Care! We can raise your Pokémon and improve their IVs. Would you like us to look after a Pokémon?
+
+<1 Pokemon intro>
+We're looking after your [POKÉMON]. We have room for one more Pokémon. What would you like to do?
+Leave another Pokémon
+Take back [POKÉMON]
+Cancel
+
+<2 pokemon intro>
+We're looking after your [POKÉMON1] and [POKÉMON2]. Would you like to take one of them back?
+
+<depositing a mon>
+We'll take good care of your [POKÉMON]!
+My goodness! Your [POKÉMON] already has perfect IVs! We will still look after it, but there's nothing more we can do to improve its IVs.
+Would you like us to look after one more?
+Wonderful! Now your [OTHER_POKÉMON] will have some company.
+
+<withdrawing>
+Your [POKÉMON] has gained [COUNT] IVs since you left it with us. That will be ₽[PRICE], please. <also note on the price, let's add ₽300 to the total in all cases, so it's never free.
+Your [POKÉMON] looks happy to see you again.
+Would you also like to take back your [OTHER_POKÉMON]?
+<backing out>
+Very well. We'll continue looking after your Pokémon.
+
+<Insufficient funds>
+Oh, dear. It seems you don't have quite enough money.
+Don't worry. We'll keep looking after your Pokémon until you return.
+
+<last line if they aren't watching any mons>
+Come back and visit us whenever you like!
+
+<Phone call>
+Hello, [PLAYER]? It's the Day-Care Lady! Your Pokémon have been doing wonderfully. They've all reached their full potential and now have perfect IVs! Come by whenever you're ready to take them home!
+
+<Day Care Man>
+
+<no pokemon deposited>
+Speak to my wife if you'd like us to look after a Pokémon for you.
+
+<One Pokémon deposited>
+Your [POKÉMON] seems to be enjoying itself. Perhaps it would like a little company?
+<Compatible pair>
+Your [POKÉMON1] and [POKÉMON2] seem to get along very well!
+<Incompatible pair>
+Your [POKÉMON1] and [POKÉMON2] don't seem to get along.
+
+<Eggs available>
+We were looking after your Pokémon, and we found an Egg! We don't know how it got there!
+We were looking after your Pokémon, and we found X Eggs! We don't know where they keep coming from!
+
+What would you like to do with the Egg(s)?
+Take it
+Leave it with us
+
+<Receiving an egg>
+Here you go! Take good care of it/them!
+<Leaving an egg permanently>
+Very well. We'll find a good home for it/them.
+
+<Party + PC full>
+You don't have room for the Egg(s). Come back when you've made some room.
+
+
+

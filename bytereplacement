@@ -5,6 +5,13 @@
 # Restore the native Options launcher in base ROMs previously built with the portable PC prototype.
 arm9 0203D350 01 F0 68 FD
 
+# Restore the original Boxes calls from builds that used the earlier Daycare picker hooks.
+0014 021EDAB2 02 F0 B1 FC
+0014 021EDE0C 02 F0 62 FB
+0014 021EDBB6 04 F0 5B FB
+0014 021EDB3E 09 F0 A5 F9
+0014 021E5976 05 F0 09 FB
+
 # Restore the native battle picker launcher after the hold-L spike.
 0012 02248E9C 1A F0 1E FA
 

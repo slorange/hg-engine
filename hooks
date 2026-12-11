@@ -3,6 +3,7 @@
 
 arm9 PortablePC_PrintPartyPrompt 0207DAC4 3
 arm9 PortablePC_HandlePartyInput 0207909C bl
+0014 DaycarePC_PrintBoxPrompt 021F68B8 bl
 
 # Future 8 spike: open the boxed candidate from the native battle Pokémon menu.
 arm9 BattleBoxSpike_Launch 0205068A bl

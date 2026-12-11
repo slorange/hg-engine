@@ -45,6 +45,7 @@
 #define SCRIPT_NEW_CMD_CAVE_FLASH_WARP              34
 #define SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE      35
 #define SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP           36
+#define SCRIPT_NEW_CMD_DAYCARE_PC                   37
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -385,6 +386,8 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_DAYCARE_PC:
+        return DaycarePC_HandleScript(ctx, arg0);
 #ifdef ALLOW_SAVE_CHANGES
     case SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP: {
         void *save = ctx->fsys->savedata;

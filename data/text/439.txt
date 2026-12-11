@@ -56,3 +56,5 @@ I sent the Eggs to your PC.
 Are you sure you want to decline\nthe oldest Egg?
 There’s no room for all the Eggs in\nyour party or your PC Boxes.
 Your {STRVAR_1 0, 0, 0} was sent to the PC.
+Leave {STRVAR_1 0, 0, 0} here for IV training?
+That Pokémon couldn’t be deposited.

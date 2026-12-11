@@ -78,6 +78,69 @@ def patch_daycare_training(path: Path, pickup: bytes) -> None:
     data.extend(struct.pack("<2H", 47, 0x800A))
     data.extend(receipt[3:])
     data.extend(jump(len(data), source + len(receipt)))
+
+    def call(target: int) -> bytes:
+        return struct.pack("<Hi", 26, target - len(data) - 6)
+
+    def run_daycare_pc(action: int) -> bytes:
+        return struct.pack("<HBH", 208, 37, action)
+
+    def compare(var: int, value: int) -> bytes:
+        return struct.pack("<3H", 17, var, value)
+
+    # Open the picker even when the party alone cannot supply a deposit.
+    party_guard = bytes.fromhex("64 01 0c 80 11 00 0c 80 01 00 1c 00 01 5a 01 00 00 66 01 0c 80 11 00 0c 80 02 00 1c 00 01 6d 01 00 00")
+    if data[0x290:0x2B2] != party_guard:
+        raise ValueError(f"{path}: unexpected deposit party checks")
+    data[0x290:0x296] = jump(0x290, 0x2B2)
+
+    launch = bytes.fromhex("27 02 0c 80 28 02 00 80 0c 80")
+    if data[0x2CB:0x2D5] != launch:
+        raise ValueError(f"{path}: unexpected deposit picker commands")
+    data[0x2CB:0x2D1] = jump(0x2CB, len(data))
+    data.extend(run_daycare_pc(0))
+    data.extend(launch[4:])
+    data.extend(jump(len(data), 0x2D5))
+
+    if data[0x2F4:0x2FA] != compare(0x8000, 255):
+        raise ValueError(f"{path}: unexpected deposit result comparison")
+    data[0x2F4:0x2FA] = jump(0x2F4, len(data))
+    data.extend(compare(0x8000, 254))
+    boxed = len(data)
+    data.extend(bytes(7))
+    data.extend(compare(0x8000, 255))
+    data.extend(jump_if_equal(len(data), 0x3C6))
+    # Keep the two original safety checks for a party deposit.
+    for command, value, message_handler in ((356, 1, 0x3FB), (358, 2, 0x41F)):
+        data.extend(struct.pack("<2H", command, 0x800C))
+        data.extend(compare(0x800C, value))
+        next_check = len(data) + 7 + 6 + 6
+        data.extend(struct.pack("<HBi", 28, 5, next_check - len(data) - 7))
+        data.extend(call(0x38B))
+        data.extend(jump(len(data), message_handler))
+    data.extend(jump(len(data), 0x301))
+
+    # Restore the field before showing the selected Pokémon's confirmation.
+    # The existing deposit receipt handles the nickname and perfect-IV notice.
+    data[boxed:boxed + 7] = jump_if_equal(boxed, len(data))
+    data.extend(call(0x38B))
+    data.extend(run_daycare_pc(1))
+    data.extend(struct.pack("<HB", 45, 58))
+    data.extend(struct.pack("<3H", 746, 748, 0x800C))  # Open the standard touchscreen yes/no prompt.
+    data.extend(compare(0x800C, 0))
+    select = len(data)
+    data.extend(bytes(7))
+    data.extend(run_daycare_pc(3))
+    data.extend(struct.pack("<H", 747))  # TouchscreenMenuShow
+    data.extend(jump(len(data), 0x3CE))
+    data[select:select + 7] = jump_if_equal(select, len(data))
+    data.extend(run_daycare_pc(2))
+    data.extend(compare(0x8001, 0))
+    failure = len(data)
+    data.extend(bytes(7))
+    data.extend(jump(len(data), 0x344))
+    data[failure:failure + 7] = jump_if_equal(failure, len(data))
+    data.extend(struct.pack("<HHB5H", 747, 45, 59, 50, 53, 114, 97, 2))
     path.write_bytes(data)
 
 
