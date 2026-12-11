@@ -46,6 +46,7 @@
 #define SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE      35
 #define SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP           36
 #define SCRIPT_NEW_CMD_DAYCARE_PC                   37
+#define SCRIPT_NEW_CMD_DAYCARE_NAMES                38
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -391,11 +392,27 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 #ifdef ALLOW_SAVE_CHANGES
     case SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP: {
         void *save = ctx->fsys->savedata;
-        SetScriptVar(0x800C, arg0 == 0 ? DaycareBreeding_GetPendingEggCount(save)
-                                     : DaycareBreeding_CollectAll(save));
+        if (arg0 == 2) {
+            DaycareBreeding_DeclineAll(save);
+            SetScriptVar(0x800C, 0);
+        } else {
+            u16 result = arg0 == 0 ? DaycareBreeding_GetPendingEggCount(save) : DaycareBreeding_CollectAll(save);
+            SetScriptVar(0x800C, result);
+        }
         break;
     }
 #endif
+    case SCRIPT_NEW_CMD_DAYCARE_NAMES: {
+        Daycare *daycare = Save_Daycare_Get(ctx->fsys->savedata);
+        MessageFormat **format = GetEvScriptWorkMemberAdrs(ctx->fsys, SCRIPTENV_MSGFMT);
+        for (int i = 0; i < 2; i++) {
+            struct BoxPokemon *mon = &daycare->mons[i].mon;
+            if (GetBoxMonData(mon, MON_DATA_SPECIES, NULL) != SPECIES_NONE) {
+                BufferBoxMonNickname(*format, arg0++, mon);
+            }
+        }
+        break;
+    }
     case SCRIPT_NEW_CMD_DAYCARE_DEPOSIT_MESSAGE: {
         Daycare *daycare = Save_Daycare_Get(ctx->fsys->savedata);
         struct BoxPokemon *mon = &daycare->mons[1].mon;

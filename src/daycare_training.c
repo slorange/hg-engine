@@ -167,9 +167,11 @@ u8 DaycareTraining_BufferGrowth(DaycareMon *entry, MessageFormat *format)
 
 u16 DaycareTraining_BufferCost(DaycareMon *entry, MessageFormat *format)
 {
-    u32 cost = IV_TRAINING_PRICE * (TrainingProgress(entry) & 0xFF);
+    u32 gained = TrainingProgress(entry) & 0xFF;
+    u32 cost = IV_TRAINING_PRICE * (1 + gained);
     BufferBoxMonNickname(format, 0, &entry->mon);
     DaycareTraining_BufferNumber(format, 1, cost, 5, 0, TRUE);
+    DaycareTraining_BufferNumber(format, 2, gained, 3, 0, TRUE);
     return cost;
 }
 

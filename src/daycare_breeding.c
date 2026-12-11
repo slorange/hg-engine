@@ -134,6 +134,15 @@ static void PopEgg(struct DaycareEggQueue *queue)
     queue->count--;
 }
 
+void DaycareBreeding_DeclineAll(void *save)
+{
+    struct DaycareEggQueue *queue = EggQueue(save);
+    while (EggCount(queue) != 0) {
+        PopEgg(queue);
+    }
+    Save_Daycare_Get(save)->egg_pid = 0;
+}
+
 BOOL DaycareBreeding_ScrCmdState(SCRIPTCONTEXT *ctx)
 {
     u16 *result = ScriptGetVarPointer(ctx);

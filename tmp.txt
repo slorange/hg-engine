@@ -52,8 +52,8 @@ We were looking after your Pokémon, and we found an Egg! We don't know how it g
 We were looking after your Pokémon, and we found X Eggs! We don't know where they keep coming from!
 
 What would you like to do with the Egg(s)?
-Take it
-Leave it with us
+Take it/them
+Leave it/them with us
 
 <Receiving an egg>
 Here you go! Take good care of it/them!

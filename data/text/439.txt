@@ -1,60 +1,77 @@
-I’m the Day-Care Man.\rIf you’d like us to train your Pokémon’s\nIVs, have a word with my wife.
+Speak to my wife if you’d like us\nto look after a Pokémon for you.
 There’s an Egg waiting for you.\nWould you like to take it? {YESNO 0}
-Ah, it’s you! Good to see you.\nYour {STRVAR_1 0, 0, 0}’s doing just fine.
+Your {STRVAR_1 0, 0, 0} seems to be enjoying\nitself. Perhaps it would like a\nlittle company?
 All right. I’ll take care of this Egg.
 You have no room for it right now...\nCome back when you’ve made room.
 {STRVAR_1 3, 0, 0} received the Egg from\nthe Day-Care Man.
 You take good care of it.
                                                                                 
                               
-Ah, it’s you!\nGood to see you!\rYour {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\nare doing just fine.\r
+Your {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\nseem to be doing well.
 Are you sure? Once you decline,\nthis Egg won’t be available.\rWould you like to take it? {YESNO 0}
 Take good care of it!\rThat is, I don’t think we’ll ever find\nanother...\rNo, no, I’m sure we’ll find another one.\nI’m definitely sure of it!\r
 Well all right then, I’ll take it.\nThank you.\rThat is, I don’t think we’ll ever find\nanother...\rNo, no, I’m sure we’ll find another one.\nI’m definitely sure of it!\r
 {STRVAR_1 3, 0, 0}...\nIf we are looking after your Pokémon\fand notice one is holding an Egg, would\fyou like me to contact you by\fphone? Would that be all right? {YESNO 0}
 {STRVAR_1 3, 0, 0}...\nIf we are looking after your Pokémon\fand notice one is holding an Egg, would\fyou like me to contact you by\fphone? Would that be all right? {YESNO 0}
-Come by anytime you’d like us to\ntrain your Pokémon.
-I see. Well, that’s fine.\rAny Pokémon you’d like to have raised\nyou can leave in my wife’s care.
-These two Pokémon can produce Eggs.
+Come back and visit us whenever\nyou like!
+Speak to my wife if you’d like us\nto look after a Pokémon for you.
+Your {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\nseem to get along very well!
 The two seem to get along.
 The two don’t seem to like each\nother much.
-These two Pokémon can’t produce Eggs.
-I’m the Day-Care Lady.\nWe train IVs for $300 a point.\rWould you like to leave a Pokémon\nwith us? {YESNO 0}
+Your {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\ndon’t seem to get along.
+Welcome to the Pokémon Day Care!\rWe can raise your Pokémon and\nimprove their IVs.\rWould you like us to look after\na Pokémon? {YESNO 0}
 Which Pokémon should we train?\r
-We’ll train {STRVAR_1 0, 0, 0}’s IVs.\nYou can come back anytime.\r
-We have room for two Pokémon.\nWould you like to leave another? {YESNO 0}
+We’ll take good care of your\n{STRVAR_1 0, 0, 0}!\r
+Would you like us to look after\none more? {YESNO 0}
 Ah, there you are!\nMy husband was looking for you.
-Oh, fine, then.\nCome again.
-You don’t have enough money...
-Do you want to take back the other\none, too? {YESNO 0}
-Very good.\nCome again.
+Come back and visit us whenever\nyou like!
+Oh, dear. It seems you don’t have\nquite enough money.\rDon’t worry. We’ll keep looking after\nyour Pokémon until you return.
+Would you also like to take back\nyour {STRVAR_1 0, 0, 0}? {YESNO 0}
+Very well. We’ll continue looking\nafter your Pokémon.
 Ah, it’s you! Good to see you.\nNow, about your Pokémon...\r
 {STRVAR_1 0, 0, 0} gained {STRVAR_1 51, 1, 0} IV points.\r
 I couldn’t return your Pokémon.\rMake room in your party or PC.\rPokémon holding Mail need room\nin your party.
-If you want your {STRVAR_1 0, 0, 0} back,\nit will cost ${STRVAR_1 53, 1, 0}. {YESNO 0}
-Excellent!\nHere’s your Pokémon.\r
+Your {STRVAR_1 0, 0, 0} has gained\n{STRVAR_1 51, 2, 0} IVs since you left it with us.\rThat will be ${STRVAR_1 53, 1, 0}, please. {YESNO 0}
+Your {STRVAR_1 0, 0, 0} looks happy to\nsee you again.
 {STRVAR_1 3, 1, 0} took {STRVAR_1 0, 0, 0} back\nfrom the Day-Care Lady.\r
 Oh? But you only have one\nPokémon with you.\rYou can’t go off without a Pokémon.\nCome back another time.
 Do you want your Pokémon back? {YESNO 0}
 If you leave me that Pokémon,\nwhat are you gonna battle with?\rCome back another time.
 Huh? Now, now.\rIf you leave that Pokémon with\nme, you’ll be left with just one.\rYou will be better off if you catch\nsome more, if I do say so myself.
 Now, now.\nThat is merely an Egg!
-We’ll train {STRVAR_1 0, 0, 0}’s IVs.\nYou can come back anytime.
+Wonderful! Now your {STRVAR_1 0, 1, 0}\nwill have some company.
      
        
       
       
      
-These two Pokémon can produce Eggs.\r
+Your {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\nseem to get along very well!
 The two seem to get along.\r
 The two don’t seem to like each\nother much.\r
-These two Pokémon can’t produce Eggs.\r
-{STRVAR_1 0, 0, 0} already has perfect IVs.\nWe can still look after it.\r
-Would you like to take all the\nEggs we’re holding for you?
-Here you go. Take good care of them!
+Your {STRVAR_1 0, 0, 0} and {STRVAR_1 0, 1, 0}\ndon’t seem to get along.
+My goodness! Your {STRVAR_1 0, 0, 0}\nalready has perfect IVs!\rWe will still look after it, but\nthere’s nothing more we can do\nto improve its IVs.
+We were looking after your Pokémon,\nand we found an Egg!\rWe don’t know how it got there!
+Here you go! Take good care of them!
 I sent the Eggs to your PC.
 Are you sure you want to decline\nthe oldest Egg?
-There’s no room for all the Eggs in\nyour party or your PC Boxes.
-Your {STRVAR_1 0, 0, 0} was sent to the PC.
+You don’t have room for the Eggs.\rCome back when you’ve made some room.
+Your {STRVAR_1 0, 0, 0} looks happy to\nsee you again.\rI sent it to your PC.
 Leave {STRVAR_1 0, 0, 0} here for IV training?
 That Pokémon couldn’t be deposited.
+We were looking after your Pokémon,\nand we found {STRVAR_1 51, 0, 0} Eggs!\rWe don’t know where they keep\ncoming from!
+What would you like to do\nwith the Egg?
+What would you like to do\nwith the Eggs?
+Take it
+Take them
+Leave it with us
+Leave them with us
+Here you go! Take good care of it!
+Very well. We’ll find a good home\nfor it.
+Very well. We’ll find a good home\nfor them.
+You don’t have room for the Egg.\rCome back when you’ve made some room.
+We’re looking after your {STRVAR_1 0, 0, 0}.\rWe have room for one more Pokémon.\nWhat would you like to do?
+We’re looking after your {STRVAR_1 0, 0, 0}\nand {STRVAR_1 0, 1, 0}.\rWould you like to take one of them\nback? {YESNO 0}
+Leave another Pokémon
+Take back {STRVAR_1 0, 0, 0}
+Cancel
+I sent the Egg to your PC.

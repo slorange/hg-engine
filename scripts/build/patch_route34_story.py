@@ -28,6 +28,8 @@ def patch_daycare_training(path: Path, pickup: bytes) -> None:
         target = len(data)
         data[source:source + len(cry)] = jump(source, target)
         data.extend(struct.pack("<2H", 146, 6))  # Register the Day-Care Man.
+        if normal_message == 41:
+            data.extend(struct.pack("<HBH", 208, 38, 1))  # Buffer the first deposit in slot 1.
         data.extend(cry)
         data.extend(struct.pack("<HBH2H", 208, 35, normal_message, 47, 0x8002))
         data.extend(jump(len(data), source + len(deposit_message)))
@@ -141,6 +143,68 @@ def patch_daycare_training(path: Path, pickup: bytes) -> None:
     data.extend(jump(len(data), 0x344))
     data[failure:failure + 7] = jump_if_equal(failure, len(data))
     data.extend(struct.pack("<HHB5H", 747, 45, 59, 50, 53, 114, 97, 2))
+
+    def redirect(source: int, expected: str) -> None:
+        if data[source:source + 6] != bytes.fromhex(expected):
+            raise ValueError(f"{path}: unexpected Day Care dialogue at {source:#x}")
+        data[source:source + 6] = jump(source, len(data))
+
+    def message(index: int) -> bytes:
+        return struct.pack("<HB", 45, index)
+
+    def names(slot: int = 0) -> bytes:
+        return struct.pack("<HBH", 208, 38, slot)
+
+    # The pair's compatibility line already includes both nicknames.
+    redirect(0x160, "2d 00 09 83 01 0c")
+    data.extend(struct.pack("<2H", 387, 0x800C))
+    data.extend(jump(len(data), 0x167))
+
+    # One deposit gets a three-choice menu, including the Pokémon's nickname.
+    redirect(0x455, "2d 00 1e 29 00 00")
+    data.extend(names())
+    data.extend(message(71))
+    data.extend(struct.pack("<HH4BH", 746, 750, 1, 1, 0, 1, 0x800C))
+    for choice, label in enumerate((73, 74, 75)):
+        data.extend(struct.pack("<4H", 751, label, 255, choice))
+    data.extend(struct.pack("<H", 752))
+    data.extend(compare(0x800C, 0))
+    data.extend(jump_if_equal(len(data), 0x290))
+    data.extend(compare(0x800C, 1))
+    data.extend(jump_if_equal(len(data), 0x498))
+    data.extend(struct.pack("<H", 747))
+    data.extend(jump(len(data), 0x3CE))
+
+    # With two deposits, ask whether to open the existing withdrawal picker.
+    redirect(0x620, "2d 00 1e 29 00 00")
+    data.extend(names())
+    data.extend(message(72))
+    data.extend(struct.pack("<3H", 746, 748, 0x800C))
+    data.extend(compare(0x800C, 0))
+    data.extend(jump_if_equal(len(data), 0x498))
+    data.extend(struct.pack("<H", 747))
+    data.extend(jump(len(data), 0x3CE))
+
+    # The quote already includes IV growth. Skip the duplicate receipt and
+    # buffer the remaining Pokémon's nickname before offering to withdraw it.
+    redirect(0x59D, "be 00 01 2d 00 23")
+    data.extend(jump(len(data), 0x5A3))
+    redirect(0x5BE, "2d 00 1c ea 02 ec")
+    data.extend(names())
+    data.extend(message(28))
+    data.extend(struct.pack("<3H", 746, 748, 0x800C))
+    data.extend(jump(len(data), 0x5C7))
+
+    redirect(0x3CE, "2d 00 1d 32 00 35")
+    data.extend(struct.pack("<2H", 313, 0x800C))
+    data.extend(compare(0x800C, 0))
+    no_deposits = len(data)
+    data.extend(bytes(7))
+    data.extend(message(29))
+    data.extend(struct.pack("<5H", 50, 53, 114, 97, 2))
+    data[no_deposits:no_deposits + 7] = jump_if_equal(no_deposits, len(data))
+    data.extend(message(26))
+    data.extend(struct.pack("<5H", 50, 53, 114, 97, 2))
     path.write_bytes(data)
 
 

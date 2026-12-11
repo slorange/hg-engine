@@ -33,7 +33,7 @@ Egg production, IV training, and EV training progress during gameplay.
 - Preserve vanilla breeding eligibility and classify each pair as compatible or incompatible. All compatible pairs produce eggs at the same rate regardless of species or original Trainer.
 - Randomize egg production, averaging one egg every six minutes of gameplay (five per in-game day).
 - Store up to five uncollected eggs. Production pauses while storage is full.
-- Uncollected eggs stay in storage when the player swaps or withdraws either parent. Each egg remains available until the player accepts or declines it.
+- Uncollected eggs stay in storage when the player swaps or withdraws either parent. The player can take the whole batch or permanently leave it with the Day Care Man to rehome.
 - Remove incense requirements. Pokémon always produce their baby forms where applicable.
 - Preserve Everstone Nature inheritance.
 - Calculate each offspring IV independently using `max(random(0, 31), floor((parentA_IV + parentB_IV) / 2))`.
@@ -42,7 +42,7 @@ Egg production, IV training, and EV training progress during gameplay.
 
 - Replace passive EXP gain with IV training.
 - Each Pokémon gains 12 IV points per in-game day, one point at a time. Each point goes to a randomly selected stat below 31. The same stat can be selected multiple times.
-- Charge ₽300 per IV point gained, payable upon withdrawal.
+- Charge a ₽300 base fee plus ₽300 per IV point gained, payable upon withdrawal.
 - Training and billing stop for each Pokémon when all six IVs reach 31.
 - The player receives a Pokégear call when training brings all Pokémon currently deposited to perfect IVs.
 
