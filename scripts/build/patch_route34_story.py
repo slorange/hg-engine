@@ -253,6 +253,12 @@ def main() -> None:
         struct.pack_into("<H", route_data, offset + len(reward) - 2, 644)  # ITEM_PIXIE_PLATE
         route.write_bytes(route_data)
         patch_daycare_training(directory / "2_265", Path("build/daycare_egg_pickup.bin").read_bytes())
+        camp = directory / "2_183"
+        original = camp.read_bytes()
+        if original[:10] != bytes.fromhex("06 00 00 00 56 00 00 00 13 fd") or bytes.fromhex("29 00 04 80 e0 00") not in original:
+            raise ValueError(f"{camp}: expected the Route 5 Cleanse Tag house")
+        # Both existing NPC script IDs point to the same camp interaction.
+        camp.write_bytes(struct.pack("<IIH", 6, 2, 0xFD13) + Path("build/ev_camp.bin").read_bytes())
     else:
         raise ValueError(f"Unknown Route 34 patch mode: {mode}")
 

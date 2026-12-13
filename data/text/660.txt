@@ -1,0 +1,9 @@
+Training Camp
+Hello! This is the Pokémon Training Camp.
+Hello! This is the Pokémon Training Camp.
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in HP!\rCome pick them up whenever\nyou’re ready!
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in Attack!\rCome pick them up whenever\nyou’re ready!
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in Defense!\rCome pick them up whenever\nyou’re ready!
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in Sp. Atk!\rCome pick them up whenever\nyou’re ready!
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in Sp. Def!\rCome pick them up whenever\nyou’re ready!
+Hello, {STRVAR_1 3, 0, 0}! This is the\nPokémon Training Camp.\rAll your Pokémon have reached\n252 EVs in Speed!\rCome pick them up whenever\nyou’re ready!

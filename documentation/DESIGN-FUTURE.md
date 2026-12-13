@@ -36,6 +36,7 @@ Egg production, IV training, and EV training progress during gameplay.
 - Uncollected eggs stay in storage when the player swaps or withdraws either parent. The player can take the whole batch or permanently leave it with the Day Care Man to rehome.
 - Remove incense requirements. Pokémon always produce their baby forms where applicable.
 - Preserve Everstone Nature inheritance.
+- Reduce Egg cycle from 256 steps to 64 steps. 
 - Calculate each offspring IV independently using `max(random(0, 31), floor((parentA_IV + parentB_IV) / 2))`.
 
 ### IV training
@@ -48,7 +49,7 @@ Egg production, IV training, and EV training progress during gameplay.
 
 ## EV Boot Camp
 
-Convert the Kanto Daycare into an EV training facility.
+Open the Pokémon Training Camp in the former Day Care house on Route 5.
 
 - Accept up to five Pokémon simultaneously.
 - Select one of the six stats for all enrolled Pokémon to train.
@@ -56,7 +57,7 @@ Convert the Kanto Daycare into an EV training facility.
 - Charge ₽50 per EV gained, payable upon withdrawal.
 - Pokémon remain enrolled until withdrawn.
 - Respect the 252 per-stat and 510 total EV caps.
-- Automatically remove EVs from randomly selected other stats with EVs when needed to make room for gains in the selected stat.
+- Automatically remove EVs from randomly selected other stats with EVs when needed to make room. Protect the highest off-target stat. Ties protect the first stat in the training program menu.
 - Training and billing stop for each Pokémon when its selected stat reaches 252 EVs.
 - The player receives a Pokégear call when training brings all Pokémon currently enrolled to 252 EVs in the selected stat.
 

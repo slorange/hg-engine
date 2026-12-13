@@ -47,6 +47,7 @@
 #define SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP           36
 #define SCRIPT_NEW_CMD_DAYCARE_PC                   37
 #define SCRIPT_NEW_CMD_DAYCARE_NAMES                38
+#define SCRIPT_NEW_CMD_EV_CAMP                      39
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -390,6 +391,8 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     case SCRIPT_NEW_CMD_DAYCARE_PC:
         return DaycarePC_HandleScript(ctx, arg0);
 #ifdef ALLOW_SAVE_CHANGES
+    case SCRIPT_NEW_CMD_EV_CAMP:
+        return EVCamp_RunCommand(ctx, arg0);
     case SCRIPT_NEW_CMD_DAYCARE_EGG_PICKUP: {
         void *save = ctx->fsys->savedata;
         if (arg0 == 2) {

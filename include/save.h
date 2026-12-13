@@ -24,6 +24,22 @@ struct DaycareEggQueue {
     struct BoxPokemon eggs[DAYCARE_EGG_CAPACITY];
 };
 
+#define EV_CAMP_CAPACITY 5
+
+struct __attribute__((packed, aligned(4))) EVCampEntry {
+    struct BoxPokemon mon;
+    u16 gained;
+    u8 seconds;
+    u8 occupied;
+};
+
+struct EVCampSave {
+    struct EVCampEntry entries[EV_CAMP_CAPACITY];
+    u8 stat;
+    u8 completionPending;
+    u8 completionStat;
+};
+
 typedef enum GymmickType {
     GYMMICK_NONE,
     GYMMICK_ECRUTEAK,
@@ -143,6 +159,7 @@ struct SAVE_MISC_DATA {
     struct EcologyWorldSave ecologyWorldSave;
 #endif
     struct DaycareEggQueue daycareEggQueue;
+    struct EVCampSave evCamp;
 
 #endif
 };

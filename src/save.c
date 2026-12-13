@@ -45,6 +45,7 @@ void LONG_CALL Sav2_Misc_init_new_fields(struct SAVE_MISC_DATA *saveMiscData)
     InitStoredMons(saveMiscData);
 #ifdef ALLOW_SAVE_CHANGES
     memset(&saveMiscData->daycareEggQueue, 0, sizeof(saveMiscData->daycareEggQueue));
+    memset(&saveMiscData->evCamp, 0, sizeof(saveMiscData->evCamp));
 #endif
     memset(saveMiscData->unownRoamerBattle, 0, sizeof(saveMiscData->unownRoamerBattle));
     saveMiscData->unownRoamerLastMap = 0;
@@ -142,6 +143,46 @@ void LONG_CALL HexDumpMemory(u8 *start, u32 size)
 #ifdef ALLOW_SAVE_CHANGES
 #ifdef EXPAND_PC_BOXES
 
+enum {
+    PRE_CAMP_GENERAL_SIZE = 0x107A0,
+    PRE_CAMP_PC_OFFSET = 0x10800,
+    PRE_CAMP_PC_SIZE = 0x1E4FC,
+    SAVE_MISC_ARRAY = 9,
+};
+
+_Static_assert(sizeof(struct EVCampSave) == 0x2C0, "Camp roster save footprint");
+
+static BOOL IsCampSaveLayout(const SaveData *save)
+{
+    return save->saveSlotSpecs[0].size == PRE_CAMP_GENERAL_SIZE + sizeof(struct EVCampSave)
+        && save->saveSlotSpecs[1].offset == 0x10B00
+        && save->saveSlotSpecs[1].size == PRE_CAMP_PC_SIZE;
+}
+
+static void SetPreCampSlotSpecs(SaveData *save)
+{
+    save->saveSlotSpecs[0].size = PRE_CAMP_GENERAL_SIZE;
+    save->saveSlotSpecs[0].numPages = 0x11;
+    save->saveSlotSpecs[1].firstPage = 0x11;
+    save->saveSlotSpecs[1].offset = PRE_CAMP_PC_OFFSET;
+}
+
+static int GetSaveStatusWithCampFallback(SaveData *save)
+{
+    int status = Save_GetSaveFilesStatus(save);
+    if ((status == LOAD_STATUS_IS_GOOD || status == LOAD_STATUS_SLOT_FAIL) || !IsCampSaveLayout(save))
+        return status;
+
+    struct SaveSlotSpec current[2] = {save->saveSlotSpecs[0], save->saveSlotSpecs[1]};
+    SetPreCampSlotSpecs(save);
+    int legacyStatus = Save_GetSaveFilesStatus(save);
+    save->saveSlotSpecs[0] = current[0];
+    save->saveSlotSpecs[1] = current[1];
+    if (legacyStatus == LOAD_STATUS_IS_GOOD || legacyStatus == LOAD_STATUS_SLOT_FAIL)
+        return legacyStatus;
+    return status;
+}
+
 SaveData *SaveData_New(void)
 {
     SaveData *ret;
@@ -162,12 +203,16 @@ SaveData *SaveData_New(void)
     SaveData_InitSubstructs(ret->arrayHeaders);
     SaveData_InitSlotSpecs(ret->saveSlotSpecs, ret->arrayHeaders);
 
-    status = Save_GetSaveFilesStatus(ret);
+    status = GetSaveStatusWithCampFallback(ret);
     ret->statusFlags = 0;
     switch (status) {
     case LOAD_STATUS_IS_GOOD:
     case LOAD_STATUS_SLOT_FAIL:
-        Save_LoadDynamicRegion(ret);
+        if (!Save_LoadDynamicRegion(ret)) {
+            ret->statusFlags |= 2;
+            Save_InitDynamicRegion(ret);
+            break;
+        }
         ret->saveFileExists = TRUE;
         ret->isNewGame = FALSE;
         if (status == LOAD_STATUS_SLOT_FAIL) {
@@ -365,31 +410,59 @@ void Save_RecordWhichLatestGoodSector(SaveData *saveData, struct SaveSlotCheck *
 
 // instead of writing Save_GetFilesStatus to here, can just write offset of sectorCleanFlag to 020279E8 (0x23308)
 
+static BOOL LoadAndValidateMainBlocks(SaveData *saveData)
+{
+    for (int i = 0; i < 2; i++) {
+        if (!FlashLoadSaveDataFromChunk(saveData->lastGoodSector, &saveData->saveSlotSpecs[i], saveData->dynamic_region)
+            || !ValidateSaveSectorFooter(saveData, saveData->dynamic_region, i)) {
+            return FALSE;
+        }
+    }
+    return TRUE;
+}
+
+static void MoveSaveRangeUp(u8 *region, u32 oldOffset, u32 newOffset, u32 bytes)
+{
+    // Both blocks and the inserted save structure are word-aligned.
+    volatile u32 *destination = (u32 *)(region + newOffset + bytes);
+    const u32 *source = (const u32 *)(region + oldOffset + bytes);
+    for (u32 words = bytes / sizeof(u32); words != 0; words--)
+        *--destination = *--source;
+}
+
+static BOOL LoadPreCampSave(SaveData *saveData)
+{
+    if (!IsCampSaveLayout(saveData))
+        return FALSE;
+
+    struct SaveSlotSpec current[2] = {saveData->saveSlotSpecs[0], saveData->saveSlotSpecs[1]};
+    SetPreCampSlotSpecs(saveData);
+    BOOL loaded = LoadAndValidateMainBlocks(saveData);
+    saveData->saveSlotSpecs[0] = current[0];
+    saveData->saveSlotSpecs[1] = current[1];
+    if (!loaded)
+        return FALSE;
+
+    u8 *region = saveData->dynamic_region;
+    u32 camp = saveData->arrayHeaders[SAVE_MISC_ARRAY].offset + __builtin_offsetof(struct SAVE_MISC_DATA, evCamp);
+    MoveSaveRangeUp(region, PRE_CAMP_PC_OFFSET, current[1].offset, current[1].size);
+    MoveSaveRangeUp(region, camp, camp + sizeof(struct EVCampSave), PRE_CAMP_GENERAL_SIZE - camp);
+    memset(region + camp, 0, sizeof(struct EVCampSave));
+    // Both banks still have their PC data at the old flash offset.
+    saveData->sectorCleanFlag[0] = 1;
+    saveData->sectorCleanFlag[1] = 1;
+    return TRUE;
+}
+
 BOOL Save_LoadDynamicRegion(SaveData *saveData)
 {
-    int i;
-    u8 *data;
-    u32 pc_offs;
-    u32 pc_size;
-
-    // struct SaveSlotSpec *specs = saveData->saveSlotSpecs;
-
-    for (i = 0; i < 2; i++) {
-        data = saveData->dynamic_region;
-        if (!FlashLoadSaveDataFromChunk(saveData->lastGoodSector, &saveData->saveSlotSpecs[i], saveData->dynamic_region)) {
-            return FALSE;
-        }
-        if (!ValidateSaveSectorFooter(saveData, saveData->dynamic_region, i)) {
-            return FALSE;
-        }
-    }
-    for (i = 0; i < SAVE_BLOCK_NUM; i++) {
+    if (!LoadAndValidateMainBlocks(saveData) && !LoadPreCampSave(saveData))
+        return FALSE;
+    for (int i = 0; i < SAVE_BLOCK_NUM; i++) {
         saveData->arrayHeaders[i].crc = GF_CalcCRC16(SaveArray_Get(saveData, i), saveData->arrayHeaders[i].size);
     }
-    pc_offs = saveData->saveSlotSpecs[1].offset;
-    // pc_size = PCStorage_GetSizeOfBox() * PCStorage_GetNumBoxes();
-    pc_size = 0x1000 * NUM_PC_BOXES;
-    saveData->pcStorageLastCRC = GF_CalcCRC16(data + pc_offs, pc_size);
+    saveData->pcStorageLastCRC = GF_CalcCRC16(saveData->dynamic_region + saveData->saveSlotSpecs[1].offset,
+        0x1000 * NUM_PC_BOXES);
     sub_020310A0(saveData);
     sub_0202C6FC(saveData);
     return TRUE;

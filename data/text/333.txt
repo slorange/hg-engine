@@ -1,0 +1,34 @@
+Welcome to the Pokémon Training Camp!\rWe train Pokémon to increase their\nEVs in a stat of your choice.
+Would you like to enroll some\nPokémon?
+We’re currently training {STRVAR_1 51, 2, 0} of your\nPokémon in {STRVAR_1 0, 1, 0}.
+Enroll Pokémon
+Withdraw Pokémon
+Cancel
+Which Pokémon would you like\nto enroll?
+Which stat would you like your\nPokémon to train in?
+HP
+Attack
+Defense
+Sp. Atk
+Sp. Def
+Speed
+We’ll get your {STRVAR_1 0, 0, 0} started\non its {STRVAR_1 0, 1, 0} training right away!
+Would you like to enroll another\nPokémon?
+We’re at full capacity!\rYou’ll need to withdraw a Pokémon\nbefore enrolling another.
+Your {STRVAR_1 0, 0, 0} already has the\nmaximum number of EVs in {STRVAR_1 0, 1, 0}!\rIt won’t benefit from this training\nprogram.
+Your {STRVAR_1 0, 0, 0} has gained {STRVAR_1 51, 2, 0} EVs\nin {STRVAR_1 0, 1, 0}.\rThat will be ${STRVAR_1 53, 3, 0}, please.
+Your {STRVAR_1 0, 0, 0} has gained {STRVAR_1 51, 2, 0} EVs\nin {STRVAR_1 0, 1, 0}.\rIt can’t go any higher!\rThat will be ${STRVAR_1 53, 3, 0}, please.
+There you go! Put that training\nto good use!
+Would you like to withdraw another\nPokémon?
+You don’t have enough money to\ncover the training fee.\rWe’ll look after your Pokémon\nuntil you return.
+Very well. We’ll continue looking\nafter your Pokémon.
+Your party and PC can’t take this\nPokémon right now.
+That Pokémon can’t be enrolled.\rYou need a Pokémon that can battle\nin your party.
+Cancel
+Which Pokémon would you like\nto withdraw?
+{STRVAR_1 0, 3, 0}
+{STRVAR_1 0, 4, 0}
+{STRVAR_1 0, 5, 0}
+{STRVAR_1 0, 6, 0}
+{STRVAR_1 0, 7, 0}
+Please take your Pokémon’s Mail\nbefore enrolling it.

@@ -102,7 +102,8 @@ BOOL DaycareTraining_FieldMovementAllowed(FieldSystem *field)
     // The field loop still runs while a child application (such as battle) is open.
     BOOL active = field->runningFieldMap || field->processManager->child != NULL;
     // Keep the quote and the outstanding fee in sync during worker scripts.
-    if (taskRunning && field->location != NULL && field->location->mapId == MAP_R34R0101) {
+    if (taskRunning && field->location != NULL &&
+        (field->location->mapId == MAP_R34R0101 || field->location->mapId == MAP_R05R0401)) {
         active = FALSE;
     }
 
@@ -114,6 +115,7 @@ BOOL DaycareTraining_FieldMovementAllowed(FieldSystem *field)
             BOOL gainedSecond = TrainOneSecond(&daycare->mons[1]);
 #ifdef ALLOW_SAVE_CHANGES
             DaycareBreeding_Tick(field->savedata, daycare);
+            EVCamp_Tick(field);
 #endif
             if (gainedFirst || gainedSecond) {
                 BOOL complete = TRUE;

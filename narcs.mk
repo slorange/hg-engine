@@ -725,6 +725,7 @@ SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_unown.s $(SCR_S
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_research_advice.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
+SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_ev_camp.s
 SCR_SEQ_DEPENDENCIES := $(filter-out $(SCR_SEQ_PATCH_ONLY),$(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.s))
 SCR_SEQ_NEW_BARK_PATCH_DEPS := scripts/build/patch_new_bark_intro.py tools/patch_scr_seq_t20_mom.py
 SCR_SEQ_VIOLET_GATE_PATCH := scripts/build/patch_violet_gate_recorder.py
@@ -776,6 +777,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) armips/include/gy
 	$(PYTHON) tools/patch_scr_seq_r34_rod_guru.py $(SCR_SEQ_DIR)/2_237
 	$(PYTHON) scripts/build/verify_r34_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_237
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
+	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_ev_camp.s
 	$(PYTHON) -m scripts.build.patch_route34_story scripts $(SCR_SEQ_DIR)
 	$(PYTHON) tools/patch_scr_seq_olivine_rod_guru.py $(SCR_SEQ_DIR)/2_911
 	$(PYTHON) scripts/build/verify_olivine_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_911

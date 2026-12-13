@@ -4,6 +4,11 @@
 arm9 PortablePC_PrintPartyPrompt 0207DAC4 3
 arm9 PortablePC_HandlePartyInput 0207909C bl
 0014 DaycarePC_PrintBoxPrompt 021F68B8 bl
+#ifdef ALLOW_SAVE_CHANGES
+0002 EVCamp_SelectPhoneCall 02251F60 bl
+arm9 EVCamp_ClearPhoneTrigger 02092D4C bl
+0101 EVCamp_ReadPhoneMessage 021F21B2 bl
+#endif
 
 # Future 8 spike: open the boxed candidate from the native battle Pokémon menu.
 arm9 BattleBoxSpike_Launch 0205068A bl
