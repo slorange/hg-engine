@@ -65,6 +65,10 @@ $(BUILD)/rom_gen_battle.ld:$(battle_LINK) $(battle_OUTPUT) $(BUILD)/rom_gen.ld
 	$(PYTHON) scripts/build/generate_ld.py $(BUILD)/rom_gen_battle.ld $(battle_LINK)
 
 
+# Field service imports are absolute Thumb addresses in rom_gen.ld.
+$(BUILD)/field/daycare_deposit.o $(BUILD)/field/ev_camp.o: CFLAGS += -mlong-calls
+$(BUILD)/field/daycare_deposit.o $(BUILD)/field/ev_camp.o: overlays.mk
+
 # Field research rewards use typed resident imports so direct calls retain Thumb mode.
 RESEARCH_REWARDS_OBJ := $(BUILD)/$(INDIVIDUAL)/ResearchRewardsWorker.o
 INDIVIDUAL_OVERLAY_IMPORTS_ResearchRewardsWorker := $(BUILD)/research_rewards_imports.o
@@ -76,6 +80,17 @@ $(BUILD)/research_rewards_imports.o: $(BUILD)/research_rewards_imports.s
 	$(CC) -mthumb -mcpu=arm946e-s -c $< -o $@
 
 $(BUILD)/ResearchRewardsWorker_linked.o: overlays.mk
+
+BATTLE_BOX_PICKER_OBJ := $(BUILD)/$(INDIVIDUAL)/BattleBoxPicker.o
+INDIVIDUAL_OVERLAY_IMPORTS_BattleBoxPicker := $(BUILD)/battle_box_picker_imports.o
+
+$(BUILD)/battle_box_picker_imports.s: $(LINK) $(BATTLE_BOX_PICKER_OBJ) $(THUMB_HELP) scripts/build/gen_overlay_imports.py
+	$(PYTHON) scripts/build/gen_overlay_imports.py --resident $(LINK) --output $@ $(BATTLE_BOX_PICKER_OBJ) $(THUMB_HELP)
+
+$(BUILD)/battle_box_picker_imports.o: $(BUILD)/battle_box_picker_imports.s
+	$(CC) -mthumb -mcpu=arm946e-s -c $< -o $@
+
+$(BUILD)/BattleBoxPicker_linked.o: overlays.mk
 
 define INDIVIDUAL_OVERLAY_DEFINE
 

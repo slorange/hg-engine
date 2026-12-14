@@ -226,6 +226,7 @@ Each location’s **theme word** lists the **unique letter forms** that can appe
 
 ### Endgame and exclusive forms
 
+- **B** is exclusive to **Bell Tower**. Check when the tower's encounter floors become accessible. If access is gated until the postgame, consider opening the lower floors earlier or adding Unown B to an earlier encounter location.
 - **!** and **?** are the **Johto** and **Kanto** roamers, respectively. Both start roaming when all four picture puzzles in the Ruins of Alph are solved. They are level 45 and the normal catch level cap applies. They use standard roamer fleeing and retain HP and status across encounters. A knocked-out roamer returns at full health after the player's next Pokémon League clear, including a repeat clear. A caught roamer stays caught. Each roamer changes routes when the player travels between maps.
 - **Q** is exclusive to **Mt. Silver** and **Z** to **Cerulean Cave**.
 - **V** and **Y** — **Victory Road only** ([World-2](#world-2-routes-and-content-gating) **16-badge** gate).

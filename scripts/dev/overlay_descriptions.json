@@ -1664,6 +1664,13 @@
       "sources": ["src/individual/ResearchRewardsWorker.c", "src/research_rewards.c"],
       "symbol": "OVERLAY_RESEARCH_REWARDS_WORKER",
       "resolved": true
+    },
+    "156": {
+      "name": "Battle Box picker",
+      "description": "Draws the PC box and handles picker input while it is open. Battle roster state and the display handoff live in overlay 129.",
+      "sources": ["src/individual/BattleBoxPicker.c", "src/battle_box_spike.c"],
+      "symbol": "OVERLAY_BATTLE_BOX_PICKER",
+      "resolved": true
     }
   }
 }

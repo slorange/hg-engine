@@ -22,13 +22,20 @@ WILD_HELD_RARE_SYMBOL = "sWildSpeciesHeldRare"
 WILD_HELD_RARE_ADDR_SYMBOL = "WildSpeciesHeldRareFieldAddr"
 ECOLOGY_GEN_SYMBOL = "EcologyGenerateWorld"
 ECOLOGY_GEN_ADDR_SYMBOL = "EcologyGenerateWorldFieldAddr"
-def nm_address(elf: Path, symbol: str) -> int:
+def find_nm_address(elf: Path, symbol: str):
     out = subprocess.check_output(["arm-none-eabi-nm", str(elf)], text=True)
     for line in out.splitlines():
         parts = line.strip().split()
         if len(parts) >= 3 and parts[2] == symbol:
             return int(parts[0], 16)
-    raise SystemExit(f"Symbol {symbol} not found in {elf}")
+    return None
+
+
+def nm_address(elf: Path, symbol: str) -> int:
+    address = find_nm_address(elf, symbol)
+    if address is None:
+        raise SystemExit(f"Symbol {symbol} not found in {elf}")
+    return address
 
 
 def overlay129_bin_offset(vma: int) -> int:
@@ -56,12 +63,23 @@ def main():
             print(f"Skip level-up table patch: missing {path}", file=sys.stderr)
             return
 
-    for entry_symbol, slot_symbol in (
-        ("ApricornCraft_FieldRun", "ApricornCraftFieldAddr"),
-        ("FieldPickup_FieldRun", "FieldPickupFieldAddr"),
+    for entry_symbol, slot_symbol, optional in (
+        ("ApricornCraft_FieldRun", "ApricornCraftFieldAddr", False),
+        ("FieldPickup_FieldRun", "FieldPickupFieldAddr", False),
+        ("DaycarePC_FieldDeposit", "DaycarePCDepositFieldAddr", False),
+        ("EVCamp_FieldRun", "EVCampFieldAddr", True),
     ):
-        address = nm_address(args.field_elf, entry_symbol)
-        slot = nm_address(args.overlay_elf, slot_symbol)
+        if optional:
+            # Both ends are omitted when ALLOW_SAVE_CHANGES is disabled.
+            address = find_nm_address(args.field_elf, entry_symbol)
+            slot = find_nm_address(args.overlay_elf, slot_symbol)
+            if address is None and slot is None:
+                continue
+            if address is None or slot is None:
+                raise SystemExit(f"Incomplete field service: {entry_symbol}, {slot_symbol}")
+        else:
+            address = nm_address(args.field_elf, entry_symbol)
+            slot = nm_address(args.overlay_elf, slot_symbol)
         if not 0x023C2400 <= (address & ~1) < OVERLAY129_LOAD:
             raise SystemExit(f"{entry_symbol} must stay inside the field overlay")
         patch_overlay_bin(args.overlay_bin, slot, address | 1)

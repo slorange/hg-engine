@@ -503,7 +503,7 @@ def hook():
 
 def verify_shared_workers():
     # Most services time-share the low slot. Switch-in also calls the form worker.
-    worker_ids = {153, 154, 155}
+    worker_ids = {153, 154, 155, 156}
     start, end = 0x023C0400, 0x023C2400
     form_start = 0x023C1900
     with open("base/overarm9.bin", "rb") as table:

@@ -11,6 +11,9 @@ void DaycareBreeding_Tick(void *save, Daycare *daycare);
 u8 DaycareBreeding_GetPendingEggCount(void *save);
 u8 DaycareBreeding_CollectAll(void *save);
 void DaycareBreeding_DeclineAll(void *save);
+#define EV_CAMP_STAT_COUNT 6
+#define CAMP_EV_MAX 252
+
 void EVCamp_Tick(FieldSystem *field);
 BOOL EVCamp_RunCommand(SCRIPTCONTEXT *ctx, u16 action);
 

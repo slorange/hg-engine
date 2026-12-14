@@ -9,7 +9,8 @@
 #include "../include/sound.h"
 #include "../include/system.h"
 #include "../include/task.h"
-#include "../include/constants/game_stats.h"
+#include "constants/file.h"
+#include "overlay.h"
 
 enum {
     FIELD_HEAP = 11,
@@ -31,7 +32,6 @@ enum {
     PC_BOX_CURRENT_BOX_OFFSET = 0x1F,
     PC_BOX_UI_OFFSET = 0x34,
     PC_BOX_NAVIGATION_OFFSET = 0x2C,
-    DAYCARE_DEPOSIT_STAT = 41,
     FIELD_MENU_INPUT_STATE_OFFSET = 0x10C,
     START_MENU_APP_ARGS_OFFSET = 0x380,
 };
@@ -62,7 +62,6 @@ extern void LONG_CALL DaycarePC_NativePreview(void *work, int slot);
 extern int LONG_CALL DaycarePC_NativePreviousBox(void *work, int nextState);
 extern int LONG_CALL DaycarePC_NativeNextBox(void *work, int nextState);
 extern void LONG_CALL DaycarePC_NativeBoxMessage(void *work, int message, int window);
-extern void LONG_CALL DaycarePC_CopyPokemonToBox(const struct PartyPokemon *mon, struct BoxPokemon *box);
 
 static struct PCBoxArgs sDaycarePCArgs;
 static PartyMenuArgs *sDaycarePartyArgs;
@@ -322,29 +321,8 @@ int DaycarePC_Browse(void *work)
     return PC_BOX_STATE_WITHDRAW_BROWSE;
 }
 
-static BOOL DaycarePC_Deposit(FieldSystem *field, PCStorage *storage, struct BoxPokemon *mon, int box)
-{
-    Daycare *daycare = Save_Daycare_Get(field->savedata);
-    for (unsigned i = 0; i < 2; i++) {
-        DaycareMon *entry = &daycare->mons[i];
-        if (GetBoxMonData(&entry->mon, MON_DATA_SPECIES, NULL) != SPECIES_NONE)
-            continue;
-
-        struct PartyPokemon candidate = {0};
-        CopyBoxPokemonToPokemon(mon, &candidate);
-        if (!Daycare_SanitizeMon(field, &candidate))
-            return FALSE;
-
-        memset(entry, 0, sizeof(*entry));
-        DaycarePC_CopyPokemonToBox(&candidate, &entry->mon);
-        BoxMonInit(mon);
-        PCStorage_SetBoxModified(storage, box);
-        GameStats_Inc(Save_GameStats_Get(field->savedata), DAYCARE_DEPOSIT_STAT);
-        return TRUE;
-    }
-
-    return FALSE;
-}
+// The PC app and its asynchronous callback remain resident.
+u32 DaycarePCDepositFieldAddr;
 
 BOOL DaycarePC_HandleScript(SCRIPTCONTEXT *ctx, u16 action)
 {
@@ -376,8 +354,11 @@ BOOL DaycarePC_HandleScript(SCRIPTCONTEXT *ctx, u16 action)
     if (action == 1) {
         MessageFormat **format = GetEvScriptWorkMemberAdrs(field, SCRIPTENV_MSGFMT);
         BufferBoxMonNickname(*format, 0, mon);
-    } else if (!DaycarePC_Deposit(field, storage, mon, box)) {
-        return FALSE;
+    } else {
+        typedef BOOL (*DaycareFieldDeposit)(FieldSystem *, PCStorage *, struct BoxPokemon *, int);
+        if (!DaycarePCDepositFieldAddr || !IsOverlayLoaded(OVERLAY_FIELD_EXTENSION)
+            || !((DaycareFieldDeposit)DaycarePCDepositFieldAddr)(field, storage, mon, box))
+            return FALSE;
     }
     VarSet(field, 0x8001, species);
     return FALSE;
