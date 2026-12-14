@@ -16,6 +16,7 @@
 | [World-5. Shared Pokémon Center Hub](#world-5-shared-pokémon-center-hub) | IMPLEMENTED |
 | [World-6. Unown collection quest](#world-6-unown-collection-quest) | PARTIALLY IMPLEMENTED |
 | [World-7. Pokémon Research Society](#world-7-pokémon-research-society) | PARTIALLY IMPLEMENTED |
+| [World-8. Day Care, Breeding & EV Training](#world-8-day-care-breeding--ev-training) | IMPLEMENTED |
 | Living trainers & interactions | Moved — [Future-10](DESIGN-FUTURE.md#future-10-living-trainers--interactions) |
 
 ---
@@ -322,3 +323,58 @@ Tier 5 generally gives players a clue about a sighting or an encounter. Manaphy 
 Registering every plate earns the **Azure Flute**. Bringing it to the Ruins of Alph brings us to the Sinjoh Ruins for an Arceus encounter.
 
 The planned Unown completion reward is repeatable TM10 (Hidden Power). The Pokédex completion reward is undecided.
+
+---
+
+# World-8. Day Care, Breeding & EV Training
+
+Egg production, IV training, and EV training progress during gameplay.
+
+## Johto Day Care
+
+### Breeding
+
+- Preserve vanilla breeding eligibility and classify each pair as compatible or incompatible. All compatible pairs produce eggs at the same rate regardless of species or original Trainer.
+- Randomize egg production, averaging one egg every six minutes of gameplay (five per in-game day).
+- Store up to five uncollected eggs. Production pauses while storage is full.
+- Uncollected eggs stay in storage when the player swaps or withdraws either parent. The player can take the whole batch or permanently leave it with the Day Care Man to rehome.
+- When collecting Eggs, fill open party slots first and send the rest to the PC. If there is insufficient space for the full batch, the Eggs stay with the Day Care Man.
+- Remove incense requirements. Pokémon always produce their baby forms where applicable.
+- Preserve Everstone Nature inheritance.
+- Each Egg hatch cycle takes 64 steps.
+- Calculate each offspring IV independently using `max(random(0, 31), floor((parentA_IV + parentB_IV) / 2))`.
+
+### IV training
+
+- Replace passive EXP gain with IV training. Select a Pokémon from the party or the PC when depositing. Withdrawn Pokémon go to the party if it has room, or to the PC.
+- Each Pokémon gains 12 IV points per in-game day, one point at a time. Each point goes to a randomly selected stat below 31. The same stat can be selected multiple times.
+- Charge a ₽300 base fee plus ₽300 per IV point gained, payable upon withdrawal.
+- Training and billing stop for each Pokémon when all six IVs reach 31.
+- The player receives a Pokégear call when training brings all Pokémon currently deposited to perfect IVs.
+
+## Route 5 Pokémon Training Camp
+
+The girl runs EV training in the former Day Care house on Route 5.
+
+- Accept up to five Pokémon from the party simultaneously. Withdrawn Pokémon go to the party if it has room, or to the PC.
+- Select one of the six stats for all enrolled Pokémon to train.
+- Each Pokémon gains one EV in the selected stat every 25 seconds of gameplay, or 72 per in-game day.
+- Charge ₽50 per EV gained, payable upon withdrawal.
+- Pokémon remain enrolled until withdrawn.
+- Respect the 252 per-stat and 510 total EV caps.
+- Automatically remove EVs from randomly selected other stats with EVs when needed to make room. Protect the highest off-target stat. Ties protect the first stat in the training program menu.
+- Training and billing stop for each Pokémon when its selected stat reaches 252 EVs.
+- The player receives a Pokégear call when training brings all Pokémon currently enrolled to 252 EVs in the selected stat.
+
+## EV removal
+
+- Existing EV-reducing berries adjust individual stats.
+- The older woman in the Route 5 house offers EV Clean Slate. Choose a party Pokémon and confirm to reset all six EVs for free. She tells you if it already has zero EVs and can reset more Pokémon in the same visit.
+
+## Time progression
+
+- Breeding and training follow the existing in-game clock, which runs at one in-game day per 30 minutes of gameplay.
+- IV and EV points accrue throughout gameplay as training time accumulates, without waiting for a day rollover.
+- Sleeping and time spent offline do not advance breeding, IV training, or EV training.
+- Pokégear notifications are limited to the Daycare IV training and Pokémon Training Camp completion calls. Each service calls once per training cycle.
+- If a Pokémon already meets the training goal at enrollment, the facility worker tells the player immediately in person. Enrollment itself never triggers a completion call.

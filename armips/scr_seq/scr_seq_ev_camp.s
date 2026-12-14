@@ -57,10 +57,11 @@ _enroll:
     scrcmd_150
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
+    touchscreen_menu_show
     compare VAR_SPECIAL_x8002, 255
-    goto_if_eq _close
+    goto_if_eq _enroll_cancelled
     compare VAR_SPECIAL_RESULT, 0
-    goto_if_ne _close
+    goto_if_ne _enroll_cancelled
     RunNewCommand 39, 1
     call _stat_name
     compare VAR_SPECIAL_RESULT, 2
@@ -78,6 +79,9 @@ _enroll:
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _enroll
     goto _close
+_enroll_cancelled:
+    npc_msg 34
+    goto _finish
 _maxed:
     npc_msg 17
     goto _finish
@@ -181,5 +185,61 @@ _spd:
 _spe:
     buffer_stat_name 1, 3
     return
+.close
+
+.create "build/ev_clean_slate.bin", 0
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    faceplayer
+    npc_msg 35
+    yesno VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _reset_goodbye
+_reset_pick:
+    npc_msg 36
+    wait_button
+    closemsg
+    FadeScreen 6, 1, 0, 0
+    WaitFadeScreen
+    setvar VAR_SPECIAL_x8002, 0
+    scrcmd_551 VAR_SPECIAL_x8002
+    scrcmd_552 VAR_SPECIAL_x8002, VAR_SPECIAL_RESULT
+    scrcmd_150
+    FadeScreen 6, 1, 1, 0
+    WaitFadeScreen
+    touchscreen_menu_show
+    compare VAR_SPECIAL_x8002, 255
+    goto_if_eq _reset_goodbye
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _reset_goodbye
+    RunNewCommand 39, 5
+    compare VAR_SPECIAL_RESULT, 2
+    goto_if_eq _reset_already_clean
+    compare VAR_SPECIAL_RESULT, 1
+    goto_if_ne _reset_ineligible
+    npc_msg 37
+    yesno VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _reset_goodbye
+    RunNewCommand 39, 6
+    npc_msg 38
+    goto _reset_repeat
+_reset_already_clean:
+    npc_msg 39
+    goto _reset_repeat
+_reset_ineligible:
+    npc_msg 42
+_reset_repeat:
+    wait_button
+    npc_msg 40
+    yesno VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _reset_pick
+_reset_goodbye:
+    npc_msg 41
+    wait_button
+    closemsg
+    releaseall
+    end
 .close
 

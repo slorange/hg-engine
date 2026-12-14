@@ -257,8 +257,10 @@ def main() -> None:
         original = camp.read_bytes()
         if original[:10] != bytes.fromhex("06 00 00 00 56 00 00 00 13 fd") or bytes.fromhex("29 00 04 80 e0 00") not in original:
             raise ValueError(f"{camp}: expected the Route 5 Cleanse Tag house")
-        # Both existing NPC script IDs point to the same camp interaction.
-        camp.write_bytes(struct.pack("<IIH", 6, 2, 0xFD13) + Path("build/ev_camp.bin").read_bytes())
+        # The former Cleanse Tag giver offers resets. The girl runs training.
+        reset_script = Path("build/ev_clean_slate.bin").read_bytes()
+        training_script = Path("build/ev_camp.bin").read_bytes()
+        camp.write_bytes(struct.pack("<IIH", 6, 2 + len(reset_script), 0xFD13) + reset_script + training_script)
     else:
         raise ValueError(f"Unknown Route 34 patch mode: {mode}")
 

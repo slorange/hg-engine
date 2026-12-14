@@ -315,6 +315,16 @@ If **131** reads a **NULL / stale / garbage** global while **`view`** is valid, 
 
 ---
 
+### KB-21 — Route 5 Pokémon picker still says STORE
+
+**Status:** Open, deferred. The label still appeared as **STORE** in playtesting after the attempted fix.
+
+**Repro:** In the Route 5 Training Camp house, start EV Training enrollment with the girl or an EV Clean Slate reset with the older woman. Open the action menu for an eligible party Pokémon. The first action reads **STORE**. It should read **SELECT**.
+
+**Attempted fix:** `PartyMenu_PrintContextMenuItemText` in `src/party_menu.c` substitutes the new SELECT string from bank 300, entry 264, for the native STORE string in party-menu context 18. The compiled check exercised that substitution with constructed menu data, but the in-game label persisted. The runtime cause remains unconfirmed.
+
+---
+
 ## Why the Mom line was hard to find
 
 It wasn’t “lots of lines in the repo.” **That dialogue was not in the repo at all.**

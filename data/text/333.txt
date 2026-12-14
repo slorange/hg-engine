@@ -32,3 +32,12 @@ Which Pokémon would you like\nto withdraw?
 {STRVAR_1 0, 6, 0}
 {STRVAR_1 0, 7, 0}
 Please take your Pokémon’s Mail\nbefore enrolling it.
+Come back whenever you’re ready\nto enroll a Pokémon.
+I can give your Pokémon a clean\nslate by resetting all its EVs,\rfree of charge! Would you like\nto give it a try?
+Which Pokémon would you like\nto give a clean slate?
+Would you like me to reset all of\nyour {STRVAR_1 0, 0, 0}’s EVs to zero?
+There we go! Your {STRVAR_1 0, 0, 0} has\na clean slate! You can now train\rits EVs however you like.
+Your {STRVAR_1 0, 0, 0} doesn’t have any\nEVs yet. It already has a clean slate!
+Would you like to reset another\nPokémon’s EVs?
+Come see me whenever you’d like\na fresh start!
+Please choose a Pokémon that has\nalready hatched.

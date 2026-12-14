@@ -11,13 +11,18 @@
 #define CAMP_EV_PRICE 50
 #define CAMP_EV_MAX 252
 #define CAMP_EV_TOTAL_MAX 510
+#ifdef EV_CAMP_FAST_TEST
+#define CAMP_EV_INTERVAL 1u
+#else
 #define CAMP_EV_INTERVAL (GAME_CLOCK_REAL_SECONDS_PER_GAME_DAY / 72)
+#endif
 #define CAMP_PHONE_CONTACT 7
 #define CAMP_PHONE_BANK 660
 #define CAMP_PHONE_TRIGGER_NONE 255
 
 enum {
     CAMP_STATUS, CAMP_ENROLL, CAMP_LIST, CAMP_QUOTE, CAMP_WITHDRAW,
+    CAMP_CHECK_RESET, CAMP_RESET,
 };
 
 static const u16 sEVFields[] = {
@@ -123,7 +128,7 @@ void EVCamp_Tick(FieldSystem *field)
         struct EVCampEntry *entry = &camp->entries[i];
         if (!entry->occupied || GetBoxMonData(&entry->mon, sEVFields[camp->stat], NULL) >= CAMP_EV_MAX)
             continue;
-        if (++entry->seconds == CAMP_EV_INTERVAL) {
+        if (++entry->seconds >= CAMP_EV_INTERVAL) {
             entry->seconds = 0;
             u16 before = entry->gained;
             Train(entry, camp->stat);
@@ -189,12 +194,39 @@ static BOOL Withdraw(void *save, struct EVCampEntry *entry, struct Party *party)
     return PCStorage_PlaceMonInFirstEmptySlotInAnyBox(SaveArray_Get(save, SAVE_PC_STORAGE), &entry->mon);
 }
 
+static u16 CleanSlate(struct Party *party, u16 slot, MessageFormat *format, BOOL reset)
+{
+    if (slot >= party->count)
+        return 0;
+    struct PartyPokemon *mon = Party_GetMonByIndex(party, slot);
+    if (IsEgg(mon))
+        return 0;
+
+    BufferBoxMonNickname(format, 0, &mon->box);
+    u32 total = 0;
+    u32 zero = 0;
+    for (int i = 0; i < (int)NELEMS(sEVFields); i++) {
+        total += GetMonData(mon, sEVFields[i], NULL);
+        if (reset)
+            SetMonData(mon, sEVFields[i], &zero);
+    }
+    if (reset && total != 0)
+        RecalcPartyPokemonStats(mon);
+    return total != 0 ? 1 : 2;
+}
+
 BOOL EVCamp_RunCommand(SCRIPTCONTEXT *ctx, u16 action)
 {
     FieldSystem *field = ctx->fsys;
     void *save = field->savedata;
     struct EVCampSave *camp = &Sav2_Misc_get(save)->evCamp;
     MessageFormat **format = GetEvScriptWorkMemberAdrs(field, SCRIPTENV_MSGFMT);
+    if (action == CAMP_CHECK_RESET || action == CAMP_RESET) {
+        struct Party *party = SaveData_GetPlayerPartyPtr(save);
+        u16 slot = VarGet(field, 0x8002);
+        VarSet(field, 0x800C, CleanSlate(party, slot, *format, action == CAMP_RESET));
+        return FALSE;
+    }
     int count = 0;
     while (count < EV_CAMP_CAPACITY && camp->entries[count].occupied)
         count++;

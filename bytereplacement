@@ -2,6 +2,13 @@
 #include "include/debug.h"
 #include "include/constants/save.h"
 
+# Use a 64-step hatch cycle on all dates. Treat an old counter at or
+# above the threshold as ready so saves already past step 64 still hatch.
+arm9 0206CCF8 40 20
+arm9 0206CD06 40 20
+arm9 0206CD12 40 20
+arm9 0206CDBC 3D D3
+
 # Restore the native Options launcher in base ROMs previously built with the portable PC prototype.
 arm9 0203D350 01 F0 68 FD
 

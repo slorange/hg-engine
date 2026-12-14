@@ -381,11 +381,22 @@ int LONG_CALL PartyMenu_HandleUseItemOnMon(struct PartyMenu *menu)
 
 void LONG_CALL PartyMenu_PrintContextMenuItemText(struct PartyMenu *partyMenu, struct PartyMenuContextMenu *contextMenu, int numItems, int selection, int state, BOOL depressed)
 {
+    enum { PARTY_PICKER_SELECT_MESSAGE = 264 };
     u32 color;
     u32 y;
     u32 x = 0;
     u32 fillValue;
     u8 windowId;
+    String *label = contextMenu->items[selection].text;
+    String *selectLabel = NULL;
+
+    // Keep the native selection action and change only its displayed label.
+    if (partyMenu->args->context == PARTY_MENU_CONTEXT_18
+        && label == partyMenu->contextMenuStrings[PARTY_MON_CONTEXT_MENU_STORE]) {
+        selectLabel = NewString_ReadMsgData(partyMenu->msgData, PARTY_PICKER_SELECT_MESSAGE);
+        if (selectLabel != NULL)
+            label = selectLabel;
+    }
 
     windowId = sButtonWindowIDs[numItems - 1][state][selection];
 
@@ -398,7 +409,7 @@ void LONG_CALL PartyMenu_PrintContextMenuItemText(struct PartyMenu *partyMenu, s
             color = MAKE_TEXT_COLOR(14, 15, 11);
         }
         y = 4;
-        x = FontID_String_GetCenterAlignmentX(4, contextMenu->items[selection].text, 0, GetWindowWidth(&partyMenu->contextMenuButtonWindows[windowId]) * 8);
+        x = FontID_String_GetCenterAlignmentX(4, label, 0, GetWindowWidth(&partyMenu->contextMenuButtonWindows[windowId]) * 8);
     } else {
         if (partyMenu->args->itemId == ITEM_ROTOM_CATALOG
             || partyMenu->args->itemId == ITEM_BOTTLE_CAP
@@ -423,12 +434,14 @@ void LONG_CALL PartyMenu_PrintContextMenuItemText(struct PartyMenu *partyMenu, s
         y = 0;
         if (windowId == 0 && numItems == 2 && PartyMenu_IsGoldCapPreview(partyMenu)) {
             y = 4;
-            x = FontID_String_GetCenterAlignmentX(4, contextMenu->items[selection].text, 0,
+            x = FontID_String_GetCenterAlignmentX(4, label, 0,
                 GetWindowWidth(&partyMenu->contextMenuButtonWindows[windowId]) * 8);
         }
     }
     FillWindowPixelBuffer(&partyMenu->contextMenuButtonWindows[windowId], fillValue);
-    AddTextPrinterParameterizedWithColor(&partyMenu->contextMenuButtonWindows[windowId], 4, contextMenu->items[selection].text, x, y, TEXT_SPEED_NOTRANSFER, color, NULL);
+    AddTextPrinterParameterizedWithColor(&partyMenu->contextMenuButtonWindows[windowId], 4, label, x, y, TEXT_SPEED_NOTRANSFER, color, NULL);
+    if (selectLabel != NULL)
+        String_Delete(selectLabel);
     ScheduleWindowCopyToVram(&partyMenu->contextMenuButtonWindows[windowId]);
 }
 

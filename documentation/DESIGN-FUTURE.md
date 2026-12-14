@@ -9,7 +9,6 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 
 | Section |
 | ------- |
-| [Future-1. Daycare, Breeding & EV Training](#future-1-daycare-breeding--ev-training) |
 | [Future-2. Full Moon system](#future-2-full-moon-system) |
 | [Future-3. Unlimited learned moves](#future-3-unlimited-learned-moves) |
 | [Future-4. Map editing — world connectivity wishlist](#future-4-map-editing--world-connectivity-wishlist) |
@@ -19,61 +18,6 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 | [Future-12. Legendary and Mythical Pokémon](#future-12-legendary-and-mythical-pokémon) |
 | [Future-14. Other potential changes](#future-14-other-potential-changes) |
 | [Priority](#priority) |
-
----
-
-# Future-1. Daycare, Breeding & EV Training
-
-Egg production, IV training, and EV training progress during gameplay.
-
-## Daycare
-
-### Breeding
-
-- Preserve vanilla breeding eligibility and classify each pair as compatible or incompatible. All compatible pairs produce eggs at the same rate regardless of species or original Trainer.
-- Randomize egg production, averaging one egg every six minutes of gameplay (five per in-game day).
-- Store up to five uncollected eggs. Production pauses while storage is full.
-- Uncollected eggs stay in storage when the player swaps or withdraws either parent. The player can take the whole batch or permanently leave it with the Day Care Man to rehome.
-- Remove incense requirements. Pokémon always produce their baby forms where applicable.
-- Preserve Everstone Nature inheritance.
-- Reduce Egg cycle from 256 steps to 64 steps. 
-- Calculate each offspring IV independently using `max(random(0, 31), floor((parentA_IV + parentB_IV) / 2))`.
-
-### IV training
-
-- Replace passive EXP gain with IV training.
-- Each Pokémon gains 12 IV points per in-game day, one point at a time. Each point goes to a randomly selected stat below 31. The same stat can be selected multiple times.
-- Charge a ₽300 base fee plus ₽300 per IV point gained, payable upon withdrawal.
-- Training and billing stop for each Pokémon when all six IVs reach 31.
-- The player receives a Pokégear call when training brings all Pokémon currently deposited to perfect IVs.
-
-## EV Boot Camp
-
-Open the Pokémon Training Camp in the former Day Care house on Route 5.
-
-- Accept up to five Pokémon simultaneously.
-- Select one of the six stats for all enrolled Pokémon to train.
-- Each Pokémon gains 72 EVs in the selected stat per in-game day.
-- Charge ₽50 per EV gained, payable upon withdrawal.
-- Pokémon remain enrolled until withdrawn.
-- Respect the 252 per-stat and 510 total EV caps.
-- Automatically remove EVs from randomly selected other stats with EVs when needed to make room. Protect the highest off-target stat. Ties protect the first stat in the training program menu.
-- Training and billing stop for each Pokémon when its selected stat reaches 252 EVs.
-- The player receives a Pokégear call when training brings all Pokémon currently enrolled to 252 EVs in the selected stat.
-
-## EV removal
-
-- Existing EV-reducing berries adjust individual stats.
-- Pokémon Center NPCs offer free full EV resets for a selected Pokémon.
-- EV Boot Camp redistributes EVs automatically.
-
-## Time progression
-
-- Breeding and training follow the existing in-game clock, which runs at one in-game day per 30 minutes of gameplay.
-- IV and EV points accrue throughout gameplay as training time accumulates, without waiting for a day rollover.
-- Sleeping and time spent offline do not advance breeding, IV training, or EV training.
-- Pokégear notifications are limited to the Daycare IV training and EV Boot Camp completion calls. Each service calls once per training cycle.
-- If a Pokémon already meets the training goal at enrollment, the facility worker tells the player immediately in person. Enrollment itself never triggers a completion call.
 
 ---
 
@@ -330,7 +274,7 @@ Ideas that do not have their own `Future-*` section yet.
 
 ## Portable PC in Pokémon selection
 
-Consider offering a boxed Pokémon picker wherever a service acts on one Pokémon. Candidates include move tutors, the Move Reminder and Move Deleter, nickname and appraisal services, grooming and friendship checks, photos and species requests, NPC trades, and future EV training and resets.
+Consider offering a boxed Pokémon picker wherever a service acts on one Pokémon. Candidates include move tutors, the Move Reminder and Move Deleter, nickname and appraisal services, grooming and friendship checks, photos and species requests, NPC trades, and the Route 5 EV training and reset services.
 
 Bag and held-item targeting would need to preserve the chosen item and return to the same flow. Union Room and Battle Frontier registration need a separate decision about whether boxed Pokémon can be picked under their team and eligibility rules.
 
@@ -358,6 +302,5 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
 | [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | Partially implemented |
 | [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |
-| [Future-1](#future-1-daycare-breeding--ev-training) Daycare, Breeding & EV Training | 4 | 2 | 3 | 2 | 2 | 1 | — |
 | [Future-4](#future-4-map-editing--world-connectivity-wishlist) Map connectivity | 2 | 4 | 2 | 4 | 1 | 3 | — |
 | [Future-2](#future-2-full-moon-system) Full moon | 1 | 1 | 1 | 2 | 2 | 1 | — |
