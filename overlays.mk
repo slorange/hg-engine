@@ -66,8 +66,8 @@ $(BUILD)/rom_gen_battle.ld:$(battle_LINK) $(battle_OUTPUT) $(BUILD)/rom_gen.ld
 
 
 # Field service imports are absolute Thumb addresses in rom_gen.ld.
-$(BUILD)/field/daycare_deposit.o $(BUILD)/field/ev_camp.o: CFLAGS += -mlong-calls
-$(BUILD)/field/daycare_deposit.o $(BUILD)/field/ev_camp.o: overlays.mk
+$(BUILD)/field/daycare_deposit.o $(BUILD)/field/daycare_eggs.o $(BUILD)/field/ev_camp.o: CFLAGS += -mlong-calls
+$(BUILD)/field/daycare_deposit.o $(BUILD)/field/daycare_eggs.o $(BUILD)/field/ev_camp.o: overlays.mk
 
 # Field research rewards use typed resident imports so direct calls retain Thumb mode.
 RESEARCH_REWARDS_OBJ := $(BUILD)/$(INDIVIDUAL)/ResearchRewardsWorker.o

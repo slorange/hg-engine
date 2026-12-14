@@ -26,51 +26,15 @@ enum {
     PC_BUTTON_MESSAGE = 263,
 };
 
-struct BattleBoxSpikeMenuArgs {
-    struct Party *displayParty;
-    u32 unk04;
-    struct BattleSystem *battle;
-    u32 heap;
-    u8 unk10;
-    u8 selection;
-    u8 unk12[0x16];
-    int battler;
-    u8 slotMap[6];
-    u8 unk32[3];
-    u8 mode;
-};
-
 static struct BattleSetup *sBattleSetup;
 static struct Party *sBattleParty;
-// A battle slot keeps its occupant once that Pokémon is committed. PC coordinates
-// below describe the battle's view of storage; the save is updated at writeback.
-struct BattleBoxLoan {
-    BOOL used;
-    int box;
-    int boxSlot;
-    int fieldOrigin;
-    int displaced;
-    u16 startItem;
-};
+struct BattleBoxRoster gBattleBoxRoster = { .previewRow = -1 };
 
-static struct BattleBoxLoan sLoans[6];
-static struct PartyPokemon sDisplaced[6];
 static u32 sReturnedField;
-static u32 sEntered;
 static int sFieldCount;
-static int sPreviewOrigin;
-static int sBoxOccupant[6];
 static struct PartyPokemon sPendingCapture;
 static BOOL sHasPendingCapture;
-static int sPreviewRow = -1;
-static int sPreviewSlot;
-static int sBrowseBox;
-static int sBrowseSlot;
-static BOOL sPreviewReplacesRow;
 static BOOL sReopenPicker;
-static u8 sPreviousSelection;
-static u8 sPreviousSlotMap;
-static struct PartyPokemon sPreviewOriginal;
 
 struct BattleBoxPicker *gBattleBoxPicker;
 static BOOL sOwnsPickerOverlay;
@@ -99,16 +63,36 @@ static BOOL BattleBoxSpike_SupportsBattle(u32 battleType)
     return battleType == BATTLE_TYPE_WILD_MON || (battleType & ~BATTLE_TYPE_CAN_LOSE) == BATTLE_TYPE_TRAINER;
 }
 
+static void BattleBoxSpike_ReleaseRoster(void)
+{
+    if (gBattleBoxRoster.displaced != NULL) {
+        sys_FreeMemoryEz(gBattleBoxRoster.displaced);
+        gBattleBoxRoster.displaced = NULL;
+    }
+    sBattleSetup = NULL;
+    sBattleParty = NULL;
+    sHasPendingCapture = FALSE;
+}
+
+// The last call in the native BattleSetup destructor frees the setup itself.
+// Clean up here if an exit skipped party writeback.
+void BattleBoxSpike_FreeSetup(struct BattleSetup *setup)
+{
+    if (setup == sBattleSetup)
+        BattleBoxSpike_ReleaseRoster();
+    sys_FreeMemoryEz(setup);
+}
+
 void BattleBoxSpike_Launch(FieldSystem *field, struct BattleSetup *setup)
 {
     sBattleSetup = BattleBoxSpike_SupportsBattle(setup->battleType) ? setup : NULL;
     sBattleParty = NULL;
-    memset(sLoans, 0, sizeof(sLoans));
+    memset(gBattleBoxRoster.loans, 0, sizeof(gBattleBoxRoster.loans));
     sReturnedField = 0;
-    sEntered = 0;
+    gBattleBoxRoster.entered = 0;
     sFieldCount = sBattleSetup != NULL ? setup->party[BATTLER_PLAYER]->count : 0;
     sHasPendingCapture = FALSE;
-    sPreviewRow = -1;
+    gBattleBoxRoster.previewRow = -1;
     sReopenPicker = FALSE;
     BattleBoxSpike_NativeLaunch(field, setup);
 }
@@ -120,110 +104,28 @@ static BOOL BattleBoxSpike_HasMenu(const struct BattleBoxSpikeMenuArgs *args)
         && BattleBoxSpike_SupportsBattle(args->battle->battleType);
 }
 
-void BattleBoxSpike_RecordSendOut(struct BattleSystem *battle, int client, int slot)
+void LONG_CALL BattleBoxSpike_RecordSendOut(struct BattleSystem *battle, int client, int slot)
 {
     if (sBattleSetup != NULL && client == BATTLER_PLAYER && slot >= 0 && slot < 6
         && battle->storage == sBattleSetup->storagePC)
-        sEntered |= 1U << slot;
-}
-
-struct BoxPokemon *LONG_CALL BattleBoxSpike_BoxOccupant(PCStorage *storage, int box, int slot, int *origin)
-{
-    *origin = -1;
-    for (int i = 0; i < 6; i++) {
-        if (!sLoans[i].used || sLoans[i].fieldOrigin >= 0 || sLoans[i].box != box || sLoans[i].boxSlot != slot)
-            continue;
-        if (sBoxOccupant[i] >= 0) {
-            *origin = sBoxOccupant[i];
-            return &sDisplaced[*origin].box;
-        }
-        return NULL;
-    }
-    return PCStorage_GetMonByIndexPair(storage, box, slot);
-}
-
-int LONG_CALL BattleBoxSpike_Preview(struct BattleBoxSpikeMenuArgs *args, int box, int boxSlot)
-{
-    struct BattleSystem *battle = args->battle;
-    if (sBattleSetup == NULL)
-        return -1;
-
-    PCStorage *storage = sBattleSetup->storagePC;
-    struct Party *party = BattleWorkPokePartyGet(battle, BATTLER_PLAYER);
-    int slot = party->count;
-    int selection = args->displayParty->count;
-    int capacity = NELEMS(party->members);
-
-    if (storage == NULL || battle->storage != storage || slot < 1 || slot > capacity
-        || slot != selection
-        || args->displayParty == party)
-        return -1;
-
-    BOOL full = slot == capacity;
-    int active = battle->sp->sel_mons_no[BATTLER_PLAYER];
-    BattleBoxSpike_RecordSendOut(battle, BATTLER_PLAYER, active);
-    if (full) {
-        do {
-            slot--;
-        } while (slot >= 0 && (slot == active || sLoans[slot].used || (sEntered & (1U << slot))));
-        if (slot < 0)
-            return -1;
-        for (selection = 0; selection < capacity; selection++) {
-            if (args->slotMap[selection] == slot)
-                break;
-        }
-        if (selection == capacity)
-            return -1;
-    } else if (selection >= args->displayParty->maxPossibleCount) {
-        return -1;
-    }
-
-    int origin;
-    struct BoxPokemon *boxed = BattleBoxSpike_BoxOccupant(storage, box, boxSlot, &origin);
-    if (boxed == NULL || !GetBoxMonData(boxed, MON_DATA_SPECIES_EXISTS, NULL)
-        || GetBoxMonData(boxed, MON_DATA_IS_EGG, NULL) || boxed->checksum_fail)
-        return -1;
-
-    struct PartyPokemon candidate;
-    memset(&candidate, 0, sizeof(candidate));
-    if (origin >= 0)
-        CopyPokemonToPokemon(&sDisplaced[origin], &candidate);
-    else
-        CopyBoxPokemonToPokemon(boxed, &candidate);
-    if (full) {
-        struct PartyPokemon *row = Party_GetMonByIndex(args->displayParty, selection);
-        CopyPokemonToPokemon(row, &sPreviewOriginal);
-        CopyPokemonToPokemon(&candidate, row);
-    } else if (!Party_AddMon(args->displayParty, &candidate)) {
-        return -1;
-    }
-    sPreviousSelection = args->selection;
-    sPreviousSlotMap = args->slotMap[selection];
-    args->slotMap[selection] = slot;
-    sPreviewRow = selection;
-    sPreviewSlot = slot;
-    sPreviewOrigin = origin;
-    sPreviewReplacesRow = full;
-    sBrowseBox = box;
-    sBrowseSlot = boxSlot;
-    return selection;
+        gBattleBoxRoster.entered |= 1U << slot;
 }
 
 BOOL BattleBoxSpike_ValidateShift(void *menu)
 {
     if (!BattleBoxSpike_NativeValidateShift(menu))
         return FALSE;
-    if (sPreviewRow < 0)
+    if (gBattleBoxRoster.previewRow < 0)
         return TRUE;
 
     struct BattleBoxSpikeMenuArgs *args = *(struct BattleBoxSpikeMenuArgs **)menu;
     struct BattleSystem *battle = args->battle;
     struct Party *party = BattleWorkPokePartyGet(battle, BATTLER_PLAYER);
-    struct PartyPokemon *candidate = Party_GetMonByIndex(args->displayParty, sPreviewRow);
-    int slot = sPreviewSlot;
-    if (sPreviewReplacesRow) {
+    struct PartyPokemon *candidate = Party_GetMonByIndex(args->displayParty, gBattleBoxRoster.previewRow);
+    int slot = gBattleBoxRoster.previewSlot;
+    if (gBattleBoxRoster.previewReplacesRow) {
         struct PartyPokemon *last = Party_GetMonByIndex(party, slot);
-        CopyPokemonToPokemon(last, &sDisplaced[slot]);
+        CopyPokemonToPokemon(last, &gBattleBoxRoster.displaced[slot]);
         CopyPokemonToPokemon(candidate, last);
         for (unsigned i = 0; i < NELEMS(battle->sp->obtained_exp_right_flag); i++)
             battle->sp->obtained_exp_right_flag[i] &= ~(1U << slot);
@@ -242,35 +144,35 @@ BOOL BattleBoxSpike_ValidateShift(void *menu)
         order[slot] = slot;
     }
     sBattleParty = party;
-    struct BattleBoxLoan *loan = &sLoans[slot];
+    struct BattleBoxLoan *loan = &gBattleBoxRoster.loans[slot];
     loan->used = TRUE;
-    loan->box = sBrowseBox;
-    loan->boxSlot = sBrowseSlot;
-    loan->fieldOrigin = sPreviewOrigin;
-    loan->displaced = sPreviewReplacesRow ? slot : -1;
-    sBoxOccupant[slot] = loan->displaced;
-    if (sPreviewOrigin >= 0) {
-        sReturnedField |= 1U << sPreviewOrigin;
+    loan->box = gBattleBoxRoster.browseBox;
+    loan->boxSlot = gBattleBoxRoster.browseSlot;
+    loan->fieldOrigin = gBattleBoxRoster.previewOrigin;
+    loan->displaced = gBattleBoxRoster.previewReplacesRow ? slot : -1;
+    gBattleBoxRoster.boxOccupant[slot] = loan->displaced;
+    if (gBattleBoxRoster.previewOrigin >= 0) {
+        sReturnedField |= 1U << gBattleBoxRoster.previewOrigin;
         // The original loan owns this coordinate. Update its visible occupant.
         for (int i = 0; i < 6; i++) {
-            if (i != slot && sLoans[i].used && sLoans[i].fieldOrigin < 0
-                && sLoans[i].box == loan->box && sLoans[i].boxSlot == loan->boxSlot) {
-                sBoxOccupant[i] = loan->displaced;
+            if (i != slot && gBattleBoxRoster.loans[i].used && gBattleBoxRoster.loans[i].fieldOrigin < 0
+                && gBattleBoxRoster.loans[i].box == loan->box && gBattleBoxRoster.loans[i].boxSlot == loan->boxSlot) {
+                gBattleBoxRoster.boxOccupant[i] = loan->displaced;
                 break;
             }
         }
-        loan->startItem = GetMonData(Party_GetMonByIndex(sBattleSetup->party[BATTLER_PLAYER], sPreviewOrigin),
+        loan->startItem = GetMonData(Party_GetMonByIndex(sBattleSetup->party[BATTLER_PLAYER], gBattleBoxRoster.previewOrigin),
             MON_DATA_HELD_ITEM, NULL);
     } else {
         loan->startItem = GetMonData(candidate, MON_DATA_HELD_ITEM, NULL);
     }
-    sPreviewRow = -1;
+    gBattleBoxRoster.previewRow = -1;
     return TRUE;
 }
 
 int BattleBoxSpike_CycleMon(void *menu, int selection, int direction)
 {
-    if (sPreviewRow >= 0)
+    if (gBattleBoxRoster.previewRow >= 0)
         return 0xFF;
     return BattleBoxSpike_NativeCycleMon(menu, selection, direction);
 }
@@ -325,16 +227,16 @@ static void BattleBoxSpike_RefreshParty(void *menu, int removedRow)
 
 int BattleBoxSpike_ReturnToParty(void *menu)
 {
-    if (sPreviewRow >= 0) {
+    if (gBattleBoxRoster.previewRow >= 0) {
         struct BattleBoxSpikeMenuArgs *args = *(struct BattleBoxSpikeMenuArgs **)menu;
-        if (sPreviewReplacesRow)
-            CopyPokemonToPokemon(&sPreviewOriginal, Party_GetMonByIndex(args->displayParty, sPreviewRow));
+        if (gBattleBoxRoster.previewReplacesRow)
+            CopyPokemonToPokemon(&gBattleBoxRoster.previewOriginal, Party_GetMonByIndex(args->displayParty, gBattleBoxRoster.previewRow));
         else
-            Party_RemoveMon(args->displayParty, sPreviewRow);
-        args->slotMap[sPreviewRow] = sPreviousSlotMap;
-        args->selection = sPreviousSelection;
-        int removedRow = sPreviewReplacesRow ? -1 : sPreviewRow;
-        sPreviewRow = -1;
+            Party_RemoveMon(args->displayParty, gBattleBoxRoster.previewRow);
+        args->slotMap[gBattleBoxRoster.previewRow] = gBattleBoxRoster.previousSlotMap;
+        args->selection = gBattleBoxRoster.previousSelection;
+        int removedRow = gBattleBoxRoster.previewReplacesRow ? -1 : gBattleBoxRoster.previewRow;
+        gBattleBoxRoster.previewRow = -1;
         sReopenPicker = TRUE;
         BattleBoxSpike_RefreshParty(menu, removedRow);
     }
@@ -391,7 +293,7 @@ int BattleBoxSpike_HandleMenu(void *menu)
         && HandleLoadOverlay(OVERLAY_BATTLE_BOX_PICKER, 2)) {
         sOwnsPickerOverlay = TRUE;
         if (sPickerApi->open(args->heap, prompt, palette, sBattleSetup->storagePC,
-            reopen ? sBrowseBox : -1, reopen ? sBrowseSlot : 0)) {
+            reopen ? gBattleBoxRoster.browseBox : -1, reopen ? gBattleBoxRoster.browseSlot : 0)) {
             if (!reopen)
                 PlaySE(SEQ_SE_DP_SELECT);
             return MENU_WAIT_FOR_PARTY_INPUT;
@@ -418,16 +320,16 @@ static void BattleBoxSpike_DepositResult(struct PartyPokemon *mon, PCStorage *st
 
 u16 BattleBoxSpike_GetStartItem(const struct Party *party, int slot, u16 startItem)
 {
-    if (party == sBattleParty && sLoans[slot].used)
-        return sLoans[slot].startItem;
+    if (party == sBattleParty && gBattleBoxRoster.loans[slot].used)
+        return gBattleBoxRoster.loans[slot].startItem;
     return startItem;
 }
 
 struct PartyPokemon *BattleBoxSpike_GetParkedMon(const struct Party *party, int slot)
 {
-    if (party == sBattleParty && sLoans[slot].used && sLoans[slot].displaced >= 0
+    if (party == sBattleParty && gBattleBoxRoster.loans[slot].used && gBattleBoxRoster.loans[slot].displaced >= 0
         && !(sReturnedField & (1U << slot)))
-        return &sDisplaced[slot];
+        return &gBattleBoxRoster.displaced[slot];
     return NULL;
 }
 
@@ -459,28 +361,26 @@ void BattleBoxSpike_CopyPartyResult(struct Party *from, struct Party *to)
         }
         int count = from->count < 6 ? from->count : 6;
         for (int i = 0; i < count; i++) {
-            const struct BattleBoxLoan *loan = &sLoans[i];
+            const struct BattleBoxLoan *loan = &gBattleBoxRoster.loans[i];
             if (!loan->used)
                 continue;
             struct PartyPokemon *mon = Party_GetMonByIndex(from, i);
             if (loan->fieldOrigin >= 0)
-                CopyPokemonToPokemon(mon, &sDisplaced[loan->fieldOrigin]);
+                CopyPokemonToPokemon(mon, &gBattleBoxRoster.displaced[loan->fieldOrigin]);
             else
                 BattleBoxSpike_DepositResult(mon, sBattleSetup->storagePC, loan->box, loan->boxSlot);
         }
         for (int i = count - 1; i >= 0; i--) {
-            if (!sLoans[i].used)
+            if (!gBattleBoxRoster.loans[i].used)
                 continue;
-            if (sLoans[i].displaced >= 0)
-                CopyPokemonToPokemon(&sDisplaced[i], Party_GetMonByIndex(from, i));
+            if (gBattleBoxRoster.loans[i].displaced >= 0)
+                CopyPokemonToPokemon(&gBattleBoxRoster.displaced[i], Party_GetMonByIndex(from, i));
             else
                 Party_RemoveMon(from, i);
         }
         if (sHasPendingCapture)
             Party_AddMon(from, &sPendingCapture);
-        sBattleSetup = NULL;
-        sBattleParty = NULL;
-        sHasPendingCapture = FALSE;
+        BattleBoxSpike_ReleaseRoster();
     }
     BattleBoxSpike_NativePartyCopy(from, to);
 }

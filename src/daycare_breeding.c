@@ -1,7 +1,7 @@
+#include "constants/file.h"
 #include "constants/maps.h"
-#include "constants/save_arrays.h"
 #include "daycare_training.h"
-#include "pokemon_storage_system.h"
+#include "overlay.h"
 #include "save.h"
 #include "script.h"
 
@@ -127,7 +127,7 @@ void DaycareBreeding_Tick(void *save, Daycare *daycare)
     Heap_Free(scratch);
 }
 
-static void PopEgg(struct DaycareEggQueue *queue)
+void LONG_CALL DaycareBreeding_PopEgg(struct DaycareEggQueue *queue)
 {
     BoxMonInit(&queue->eggs[queue->head]);
     queue->head = (queue->head + 1) % DAYCARE_EGG_CAPACITY;
@@ -138,7 +138,7 @@ void DaycareBreeding_DeclineAll(void *save)
 {
     struct DaycareEggQueue *queue = EggQueue(save);
     while (EggCount(queue) != 0) {
-        PopEgg(queue);
+        DaycareBreeding_PopEgg(queue);
     }
     Save_Daycare_Get(save)->egg_pid = 0;
 }
@@ -165,14 +165,14 @@ BOOL DaycareBreeding_ScrCmdDecline(SCRIPTCONTEXT *ctx)
     void *save = ctx->fsys->savedata;
     struct DaycareEggQueue *queue = EggQueue(save);
     if (EggCount(queue) != 0) {
-        PopEgg(queue);
+        DaycareBreeding_PopEgg(queue);
     } else {
         Save_Daycare_Get(save)->egg_pid = 0;
     }
     return FALSE;
 }
 
-u8 DaycareBreeding_GetPendingEggCount(void *save)
+u8 LONG_CALL DaycareBreeding_GetPendingEggCount(void *save)
 {
     Daycare *daycare = Save_Daycare_Get(save);
     // Materialize a legacy pending egg before allowing either destination.
@@ -187,7 +187,7 @@ static struct BoxPokemon *QueuedEgg(struct DaycareEggQueue *queue, u8 index)
     return &queue->eggs[(queue->head + index) % DAYCARE_EGG_CAPACITY];
 }
 
-static BOOL CollectToParty(struct DaycareEggQueue *queue, struct Party *party, u8 quantity)
+BOOL LONG_CALL DaycareBreeding_CollectToParty(struct DaycareEggQueue *queue, struct Party *party, u8 quantity)
 {
     if (quantity > party->maxPossibleCount - party->count) {
         return FALSE;
@@ -211,59 +211,23 @@ static BOOL CollectToParty(struct DaycareEggQueue *queue, struct Party *party, u
     return TRUE;
 }
 
-static BOOL CollectToPC(struct DaycareEggQueue *queue, PCStorage *storage, u8 quantity)
-{
-    struct BoxPokemon *destinations[DAYCARE_EGG_CAPACITY];
-    u8 boxes[DAYCARE_EGG_CAPACITY];
-    u8 found = 0;
-    for (u32 offset = 0; offset < NUM_PC_BOXES && found < quantity; offset++) {
-        u32 box = (storage->curBox + offset) % NUM_PC_BOXES;
-        for (u32 slot = 0; slot < MONS_PER_BOX && found < quantity; slot++) {
-            struct BoxPokemon *destination = PCStorage_GetMonByIndexPair(storage, box, slot);
-            if (GetBoxMonData(destination, MON_DATA_SPECIES, NULL) == SPECIES_NONE) {
-                destinations[found] = destination;
-                boxes[found++] = box;
-            }
-        }
-    }
-    if (found != quantity) {
-        return FALSE;
-    }
-    for (u8 i = 0; i < quantity; i++) {
-        struct BoxPokemon *egg = QueuedEgg(queue, i);
-        RestoreBoxMonPP(egg);
-        memcpy(destinations[i], egg, sizeof(*egg));
-        PCStorage_SetBoxModified(storage, boxes[i]);
-    }
-    return TRUE;
-}
+// The ROM packer binds this entry after linking the field extension.
+u32 DaycareEggCollectFieldAddr;
 
 u8 DaycareBreeding_CollectAll(void *save)
 {
-    struct DaycareEggQueue *queue = EggQueue(save);
-    u8 quantity = DaycareBreeding_GetPendingEggCount(save);
-    if (quantity == 0) {
+    typedef u8 (*DaycareFieldCollect)(void *);
+    if (!DaycareEggCollectFieldAddr || !IsOverlayLoaded(OVERLAY_FIELD_EXTENSION))
         return 0;
-    }
-    u8 destination = 1;
-    if (!CollectToParty(queue, SaveData_GetPlayerPartyPtr(save), quantity)) {
-        destination = 2;
-        if (!CollectToPC(queue, SaveArray_Get(save, SAVE_PC_STORAGE), quantity)) {
-            return 0;
-        }
-    }
-    for (u8 i = 0; i < quantity; i++) {
-        PopEgg(queue);
-    }
-    return destination;
+    return ((DaycareFieldCollect)DaycareEggCollectFieldAddr)(save);
 }
 
 BOOL DaycareBreeding_ScrCmdCollect(SCRIPTCONTEXT *ctx)
 {
     void *save = ctx->fsys->savedata;
     if (DaycareBreeding_GetPendingEggCount(save) > 0
-        && CollectToParty(EggQueue(save), SaveData_GetPlayerPartyPtr(save), 1)) {
-        PopEgg(EggQueue(save));
+        && DaycareBreeding_CollectToParty(EggQueue(save), SaveData_GetPlayerPartyPtr(save), 1)) {
+        DaycareBreeding_PopEgg(EggQueue(save));
     }
     return FALSE;
 }

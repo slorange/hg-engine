@@ -8,7 +8,10 @@ BOOL DaycareTraining_IsPerfect(struct BoxPokemon *mon);
 BOOL LONG_CALL Daycare_SanitizeMon(FieldSystem *field, struct PartyPokemon *mon);
 BOOL DaycarePC_HandleScript(SCRIPTCONTEXT *ctx, u16 action);
 void DaycareBreeding_Tick(void *save, Daycare *daycare);
-u8 DaycareBreeding_GetPendingEggCount(void *save);
+struct DaycareEggQueue;
+u8 LONG_CALL DaycareBreeding_GetPendingEggCount(void *save);
+BOOL LONG_CALL DaycareBreeding_CollectToParty(struct DaycareEggQueue *queue, struct Party *party, u8 quantity);
+void LONG_CALL DaycareBreeding_PopEgg(struct DaycareEggQueue *queue);
 u8 DaycareBreeding_CollectAll(void *save);
 void DaycareBreeding_DeclineAll(void *save);
 #define EV_CAMP_STAT_COUNT 6

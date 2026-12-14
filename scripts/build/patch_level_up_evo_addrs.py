@@ -68,6 +68,7 @@ def main():
         ("FieldPickup_FieldRun", "FieldPickupFieldAddr", False),
         ("DaycarePC_FieldDeposit", "DaycarePCDepositFieldAddr", False),
         ("EVCamp_FieldRun", "EVCampFieldAddr", True),
+        ("DaycareBreeding_FieldCollectAll", "DaycareEggCollectFieldAddr", True),
     ):
         if optional:
             # Both ends are omitted when ALLOW_SAVE_CHANGES is disabled.

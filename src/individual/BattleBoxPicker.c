@@ -1,3 +1,4 @@
+#include "battle.h"
 #include "battle_box_picker.h"
 #include "constants/buttons.h"
 #include "constants/file.h"
@@ -66,10 +67,121 @@ struct BattleBoxPicker {
 
 extern void *LONG_CALL Heap_Alloc(u32 heap, u32 size);
 
-// Overlay 8 owns the sub-engine BG0 character memory and its 32x32 text map.
-// Keep its backing data intact so the stock party and action screens can resume.
+extern void LONG_CALL CopyPokemonToPokemon(const struct PartyPokemon *from, struct PartyPokemon *to);
+
+struct ExpHeapFreeBlock {
+    u32 signatureAndFlags;
+    u32 size;
+    struct ExpHeapFreeBlock *previous;
+    struct ExpHeapFreeBlock *next;
+};
+
+static BOOL BattleBoxPicker_AllocDisplaced(u32 size)
+{
+    if (gBattleBoxRoster.displaced != NULL)
+        return TRUE;
+
+    // The main heap survives overlay swaps and battle teardown. The native
+    // allocator can reset the game on failure, so check a contiguous block
+    // including its 16-byte heap header while interrupts are disabled.
+    u32 irq = OS_DisableInterrupts();
+    const u8 *heap = sHeapInfo.heapHandles[sHeapInfo.heapIdxs[HEAPID_MAIN_HEAP]];
+    const struct ExpHeapFreeBlock *block = *(const struct ExpHeapFreeBlock *const *)(heap + 0x24);
+    for (; block != NULL; block = block->next) {
+        if (block->size >= size + 0x10) {
+            gBattleBoxRoster.displaced = Heap_Alloc(HEAPID_MAIN_HEAP, size);
+            break;
+        }
+    }
+    OS_RestoreInterrupts(irq);
+    return gBattleBoxRoster.displaced != NULL;
+}
+
+static struct BoxPokemon *BattleBoxPicker_BoxOccupant(PCStorage *storage, int box, int slot, int *origin)
+{
+    *origin = -1;
+    for (int i = 0; i < 6; i++) {
+        if (!gBattleBoxRoster.loans[i].used || gBattleBoxRoster.loans[i].fieldOrigin >= 0 || gBattleBoxRoster.loans[i].box != box || gBattleBoxRoster.loans[i].boxSlot != slot)
+            continue;
+        if (gBattleBoxRoster.boxOccupant[i] >= 0) {
+            *origin = gBattleBoxRoster.boxOccupant[i];
+            return &gBattleBoxRoster.displaced[*origin].box;
+        }
+        return NULL;
+    }
+    return PCStorage_GetMonByIndexPair(storage, box, slot);
+}
+
+static int BattleBoxPicker_Preview(struct BattleBoxSpikeMenuArgs *args, PCStorage *storage, int box, int boxSlot)
+{
+    struct BattleSystem *battle = args->battle;
+    struct Party *party = BattleWorkPokePartyGet(battle, BATTLER_PLAYER);
+    int slot = party->count;
+    int selection = args->displayParty->count;
+    int capacity = NELEMS(party->members);
+
+    if (storage == NULL || battle->storage != storage || slot < 1 || slot > capacity
+        || slot != selection
+        || args->displayParty == party)
+        return -1;
+
+    BOOL full = slot == capacity;
+    int active = battle->sp->sel_mons_no[BATTLER_PLAYER];
+    BattleBoxSpike_RecordSendOut(battle, BATTLER_PLAYER, active);
+    if (full) {
+        do {
+            slot--;
+        } while (slot >= 0 && (slot == active || gBattleBoxRoster.loans[slot].used || (gBattleBoxRoster.entered & (1U << slot))));
+        if (slot < 0)
+            return -1;
+        for (selection = 0; selection < capacity; selection++) {
+            if (args->slotMap[selection] == slot)
+                break;
+        }
+        if (selection == capacity)
+            return -1;
+    } else if (selection >= args->displayParty->maxPossibleCount) {
+        return -1;
+    }
+
+    int origin;
+    struct BoxPokemon *boxed = BattleBoxPicker_BoxOccupant(storage, box, boxSlot, &origin);
+    if (boxed == NULL || !GetBoxMonData(boxed, MON_DATA_SPECIES_EXISTS, NULL)
+        || GetBoxMonData(boxed, MON_DATA_IS_EGG, NULL) || boxed->checksum_fail)
+        return -1;
+
+    if (full && !BattleBoxPicker_AllocDisplaced(sizeof(*gBattleBoxRoster.displaced) * capacity))
+        return -1;
+
+    struct PartyPokemon candidate;
+    memset(&candidate, 0, sizeof(candidate));
+    if (origin >= 0)
+        CopyPokemonToPokemon(&gBattleBoxRoster.displaced[origin], &candidate);
+    else
+        CopyBoxPokemonToPokemon(boxed, &candidate);
+    if (full) {
+        struct PartyPokemon *row = Party_GetMonByIndex(args->displayParty, selection);
+        CopyPokemonToPokemon(row, &gBattleBoxRoster.previewOriginal);
+        CopyPokemonToPokemon(&candidate, row);
+    } else if (!Party_AddMon(args->displayParty, &candidate)) {
+        return -1;
+    }
+    gBattleBoxRoster.previousSelection = args->selection;
+    gBattleBoxRoster.previousSlotMap = args->slotMap[selection];
+    args->slotMap[selection] = slot;
+    gBattleBoxRoster.previewRow = selection;
+    gBattleBoxRoster.previewSlot = slot;
+    gBattleBoxRoster.previewOrigin = origin;
+    gBattleBoxRoster.previewReplacesRow = full;
+    gBattleBoxRoster.browseBox = box;
+    gBattleBoxRoster.browseSlot = boxSlot;
+    return selection;
+}
+
 static void BattleBoxPicker_Draw(void);
 
+// Overlay 8 owns the sub-engine BG0 character memory and its 32x32 text map.
+// Keep its backing data intact so the stock party and action screens can resume.
 static BOOL BattleBoxPicker_Open(u32 heap, const struct Window *prompt,
     const struct BattleBoxPaletteBuffer *paletteBuffers, PCStorage *storage, int box, int slot)
 {
@@ -389,7 +501,7 @@ static void BattleBoxPicker_Draw(void)
     memset(picker->iconPalette, 0, sizeof(picker->iconPalette));
     for (int i = 0; i < MONS_PER_BOX; i++) {
         int origin;
-        BattleBoxPicker_DrawIcon(i, BattleBoxSpike_BoxOccupant(storage, picker->box, i, &origin));
+        BattleBoxPicker_DrawIcon(i, BattleBoxPicker_BoxOccupant(storage, picker->box, i, &origin));
     }
 
     BattleBoxPicker_Button(2, PICKER_FOOTER, 74, "A Select", 8);
@@ -434,7 +546,7 @@ static int BattleBoxPicker_Input(struct BattleBoxSpikeMenuArgs *args, u32 *actio
         slot = (slot + PICKER_COLUMNS) % MONS_PER_BOX;
 
     if (select) {
-        int selection = BattleBoxSpike_Preview(args, box, slot);
+        int selection = BattleBoxPicker_Preview(args, picker->storage, box, slot);
         if (selection >= 0) {
             BattleBoxPicker_Close(actionPlanes);
             return selection;
