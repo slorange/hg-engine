@@ -131,3 +131,4 @@ All Pokémon Centers have the following:
 - Solve all four Ruins of Alph picture puzzles to release new roamers!?
 - **Roamer escape** — Sleeping and frozen roamers stay in battle.
 - Arceus Plates can be used to change a Pokemon's Hidden Power type, and the plates have been buffed as held items from 20% type boost to 35%.
+- Removed Trainer phone calls

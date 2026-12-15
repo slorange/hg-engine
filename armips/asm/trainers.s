@@ -1,6 +1,17 @@
 .nds
 .thumb
 
+// Random Pokegear calls only. Keep the two non-trainer caller types
+// (10 and 11), skipping regular trainers (0), Gym Leaders (12) and Irwin (14).
+.open "base/overlay/overlay_0002.bin", 0x02245B80
+.org 0x02252078
+    cmp r0, #10
+    beq 0x0225208C // add candidate
+    cmp r0, #11
+    beq 0x0225208C
+    b 0x02252096 // next contact
+.close
+
 // mikelan98 originally found this offset, for trainer name length limiter
 
 .open "base/arm9.bin", 0x02000000
