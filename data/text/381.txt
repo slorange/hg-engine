@@ -251,3 +251,4 @@ We’ve received reports of a\nmysterious Plate somewhere in Ice\rPath. Would yo
 We’ve received reports of a\nmysterious Plate somewhere in\rDragon’s Den. Would you mind\ninvestigating?
 We’ve received reports of a\nmysterious Plate somewhere in\rDark Cave. Would you mind\ninvestigating?
 You’ve registered every Plate we\nhave a location report for. We’ll\rkeep looking for more leads.
+Two mysterious Unown have\nappeared on your Pokégear Map!

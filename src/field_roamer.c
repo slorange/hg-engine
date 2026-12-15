@@ -164,6 +164,13 @@ enum {
     ALPH_PUZZLE_LAST_FLAG = 2426,
 };
 
+struct RoamerAdjacency {
+    u16 count;
+    u16 neighbors[6];
+};
+
+extern const struct RoamerAdjacency NativeRoamerAdjacency[ROAMER_LOC_COUNT];
+
 void LONG_CALL UpdateNativeRoamerLocationHistory(void *roamerSave, u32 map);
 void LONG_CALL CopyWildBattleResultToField(struct BattleSetup *setup, FieldSystem *field);
 BOOL LONG_CALL Save_VarsFlags_CheckFlagInArray(struct ScriptState *flags, u16 id);
@@ -179,14 +186,46 @@ static BOOL AllAlphPuzzlesSolved(void *save)
     return TRUE;
 }
 
-static void MoveUnownRoamer(u8 *route)
+static void RelocateUnownRoamer(u8 *route, u8 region, u16 previousMap)
 {
-    if (*route == 0 || *route > 16) {
-        *route = 1 + gf_rand() % 16;
-    } else {
-        u8 next = 1 + gf_rand() % 15;
-        *route = next + (next >= *route);
+    u8 next;
+    do {
+        next = 1 + gf_rand() % NELEMS(sUnownRoamerMaps[0]);
+    } while (next == *route || sUnownRoamerMaps[region][next - 1] == previousMap);
+    *route = next;
+}
+
+static void MoveUnownRoamer(u8 *route, u8 region, u16 previousMap)
+{
+    if (*route != 0 && *route <= NELEMS(sUnownRoamerMaps[0]) && gf_rand() % 16 != 0) {
+        u16 currentMap = sUnownRoamerMaps[region][*route - 1];
+        u8 nativeIndex = region ? ROAMER_LOC_R01 + currentMap - MAP_R01 : currentMap - MAP_R29;
+        const struct RoamerAdjacency *connections = &NativeRoamerAdjacency[nativeIndex];
+        u8 candidates[NELEMS(connections->neighbors)];
+        u8 count = 0;
+        for (u8 i = 0; i < connections->count; i++) {
+            u16 neighbor = connections->neighbors[i];
+            // Cross Routes 12 and 18 without placing the roamer on those routes.
+            if (neighbor == ROAMER_LOC_R12) {
+                neighbor = nativeIndex == ROAMER_LOC_R13 ? ROAMER_LOC_R11 : ROAMER_LOC_R13;
+            } else if (neighbor == ROAMER_LOC_R18) {
+                neighbor = nativeIndex == ROAMER_LOC_R17 ? ROAMER_LOC_R15 : ROAMER_LOC_R17;
+            }
+            if (region && (neighbor < ROAMER_LOC_KANTO_START || neighbor > ROAMER_LOC_R17)) {
+                continue;
+            }
+            u16 nextMap = region ? MAP_R01 + neighbor - ROAMER_LOC_R01 : MAP_R29 + neighbor;
+            if (nextMap != previousMap) {
+                u8 nextRoute = region ? nextMap - MAP_R01 + 1 : nextMap - MAP_R29 + 1;
+                candidates[count++] = nextRoute - (region && nextMap > MAP_R12);
+            }
+        }
+        if (count != 0) {
+            *route = candidates[gf_rand() % count];
+            return;
+        }
     }
+    RelocateUnownRoamer(route, region, previousMap);
 }
 
 static void UpdateUnownRoamerRoutes(void *save, struct SAVE_MISC_DATA *misc, u16 map)
@@ -198,12 +237,13 @@ static void UpdateUnownRoamerRoutes(void *save, struct SAVE_MISC_DATA *misc, u16
         return;
     }
 
+    u16 previousMap = misc->unownRoamerLastMap - 1;
     misc->unownRoamerLastMap = map + 1;
     const struct Save_DexData *dex = SaveData_GetDexPtr(save);
     for (u8 i = 0; i < 2; i++) {
         if (misc->unownRoamerRoute[i] != UNOWN_ROAMER_KNOCKED_OUT
             && !Pokedex_HasCaughtUnownForm(dex, UNOWN_ROAMER_FIRST_FORM + i)) {
-            MoveUnownRoamer(&misc->unownRoamerRoute[i]);
+            MoveUnownRoamer(&misc->unownRoamerRoute[i], i, previousMap);
         }
     }
 }
@@ -298,7 +338,7 @@ void UnownRoamer_FinishBattle(struct BattleSetup *setup, FieldSystem *field)
                 } else if (outcome != BATTLE_OUTCOME_MON_CAUGHT) {
                     state->hp = hp;
                     state->status = GetMonData(mon, MON_DATA_STATUS, NULL);
-                    MoveUnownRoamer(route);
+                    RelocateUnownRoamer(route, index, 0);
                 }
             }
         }
@@ -316,7 +356,7 @@ void UnownRoamer_RecordLeagueClear(HallOfFame *hof, struct Party *party, struct 
     struct SAVE_MISC_DATA *misc = Sav2_Misc_get(save);
     for (u8 i = 0; i < 2; i++) {
         if (misc->unownRoamerRoute[i] == UNOWN_ROAMER_KNOCKED_OUT) {
-            MoveUnownRoamer(&misc->unownRoamerRoute[i]);
+            RelocateUnownRoamer(&misc->unownRoamerRoute[i], i, 0);
         }
     }
 }

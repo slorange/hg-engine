@@ -3,6 +3,7 @@
 .include "armips/include/scriptmacros.s"
 .include "armips/include/soundeffects.s"
 .include "armips/include/vars.s"
+.include "armips/include/unown_roamer_release.inc"
 
 .macro advice_option,count,threshold,label,reply
     compare count, threshold
@@ -49,7 +50,9 @@ _unown:
     advice_option VAR_SPECIAL_x8000, 8, 159, 190
     advice_option VAR_SPECIAL_x8000, 12, 160, 191
     advice_option VAR_SPECIAL_x8000, 16, 161, 192
-    advice_option VAR_SPECIAL_x8000, 20, 162, 193
+    goto_if_unown_roamers_locked _unown_after_roamers
+    AddListOption 162, 255, 193
+_unown_after_roamers:
     advice_option VAR_SPECIAL_x8000, 28, 163, 194
     call _choose
     compare VAR_SPECIAL_x8006, 185

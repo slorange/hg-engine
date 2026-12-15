@@ -719,15 +719,19 @@ def load_vanilla_map_overlay():
 def prepare_map_overlay(table_path, overlay_path):
     vanilla_size = 0x13BC0
     selector_size = 0x20
+    marker_code_size = 0x100
+    expanded_size = vanilla_size + selector_size + marker_code_size
     entry = 101 * 0x20
     with table_path.open("r+b") as table:
         table.seek(entry)
         _, address, size, _, _, _, _, flags = struct.unpack("<8I", table.read(0x20))
-        if size == vanilla_size + selector_size and not flags & 0x01000000:
+        if address != 0x021E7740:
+            raise ValueError("Unexpected Town Map overlay address")
+        if size == expanded_size and not flags & 0x01000000:
             if overlay_path.stat().st_size != size:
                 raise ValueError("Town Map overlay size does not match its expanded table entry")
             return
-        if address != 0x021E7740 or size != vanilla_size:
+        if size not in (vanilla_size, vanilla_size + selector_size):
             raise ValueError("Unexpected Town Map overlay layout")
 
         if flags & 0x01000000:
@@ -738,9 +742,9 @@ def prepare_map_overlay(table_path, overlay_path):
         if len(data) != size:
             raise ValueError("Town Map overlay does not match the extracted ARM9 overlay table")
 
-        overlay_path.write_bytes(data + bytes(selector_size))
+        overlay_path.write_bytes(data + bytes(expanded_size - size))
         table.seek(entry + 8)
-        table.write(struct.pack("<I", size + selector_size))
+        table.write(struct.pack("<I", expanded_size))
         table.seek(entry + 0x1C)
         table.write(struct.pack("<I", flags & 0xFE000000))
 
