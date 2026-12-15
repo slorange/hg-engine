@@ -14,7 +14,7 @@
 | [World-3. HMs and Field Moves](#world-3-hms-and-field-moves) | IMPLEMENTED |
 | [World-4. Accelerated day/night cycle](#world-4-accelerated-daynight-cycle) | IMPLEMENTED |
 | [World-5. Shared Pokémon Center Hub](#world-5-shared-pokémon-center-hub) | IMPLEMENTED |
-| [World-6. Unown collection quest](#world-6-unown-collection-quest) | PARTIALLY IMPLEMENTED |
+| [World-6. Unown collection quest](#world-6-unown-collection-quest) | IMPLEMENTED |
 | [World-7. Pokémon Research Society](#world-7-pokémon-research-society) | PARTIALLY IMPLEMENTED |
 | [World-8. Day Care, Breeding & EV Training](#world-8-day-care-breeding--ev-training) | IMPLEMENTED |
 | Living trainers & interactions | Moved — [Future-10](DESIGN-FUTURE.md#future-10-living-trainers--interactions) |
@@ -180,7 +180,7 @@ Individual Centers’ NPCs do not carry over into the shared interior. The actua
 
 # World-6. Unown collection quest
 
-**Status: PARTIALLY IMPLEMENTED**
+**Status: IMPLEMENTED**
 
 Collect all **28 Unown forms** across Johto and Kanto on a fresh run. Each **unique form caught** and registered in the Pokédex **permanently** improves **all Unown** and increases **Hidden Power's base power for every Pokémon**. Wild encounters provide all 28 forms.
 

@@ -246,6 +246,14 @@ def main():
     assert m.call('CreateEcologyWildMon',0,0,31)==0 and not m.loaded
     assert bytes(m.uc.mem_read(SERVICE,len(sentinel)))==sentinel, 'load failure must not overwrite another overlay'
     m.fail_load=False
+    # Route 10's scripted Zapdos must survive a stale land-method byte.
+    m.bank = m.banks[0]
+    m.mons[MON] = {F['MON_DATA_SPECIES']: 145, F['MON_DATA_LEVEL']: 50}
+    m.uc.mem_write(0x021FF944, b'\x01')
+    assert m.call('WildEncounterFinalize', MON, 145) == 145
+    assert m.mons[MON][F['MON_DATA_SPECIES']] == 145
+    assert m.mons[MON][F['MON_DATA_LEVEL']] == 50
+    m.uc.mem_write(0x021FF944, b'\x00')
     # Every supported method runs real ecology selection, stage/level, held
     # items and finalization against the packed field tables and compat blob.
     for method,rod in ((0,0),(1,0),(2,0),(2,1),(2,2),(3,0),(4,0)):

@@ -55,7 +55,7 @@ The matrix below is the target for **where** each item category may appear. **Be
 </tbody>
 </table>
 
-Shops, Bug Catching Contest, Game Corner, and randomized ground and hidden items are implemented. Pokéathlon, Battle Frontier, and Pokédex rewards are planned.
+Shops, Bug Catching Contest, Game Corner, Pokédex rewards, and randomized ground and hidden items are implemented. Pokéathlon and Battle Frontier are planned.
 
 Additional consideration is needed for Pickup ability.
 
@@ -87,15 +87,15 @@ Caught Pokédex entries contribute toward [Research Society milestones](DESIGN-W
 
 ## Mints, Bottle Caps, Ability Capsules and Patches
 
-**Status: PARTIALLY IMPLEMENTED** — Mints, Ability Capsules, and Ability Patches can appear in ground and hidden pickups. Bottle Caps can also appear there and are currently sellable items without a training effect. Effort-gated renewable postgame sources follow the matrix above.
+**Status: IMPLEMENTED** — Mints, both types of Bottle Cap, Ability Capsules, and Ability Patches can appear in ground and hidden pickups. Effort-gated renewable postgame sources follow the matrix above.
 
-**Mints.** Using one stores that nature and consumes the Mint. The summary screen shows the new nature. Stat calculation still uses the personality nature, so battles do too.
+**Mints.** Using a Mint immediately recalculates the Pokémon’s stats using the Mint’s nature. The summary screen reflects the change, and battles use the updated stats. The Pokémon keeps its original nature for other purposes. Consumed on use.
 
 **Ability Capsule.** Swaps the two regular abilities when the species has two different ones. A Hidden Ability blocks it. Consumed on use.
 
 **Ability Patch.** Switches between the regular ability and the Hidden Ability when the species has one. Consumed on use.
 
-**Bottle Caps.** Silver and Gold Caps cannot be used. Hyper Training is not implemented.
+**Bottle Caps.** A Silver Bottle Cap raises one IV of your choice to 31. A Gold Bottle Cap sets all six IVs to 31. Stats update immediately. A cap is consumed only if at least one IV improves.
 
 **Hidden Power** type is set by using an Arceus Plate on the Pokémon. The plate stays in the bag ([World-7](DESIGN-WORLD.md#hidden-power)). Until then, the type stays IV-dependent. The Unown collection scales Hidden Power’s power ([World-6](DESIGN-WORLD.md#world-6-unown-collection-quest)).
 

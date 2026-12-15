@@ -10,6 +10,9 @@
 #include "save.h"
 #include "wild_encounter_finalize.h"
 #include "wild_level_caps.h"
+#ifdef IMPLEMENT_WILD_BERRY_HOLD
+#include "wild_berry_hold.h"
+#endif
 
 #ifdef IMPLEMENT_ECOLOGY_GENERATION
 #include "ecology/ecology_script.h"
@@ -154,7 +157,9 @@ static u16 WildEncounterApplySpecies(struct PartyPokemon *pp, u16 vanillaTableSp
     if (useExplicitMethod) {
         species = EcologyApplySpeciesWithLeadAbility(vanillaTableSpecies, ecologyMethod, ability);
     } else {
-        species = EcologyApplyGrassSpeciesOverride(vanillaTableSpecies);
+        // Scripted battles supply their own species. Regular encounters pass
+        // an explicit method and no longer initialize the old method scratch byte.
+        species = vanillaTableSpecies;
     }
 #else
     (void)ecologyMethod;
@@ -261,11 +266,17 @@ static u16 WildEncounterFinishMon(struct PartyPokemon *pp, u16 vanillaTableSpeci
         UnownRoamer_PrepareMon(pp, form);
         ApplyWildEncounterLevelAndStage(pp, UNOWN_ROAMER_LEVEL, FALSE);
         UnownRoamer_RestoreCondition(pp, form);
-    } else {
+    } else if (useExplicitMethod) {
         ApplyWildDistanceLevelCapWithLeadAbility(pp, ability);
         if (lead != NULL) {
             ApplyLeadPersonality(pp, lead, ability, ivs);
         }
+    } else {
+        // Static encounters already have their scripted level and experience.
+        RecalcPartyPokemonStats(pp);
+#ifdef IMPLEMENT_WILD_BERRY_HOLD
+        WildMonApplyHeldItemForEncounter(pp);
+#endif
     }
     WildEncounterApplyPlayerOtId(pp);
     ResetPartyPokemonAbility(pp);

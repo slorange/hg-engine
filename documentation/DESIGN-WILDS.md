@@ -24,7 +24,7 @@
 
 # Wilds-1. Starting-City Distance-Based Wild Level Caps
 
-**Status: PARTICIALLY IMPLEMENTED**
+**Status: IMPLEMENTED***
 
 Each area’s **maximum wild level** comes from graph distance from the chosen start city. Actual encounter levels are rolled in [Wilds-2](#level-distribution)
 
@@ -199,7 +199,7 @@ Evolution methods and item acquisition: [Items-3](DESIGN-ITEMS.md#items-3-evolut
 
 # Wilds-6. Per-save wild ecology shuffle
 
-**Status: PARTIALLY IMPLEMENTED**
+**Status: PARTIALLY IMPLEMENTED***
 
 At new-game creation, generate a **stable per-save wild Pokémon ecology** instead of fixed vanilla species for hooked methods.
 
