@@ -320,8 +320,8 @@ void LONG_CALL UnownRoamer_RestoreCondition(struct PartyPokemon *mon, u8 form)
 void UnownRoamer_FinishBattle(struct BattleSetup *setup, FieldSystem *field)
 {
     const int outcome = setup->winFlag;
-    struct Party *opponents = setup->party[1];
-    if (opponents != NULL && opponents->count == 1) {
+    struct Party *opponents = setup->party[BATTLER_ENEMY];
+    if ((setup->battleType & BATTLE_TYPE_ROAMER) && opponents != NULL && opponents->count == 1) {
         struct PartyPokemon *mon = Party_GetMonByIndex(opponents, 0);
         if (GetMonData(mon, MON_DATA_SPECIES, NULL) == SPECIES_UNOWN) {
             u32 form = GetMonData(mon, MON_DATA_FORM, NULL);

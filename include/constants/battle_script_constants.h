@@ -522,6 +522,8 @@
 #define BATTLE_SUBSCRIPT_ENDURE_HIT                             (513)
 #define BATTLE_SUBSCRIPT_PERISH_BODY                            (514)
 #define BATTLE_SUBSCRIPT_BATTLE_BOND_BOOST                      (515)
+#define BATTLE_SUBSCRIPT_ROAMER_WAKE_UP_AND_ESCAPE              (516)
+#define BATTLE_SUBSCRIPT_ROAMER_THAW_AND_ESCAPE                 (517)
 
 #define MAX_BASE_SUBSCRIPT_NUM 515
 

@@ -476,7 +476,11 @@ arm9 Summary_ReadMovePower 0208D9F4 bl
 arm9 UnownRoamer_UpdateLocation 02067AD6 bl
 arm9 UnownRoamer_UpdateLocation 02067B34 bl
 arm9 UnownRoamer_FinishBattle 020507AA bl
+arm9 UnownRoamer_FinishBattle 02050C8E bl
 arm9 UnownRoamer_RecordLeagueClear 02052A88 bl
+0012 RoamerEscapeBlockedAtSelection 02248E38 bl
+0012 RoamerEscapeConditions_hook 0224ACC6 bl
+0012 RoamerFailedEscapeScript_hook 0224ACD4 bl
 arm9 Summary_ShowTypeIcon_R4 0208A5F4 bl
 arm9 Summary_ShowTypeIcon_R4 0208A918 bl
 arm9 Summary_ShowTypeIcon_R5 0208B5EC bl

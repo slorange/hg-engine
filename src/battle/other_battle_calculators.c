@@ -2404,6 +2404,94 @@ BOOL BattleTryRun(void *bw, struct BattleStruct *sp, int battlerId)
     return ret;
 }
 
+BOOL LONG_CALL NativeEscapeBlockedAtSelection(void *bw, struct BattleStruct *sp, int battlerId);
+
+BOOL RoamerEscapeBlockedAtSelection(void *bw, struct BattleStruct *sp, int battlerId)
+{
+    // Leave sleep and freeze to the escape action so recovery can lead into fleeing.
+    return NativeEscapeBlockedAtSelection(bw, sp, battlerId);
+}
+
+static BOOL RoamerIsAsleepOrFrozen(void *bw, struct BattleStruct *sp, int battlerId)
+{
+    return (sp->battlemon[battlerId].condition & (STATUS_SLEEP | STATUS_FREEZE))
+        && (BattleTypeGet(bw) & BATTLE_TYPE_ROAMER)
+        && IsClientEnemy(bw, battlerId);
+}
+
+u32 RoamerEscapeConditions(void *bw, struct BattleStruct *sp, int battlerId)
+{
+    // Feed the native failure branch without changing the battler's status.
+    u32 condition = sp->battlemon[battlerId].condition2;
+    if (RoamerIsAsleepOrFrozen(bw, sp, battlerId)) {
+        condition |= STATUS2_MEAN_LOOK;
+    }
+    return condition;
+}
+
+__attribute__((naked)) void RoamerEscapeConditions_hook(void)
+{
+    // In the native enemy escape handler, r4 holds the battle context and
+    // r5 the battle system. Preserve r2 for the failure subscript ID.
+    __asm__ volatile(
+        "push {r2, lr}\n"
+        "movs r0, r5\n"
+        "movs r1, r4\n"
+        "ldr r2, [r4, #0x64]\n"
+        "bl RoamerEscapeConditions\n"
+        "movs r1, r0\n"
+        "ldr r0, =0x0400E000\n"
+        "pop {r2, pc}\n"
+        ".ltorg\n"
+    );
+}
+
+void RoamerFailedEscapeScript(struct BattleStruct *sp, int archive, int script, struct BattleSystem *bsys)
+{
+    int battlerId = sp->attack_client;
+    struct BattlePokemon *mon = &sp->battlemon[battlerId];
+    int nextCommand = CONTROLLER_COMMAND_40;
+    if (RoamerIsAsleepOrFrozen(bsys, sp, battlerId)) {
+        u32 remaining = mon->condition & STATUS_SLEEP;
+        sp->battlerIdTemp = battlerId;
+        if (remaining != 0) {
+            int ability = GetBattlerAbility(sp, battlerId);
+            u32 decrease = ability == ABILITY_EARLY_BIRD ? 2 : 1;
+            if ((sp->field_condition & FIELD_CONDITION_UPROAR) && ability != ABILITY_SOUNDPROOF) {
+                script = BATTLE_SUBSCRIPT_WAKE_UP;
+            } else {
+                remaining = remaining > decrease ? remaining - decrease : 0;
+                mon->condition = (mon->condition & ~STATUS_SLEEP) | remaining;
+                CopyBattleMonToPartyMon(bsys, sp, battlerId);
+                script = remaining != 0 ? BATTLE_SUBSCRIPT_SLEEPING : BATTLE_SUBSCRIPT_WAKE_UP;
+            }
+        } else {
+            script = BattleRand(bsys) % 5 == 0 ? BATTLE_SUBSCRIPT_THAW_OUT : BATTLE_SUBSCRIPT_FROZEN;
+        }
+        if ((script == BATTLE_SUBSCRIPT_WAKE_UP || script == BATTLE_SUBSCRIPT_THAW_OUT)
+            && !(mon->condition2 & (STATUS2_MEAN_LOOK | STATUS2_BIND))
+            && !NativeEscapeBlockedAtSelection(bsys, sp, battlerId)) {
+            script = script == BATTLE_SUBSCRIPT_WAKE_UP
+                ? BATTLE_SUBSCRIPT_ROAMER_WAKE_UP_AND_ESCAPE : BATTLE_SUBSCRIPT_ROAMER_THAW_AND_ESCAPE;
+            nextCommand = CONTROLLER_COMMAND_44;
+        }
+    }
+    LoadBattleSubSeqScript(sp, archive, script);
+    sp->skill_seq_no = 0;
+    sp->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+    sp->next_server_seq_no = nextCommand;
+}
+
+__attribute__((naked)) void RoamerFailedEscapeScript_hook(void)
+{
+    __asm__ volatile(
+        "movs r3, r5\n"
+        "bl RoamerFailedEscapeScript\n"
+        // Return from the native escape handler with the continuation selected above.
+        "pop {r3, r4, r5, pc}\n"
+    );
+}
+
 /**
  *  @brief see if a move has positive priority after adjustment
  *

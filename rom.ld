@@ -999,6 +999,7 @@ PlayerLocationHistoryGetBack = 0x0202D9F4 | 1;
 UpdateNativeRoamerLocationHistory = 0x020676D4 | 1;
 NativeRoamerAdjacency = 0x020FE55C;
 CopyWildBattleResultToField = 0x02050724 | 1;
+NativeEscapeBlockedAtSelection = 0x02255920 | 1;
 PlayerProfile_GetTrainerID_VisibleHalf = 0x02028F88 | 1;
 SetRoamerData = 0x0202DAB8 | 1;
 Roamers_GetRoamMonStats = 0x0202DA54 | 1;
