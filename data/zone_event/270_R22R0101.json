@@ -1,0 +1,134 @@
+{
+  "objects": [
+    {
+      "id": 0,
+      "spriteId": 34,
+      "movement": 0,
+      "type": 0,
+      "eventFlag": 0,
+      "scriptId": 4,
+      "facingDirection": 3,
+      "param0": 0,
+      "param1": 0,
+      "param2": 0,
+      "xRange": 0,
+      "yRange": 0,
+      "x": 9,
+      "z": 16,
+      "y": 0
+    },
+    {
+      "id": 1,
+      "spriteId": 34,
+      "movement": 0,
+      "type": 0,
+      "eventFlag": 0,
+      "scriptId": 6,
+      "facingDirection": 3,
+      "param0": 0,
+      "param1": 0,
+      "param2": 0,
+      "xRange": 0,
+      "yRange": 0,
+      "x": 8,
+      "z": 9,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "spriteId": 34,
+      "movement": 0,
+      "type": 0,
+      "eventFlag": 0,
+      "scriptId": 5,
+      "facingDirection": 1,
+      "param0": 0,
+      "param1": 0,
+      "param2": 0,
+      "xRange": 0,
+      "yRange": 0,
+      "x": 9,
+      "z": 5,
+      "y": 0
+    },
+    {
+      "id": 3,
+      "spriteId": 372,
+      "movement": 3,
+      "type": 0,
+      "eventFlag": 624,
+      "scriptId": 9,
+      "facingDirection": 3,
+      "param0": 0,
+      "param1": 0,
+      "param2": 0,
+      "xRange": 0,
+      "yRange": 0,
+      "x": 17,
+      "z": 10,
+      "y": 0
+    }
+  ],
+  "warps": [
+    {
+      "x": 11,
+      "z": 23,
+      "header": "MAP_R26",
+      "anchor": 2,
+      "y": 0
+    },
+    {
+      "x": 11,
+      "z": 2,
+      "header": "MAP_D43R0101",
+      "anchor": 0,
+      "y": 0
+    },
+    {
+      "x": 21,
+      "z": 8,
+      "header": "MAP_R22",
+      "anchor": 0,
+      "y": 0
+    },
+    {
+      "x": 1,
+      "z": 8,
+      "header": "MAP_R28",
+      "anchor": 0,
+      "y": 0
+    }
+  ],
+  "coords": [
+    {
+      "scriptId": 1,
+      "x": 11,
+      "z": 16,
+      "w": 1,
+      "h": 1,
+      "y": 0,
+      "val": 0,
+      "var": "VAR_TEMP_x400F"
+    },
+    {
+      "scriptId": 2,
+      "x": 9,
+      "z": 5,
+      "w": 5,
+      "h": 1,
+      "y": 0,
+      "val": 0,
+      "var": "VAR_TEMP_x400F"
+    },
+    {
+      "scriptId": 3,
+      "x": 8,
+      "z": 8,
+      "w": 1,
+      "h": 4,
+      "y": 0,
+      "val": 0,
+      "var": "VAR_TEMP_x400F"
+    }
+  ]
+}

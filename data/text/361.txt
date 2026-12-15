@@ -1,0 +1,17 @@
+You need at least 13 Gym Badges\nto enter Route 26.
+This area is too dangerous.\rOnly Pokémon League Champions\nmay go through.
+You need all 16 Gym Badges\nto enter Victory Road.
+Welcome, Champion!\nRoute 28 is just ahead.
+You have all 16 Gym Badges!\nGood luck on Victory Road!
+You have enough Gym Badges.\nGo right ahead to Route 26!
+West to Mt. Silver.\nEast to Route 22.
+Janine: I’m on the way to my dad’s\nhouse to give him his lunch.\rThe Elite Four has no time to rest,\nday or night. It’s such hard work,\fyou know?\rSay!\nDo you want to exchange numbers? {YESNO 0}
+{STRVAR_1 3, 0, 0} registered Janine\nin the Pokégear!
+Janine: Call me on Monday around noon\nif you want to battle!
+Janine: You don’t look like you’re\nscared, but you are, aren’t you?
+Janine: Now you want to know\nmy number, don’t you? {YESNO 0}
+Janine: I’m done taking lunch to\nmy dad, and now I’m on my way home.\rDo you want to take a picture\nwith me? {YESNO 0}
+Janine: Can you look as cool as me\nfor the picture?\r
+Janine: Don’t you think we look\ngood in the picture?
+Janine: That’s a pity!
+Your Photo Album is full.\rAccess your PC and delete\nsome pictures.

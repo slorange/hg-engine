@@ -42,6 +42,7 @@ Behavior inherited from HG-Engine.
 - **Route 32** — badge gate south toward Violet removed.
 - **Cut trees removed** — Ilex Forest and Route 35.
 - **Snorlax removed** — Outside Vermilion
+- **Pokémon League Reception Gate** — Route 22 is always open. Route 26 requires 13 Gym Badges, Victory Road requires all 16, and only Pokémon League Champions can take Route 28 to Mt. Silver.
 
 ### Pokémon Centers
 All Pokémon Centers have the following:

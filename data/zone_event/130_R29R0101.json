@@ -52,16 +52,5 @@
       "y": 0
     }
   ],
-  "coords": [
-    {
-      "scriptId": "_EV_scr_seq_R29R0101_000 + 1",
-      "x": 2,
-      "z": 8,
-      "w": 7,
-      "h": 1,
-      "y": 0,
-      "val": 0,
-      "var": "VAR_TEMP_x400F"
-    }
-  ]
+  "coords": []
 }

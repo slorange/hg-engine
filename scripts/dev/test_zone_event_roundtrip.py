@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Smoke-test zone event encoding for R29R0101."""
 
-import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -15,18 +14,8 @@ subprocess.check_call(
 )
 
 encoded = (output_dir / "2_130").read_bytes()
-if len(encoded) != 120:
-    print(f"unexpected size: {len(encoded)}")
-    raise SystemExit(1)
-
-coord_count = struct.unpack_from("<I", encoded, 100)[0]
-if coord_count != 1:
-    print(f"unexpected coord_count: {coord_count}")
-    raise SystemExit(1)
-
-scr, x, z, w, h, y, val, var = struct.unpack_from("<8H", encoded, 104)
-if (scr, x, z, w, h, y, val, var) != (1, 2, 8, 7, 1, 0, 0, 0x400F):
-    print(f"unexpected coord event: {(scr, x, z, w, h, y, val, var)}")
-    raise SystemExit(1)
+vanilla = (root / "build" / "a032_vanilla" / "2_130").read_bytes()
+if encoded != vanilla:
+    raise SystemExit("Route 29/46 gatehouse must match vanilla, with no badge trigger")
 
 print("ZONE_EVENT_ENCODE_OK")

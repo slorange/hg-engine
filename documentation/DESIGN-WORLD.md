@@ -10,7 +10,7 @@
 | ------- | ------ |
 | [World-0. Open-World Principles](#world-0-open-world-principles) | DECIDED |
 | [World-1. World Transportation](#world-1-world-transportation) | IMPLEMENTED |
-| [World-2. Routes and Content Gating](#world-2-routes-and-content-gating) | PARTIALLY IMPLEMENTED (PoC) |
+| [World-2. Routes and Content Gating](#world-2-routes-and-content-gating) | IMPLEMENTED |
 | [World-3. HMs and Field Moves](#world-3-hms-and-field-moves) | IMPLEMENTED |
 | [World-4. Accelerated day/night cycle](#world-4-accelerated-daynight-cycle) | IMPLEMENTED |
 | [World-5. Shared Pokémon Center Hub](#world-5-shared-pokémon-center-hub) | IMPLEMENTED |
@@ -78,17 +78,20 @@ Pokémon Centers may contain an Abra transportation service ([World-5](#world-5-
 
 # World-2. Routes and Content Gating
 
-**Status: PARTIALLY IMPLEMENTED (PoC)**
+**Status: IMPLEMENTED**
 
 Before [Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level-caps), the plan was to gate large parts of the map with badge checks, HMs, guards, and ferries so every city stayed reachable while wild areas stayed “appropriate” for progression. **That model is retired.** Cities stay open via [World-1](DESIGN-WORLD.md#world-1-world-transportation) (ferries, trains, Aqua, etc.); wild difficulty is distance-based ([Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level-caps)), not badge-guarded grass. HM milestone locks for dungeons and routes remain in [World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves).
 
-**Badge-guard PoC (in ROM today):** **Route 29 → Route 46** gatehouse — requires **2 badges**. This guard needs to be removed before final release but is our working template for badge-gated content.
+**Pokémon League Reception Gate** — guards check the exit you’re taking. You can always enter the junction from any direction.
 
-**Planned badge gates (same pattern as the PoC):**
+- **East to Route 22** — open at all times.
+- **South to Route 26** — requires **13 Gym Badges**, matching the [Waterfall unlock](#badge--field-abilities-single-reference).
+- **North to Victory Road** — requires **all 16 Gym Badges** to continue toward Route 23 and the Pokémon League.
+- **West to Route 28 and Mt. Silver** — open only to **Pokémon League Champions**. Earning all 16 badges alone is insufficient.
 
-- **Route 26** — guard until **13 badges earned** (same count as **Waterfall** field unlock — [World-3](#badge--field-abilities-single-reference)); Kanto-Johto corridor becomes Waterfall gated on both ends.
-- **Route 23** and **Victory Road** / Pokémon League — block until badge requirement for the League is met.
-- **Route 28** and **Mt. Silver** — block until postgame badge requirement is met.
+If you don’t qualify, the guard explains the requirement and moves you back one step. Once you qualify, you can walk through without interruption or talk to the guard for confirmation.
+
+The Route 29 ↔ Route 46 gatehouse is open in both directions from the start.
 
 ---
 

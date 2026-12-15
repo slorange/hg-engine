@@ -34,7 +34,7 @@ Implementation recipes only — link **to** [DESIGN.md](DESIGN.md) / CHANGELOG /
 | Important msg banks | [Known `data/text` banks](#known-datatext-banks-tracked--important) |
 | What to patch first | [Easy wins vs awkward targets](#easy-wins-vs-awkward-targets) |
 | Upstream scope | [Scope reminder (upstream)](#scope-reminder-upstream) |
-| Badge coord gates | [Badge gate blocks](#badge-gate-blocks-field-scripting) → [Recipe](#recipe-for-a-new-gate), [Route 46 reference](#route-46-gate-reference-implementation) |
+| Badge coord gates | [Badge gate blocks](#badge-gate-blocks-field-scripting) → [Recipe](#recipe-for-a-new-gate), [League gate reference](#pokémon-league-reception-gate-r22r0101) |
 | Route 36 Sudowoodo | [Remove Sudowoodo block (Route 36)](#remove-sudowoodo-block-route-36--verified) |
 | Route 32 gate | [Remove Route 32 badge gate](#remove-route-32-badge-gate-south-of-violet--verified-pattern) |
 | Gym Cut trees | [Remove Surge / Erika Cut trees](#remove-surge--erika-cut-trees--gym-access) |
@@ -416,7 +416,7 @@ Reusable pattern: walk-past coord trigger → script checks badge count → mess
 ### Recipe for a new gate
 
 1. **Zone events** — copy vanilla JSON from pret (`files/fielddata/eventdata/zone_event/<index>_<MAP>.json`) into `data/zone_event/`. Add a `coords` entry:
-   - `scriptId`: gate script slot + 1 (e.g. `_EV_scr_seq_R29R0101_000 + 1`)
+   - `scriptId`: gate script slot + 1
    - `x`, `z`, `w`, `h`: rectangle on the guard line (`w` = width in x, `h` = depth in z)
    - `var`: must **not** be `0` (that disables the trigger); use e.g. `VAR_TEMP_x400F`
    - `val`: compare value (often `0`)
@@ -435,31 +435,15 @@ Reusable pattern: walk-past coord trigger → script checks badge count → mess
 
 Helper files: `tools/zone_event_enc.py`, `data/zone_event/events/event_<MAP>.h`, `scripts/dev/test_zone_event_roundtrip.py`.
 
-### Route 46 gate (reference implementation)
+### Pokémon League Reception Gate (R22R0101)
 
-**Goal:** block Route 29 ↔ Route 46 gatehouse until **2 badges**.
+Map header **299**, [zone event 270](../data/zone_event/270_R22R0101.json), [scr_seq 213](../armips/scr_seq/scr_seq_00213_R22R0101.s), [message bank 361](../data/text/361.txt). Object 2 moved from the Route 22 exit to (9, 5) facing south. The east exit has no trigger.
 
-| File | Role |
-|------|------|
-| `data/zone_event/130_R29R0101.json` | Coord trigger + vanilla objects/warps |
-| `armips/scr_seq/scr_seq_00226_R29R0101.s` | Slot `_000`: badge check + step-back |
-| `data/text/374.txt` | Gate message at index 2 |
+- South (Route 26) uses slots 1 and 4, 13 badges, messages 0 and 5.
+- North (Victory Road) uses slots 2 and 5, 16 badges, messages 2 and 4.
+- West (Route 28) uses slots 3 and 6, `FLAG_GAME_CLEAR`, messages 1 and 3.
 
-**Layout** (`130_R29R0101.json`):
-
-- South warp → Route 29: `(x=5, z=12)`
-- North warp → Route 46: `(x=5, z=2)`
-- Counter NPC: `(x=1, z=8)` — slot `_001` talk script
-- Boy NPC: `(x=7, z=6)` — slot `_002` talk script
-
-**Coord trigger** (guard line, full walkable width):
-
-- `(x=2, z=8)`, `w=7`, `h=1` — tiles x=2–8 at the counter row
-- Script `_000+1`, `var=VAR_TEMP_x400F`, `val=0`
-
-**Dialogue** (bank 374, index 2): *“Whoa! It's not safe for you to go through here yet. Come back after you've earned at least two Gym Badges.”*
-
-Vanilla had no coord events on this map; slots `_001`/`_002` keep their NPC talk scripts unchanged.
+Each pair lists the outbound trigger then the talk script, and the denial then the success message. Triggers check facing before enforcing access. A denial steps the player back, while success is silent unless the player talks to the guard. Slot 7 skips vanilla guard repositioning. Preserve Janine’s slots 8–9 and messages 7 onward.
 
 ---
 
