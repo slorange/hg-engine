@@ -85,7 +85,7 @@ Before [Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level
 **Pokémon League Reception Gate** — guards check the exit you’re taking. You can always enter the junction from any direction.
 
 - **East to Route 22** — open at all times.
-- **South to Route 26** — requires **13 Gym Badges**, matching the [Waterfall unlock](#badge--field-abilities-single-reference).
+- **South to Route 26** — requires **12 Gym Badges**, matching the [Waterfall unlock](#badge--field-abilities-single-reference).
 - **North to Victory Road** — requires **all 16 Gym Badges** to continue toward Route 23 and the Pokémon League.
 - **West to Route 28 and Mt. Silver** — open only to **Pokémon League Champions**. Earning all 16 badges alone is insufficient.
 
@@ -114,8 +114,8 @@ Field abilities unlock by **badges earned** (any Gym order): when badge count hi
 | 6 | **Surf** (HM03) |  |
 | 7 | **Strength** (HM04) |  |
 | 10 | **Whirlpool** (HM05) |  |
-| 13 | **Waterfall** (HM07) | Route 26 and Route 27 stay blocked until this unlock. |
-| 16 | **Rock Climb** (HM08) |  |
+| 12 | **Waterfall** (HM07) | Route 26 and Route 27 stay blocked until this unlock. |
+| 14 | **Rock Climb** (HM08) |  |
 
 Badge counts not in the table get Badge + TM only
 

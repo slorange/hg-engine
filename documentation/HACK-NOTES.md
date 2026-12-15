@@ -439,7 +439,7 @@ Helper files: `tools/zone_event_enc.py`, `data/zone_event/events/event_<MAP>.h`,
 
 Map header **299**, [zone event 270](../data/zone_event/270_R22R0101.json), [scr_seq 213](../armips/scr_seq/scr_seq_00213_R22R0101.s), [message bank 361](../data/text/361.txt). Object 2 moved from the Route 22 exit to (9, 5) facing south. The east exit has no trigger.
 
-- South (Route 26) uses slots 1 and 4, 13 badges, messages 0 and 5.
+- South (Route 26) uses slots 1 and 4, 12 badges, messages 0 and 5.
 - North (Victory Road) uses slots 2 and 5, 16 badges, messages 2 and 4.
 - West (Route 28) uses slots 3 and 6, `FLAG_GAME_CLEAR`, messages 1 and 3.
 
@@ -601,7 +601,7 @@ Surge Gym interior keeps the trash-can puzzle (no cut trees there).
 
 **Text bank indexing:** `msgenc` treats every line as a message index, including blank lines. Vanilla dumps of `558.txt` / `614.txt` have a blank line between each string — leader scripts must use indices **0, 2, 4, 6, 8** for pre / post / badge / TM / already-beaten. **`622.txt` compacted (0–4).** `606.txt` keeps two placeholder lines at 3–4 so TM = 5 and already-beaten = 6 (Steelix trade strings stay at 7+). **`631.txt` (Blackthorn Gym)** is compact (one string per line, **14** messages) — Clair leader uses **3** pre, **4** post-win, **7** TM flavor; TM intro is **`854` index 9** via `non_npc_msg_extern` (same as Morty). **Before editing any gym text bank, decode indices** (`tools/msgenc -d … build/text/7_NNN`) — off-by-one in `631` shows post-win “Take it.” before battle or bag-full text after TM.
 
-**HM rows (badges earned → reward):** 2 Cut, 3 Rock Smash, 5 Fly, 6 Surf, 7 Strength, 10 Whirlpool, 13 Waterfall, 16 Rock Climb. Counts **1** and **4** use bank **854** to announce **TM70 Flash** and **TM05 Headbutt** in Poké Marts. The badge-count inventory lives in `src/field/mart.c`. Other counts without an HM row award the badge and Gym TM.
+**HM rows (badges earned → reward):** 2 Cut, 3 Rock Smash, 5 Fly, 6 Surf, 7 Strength, 10 Whirlpool, 12 Waterfall, 14 Rock Climb. Counts **1** and **4** use bank **854** to announce **TM70 Flash** and **TM05 Headbutt** in Poké Marts. The badge-count inventory lives in `src/field/mart.c`. Other counts without an HM row award the badge and Gym TM.
 
 **Flow:** win dialogue → `GiveBadge` → receipt → `SEQ_ME_BADGE` → shared level-cap line → **`count_badges`** → HM line (if row) + `SEQ_ME_WAZA` + silent `giveitem` → shared TM intro + fanfare + TM + Leader flavor text.
 
@@ -2092,11 +2092,11 @@ Before implementing any of the following, review the overlay split and measure c
 Build-time cap per `(starting city, encounter area id)`:
 
 ```
-levelCap = 55 × max(0, route_distance − 1) / (max_route_distance − 1) + 5   // caps in [5, 60]
+levelCap = min(60, 55 × max(0, route_distance − 1) / (max_route_distance − 1) + 5)
 ```
 
 - **Graph data:** `scripts/dev/Route Levels/connections.txt`, `starting_cities.txt`
-- **Distances:** `scripts/dev/Route Levels/calculate_location_distances.py` → `location_distances.txt` (includes `MaxDistance` row per city column)
+- **Distances:** `scripts/dev/Route Levels/calculate_location_distances.py` → `location_distances.txt` stores all shortest paths. Only the `MaxDistance` row excludes Routes 23, 26, 27 and 28, Victory Road, Mt. Silver and Cerulean Cave. Clamp distance caps to 60 before applying overrides. Routes 26 and 27 retain a floor of 58.
 - **Enc area → graph node:** `scripts/dev/Route Levels/encounter_area_graph.tsv` (`ENCDATA_*` index → location name)
 - **Post-process:** `scripts/dev/Route Levels/cap_postprocess.tsv` — `fixed` (exact endgame cap) or `floor` (`max(distance, min)`) per graph location name
 - **ROM table:** `scripts/build/gen_wild_level_caps.py` → `src/field/wild_level_caps_data.c` + `include/constants/generated/wild_level_caps.h` (Makefile rule in `narcs.mk`)

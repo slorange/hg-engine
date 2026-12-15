@@ -68,12 +68,12 @@ PoC uses **uniform edge cost = 1** per graph hop. Could change edge cost based o
 Wild area caps have range (**5–60**):
 
 ```
-levelCap = 55 × max(0, route_distance − 1) / (max_route_distance − 1) + 5
+levelCap = min(60, 55 × max(0, route_distance − 1) / (max_route_distance − 1) + 5)
 ```
 
 - `route_distance` — shortest graph distance from the chosen starting city to the encounter area.
-- `max_route_distance` — farthest reachable distance for that starting city on the same graph.
-- Integer division; at distance **0–1** → cap **5** (starter town + first connected routes); at max distance → cap **60**.
+- `max_route_distance` — farthest reachable distance from that start, excluding Routes 23, 26, 27 and 28, Victory Road, Mt. Silver and Cerulean Cave. All seven locations still count when finding shortest paths.
+- Integer division; at distance **0–1** → cap **5** (starter town + first connected routes); at or beyond the maximum distance → cap **60**.
 
 ### Level-cap post-processing (build-time)
 
@@ -84,7 +84,7 @@ After the distance formula, `scripts/build/gen_wild_level_caps.py` applies rows 
 | **fixed** | Replace distance cap with an exact value (endgame tiers). |
 | **floor** | `max(distance cap, value)` — HM-gated regions where nearby start cities would otherwise undershoot. |
 
-**Fixed caps (16-badge vs Waterfall tier):**
+**Fixed endgame caps**
 
 | Graph location | Wild cap |
 |----------------|--------:|
@@ -97,7 +97,7 @@ After the distance formula, `scripts/build/gen_wild_level_caps.py` applies rows 
 |----------------|-----------|--------:|
 | **Dark Cave**, **Rock Tunnel** | Flash | **14** |
 | **Whirl Islands** | Whirlpool | **50** |
-| **26**, **27** | Waterfall | **62** |
+| **26**, **27** | Waterfall | **58** (up to **60** based on distance) |
 
 ### Cave depth (future)
 

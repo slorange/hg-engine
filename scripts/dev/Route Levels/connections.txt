@@ -1,6 +1,7 @@
 Newbark	29	
-29	46	
-29	Cherrygrove	
+29	Cherrygrove
+29	30
+29	31
 Cherrygrove	30	
 30	Dark Cave	
 31	Dark Cave
@@ -53,18 +54,15 @@ Mahogany	44
 Ice Path	Blackthorn	
 Blackthorn	Dragon's Den	
 Blackthorn	45	
-45	Dark Cave	One way
-45	46	One way
+45	Dark Cave
+45	46
 46	29	
 Newbark	Tohjo Falls	
 Tohjo Falls	27	
 27	26	
 26	23	
 26	28	
-26	22	
-22	28	
 28	23	
-22	23	
 23	Victory Road	
 22	Viridian	
 Viridian	1	

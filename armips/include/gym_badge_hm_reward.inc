@@ -67,10 +67,10 @@ _gym_cap_show:
     goto_if_eq _gym_hm_b7
     compare VAR_SPECIAL_x8000, 10
     goto_if_eq _gym_hm_b10
-    compare VAR_SPECIAL_x8000, 13
-    goto_if_eq _gym_hm_b13
-    compare VAR_SPECIAL_x8000, 16
-    goto_if_eq _gym_hm_b16
+    compare VAR_SPECIAL_x8000, 12
+    goto_if_eq _gym_hm_b12
+    compare VAR_SPECIAL_x8000, 14
+    goto_if_eq _gym_hm_b14
     goto _tm_grant
 
 _gym_shop_b1:
@@ -154,7 +154,7 @@ _gym_hm_b10:
     giveitem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
     goto _tm_grant
 
-_gym_hm_b13:
+_gym_hm_b12:
     non_npc_msg_extern MSG_BANK_GYM_REWARDS, MSG_GYM_HM07_WATERFALL
     wait_button
     closemsg
@@ -165,7 +165,7 @@ _gym_hm_b13:
     giveitem VAR_SPECIAL_x8004, VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
     goto _tm_grant
 
-_gym_hm_b16:
+_gym_hm_b14:
     non_npc_msg_extern MSG_BANK_GYM_REWARDS, MSG_GYM_HM08_ROCK_CLIMB
     wait_button
     closemsg

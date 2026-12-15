@@ -30,7 +30,7 @@ route26:
     compare VAR_SPECIAL_RESULT, 1
     goto_if_ne passGate
     count_badges VAR_SPECIAL_RESULT
-    compare VAR_SPECIAL_RESULT, 13
+    compare VAR_SPECIAL_RESULT, 12
     goto_if_ge passGate
     npc_msg 0
     apply_movement obj_player, stepNorth
@@ -69,7 +69,7 @@ passGate:
 
 talkSouth:
     count_badges VAR_SPECIAL_RESULT
-    compare VAR_SPECIAL_RESULT, 13
+    compare VAR_SPECIAL_RESULT, 12
     goto_if_ge allowSouth
     simple_npc_msg 0
     end

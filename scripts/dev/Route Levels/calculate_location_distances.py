@@ -94,15 +94,24 @@ def shortest_distances(graph: dict[str, set[str]], start: str) -> dict[str, int]
     return distances
 
 
+# These areas keep their shortest paths and receive caps after scaling.
+MAX_DISTANCE_EXCLUSIONS = {
+    "23", "26", "27", "28", "Victory Road", "Mt. Silver", "Cerulean Cave",
+}
+
+
 def max_reachable_distances(
     distances_by_city: dict[str, dict[str, int]], starting_cities: list[str]
 ) -> list[int]:
-    """Return the farthest reachable graph distance for each starting city."""
+    """Return the farthest eligible distance for each city's wild level curve."""
     max_distances: list[int] = []
     for city in starting_cities:
-        city_distances = distances_by_city[city].values()
-        reachable = [distance for distance in city_distances if distance >= 0]
-        max_distances.append(max(reachable) if reachable else 0)
+        eligible = (
+            distance
+            for location, distance in distances_by_city[city].items()
+            if location not in MAX_DISTANCE_EXCLUSIONS and distance >= 0
+        )
+        max_distances.append(max(eligible, default=0))
     return max_distances
 
 

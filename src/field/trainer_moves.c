@@ -510,7 +510,7 @@ static void SetTrainerFallbackMoves(struct PartyPokemon *mon, const u32 *learnse
 static void BuildTrainerMonMoves(struct PartyPokemon *mon, u8 *tmCopies, u8 badgeCount)
 {
     // Cut, Fly, Surf, Strength, Whirlpool, Rock Smash, Waterfall, Rock Climb.
-    static const u8 hmBadges[TRAINER_HM_COUNT] = { 2, 5, 6, 7, 10, 3, 13, 16 };
+    static const u8 hmBadges[TRAINER_HM_COUNT] = { 2, 5, 6, 7, 10, 3, 12, 14 };
     struct TrainerMoveCandidate pool[MAX_LEVELUP_MOVES + TRAINER_TM_COUNT + TRAINER_HM_COUNT];
     u32 learnset[MAX_LEVELUP_MOVES];
     u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
