@@ -253,6 +253,7 @@ The location plan leaves badge gates and encounter levels open. Vanilla uses Kan
 
 Ideas that do not have their own `Future-*` section yet.
 
+- **Viridian Trainer House** — revisit the daily practice battles, Battle Point rewards and Pokéwalker opponents. Consider how the facility could support repeat battles with local Trainers or Silver.
 - **Starting city and starter selection** — move both choices from Mom’s script to Oak’s intro so players make them before waking up.
 - **Portable resting** — consider a tent, sleeping bag, or camping system that lets players rest outside towns to advance time.
 - **Move Tutor** — make special move tutoring available from any Pokémon Center through the [shared hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub).

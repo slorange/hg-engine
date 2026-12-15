@@ -1,0 +1,4 @@
+Is that a Pokédex?\nYou should visit the Pokémon Research\fSociety at any Pokémon Center!\rThey’d love to hear about the Pokémon\nyou’ve found.
+I’ve seen your reports at the\nPokémon Research Society!\rHere, take this Bottle Cap as a\nthank-you for your help.
+Every discovery helps us learn a little\nmore about Pokémon.\rKeep those reports coming!
+To the north is Pewter City.\nTo the south is Viridian City.\rI know, I know. I sound like a sign.

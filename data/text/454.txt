@@ -1,4 +1,4 @@
-Blue: Yo! Finally got here, huh?\rI wasn’t in the mood at Cinnabar,\nbut now I’m ready to battle you.\r...\rYou’re telling me you conquered all\nthe Gyms in Johto?\rHahaha!\fHeh! Johto’s Gyms are that pathetic?\rHey, don’t worry about it.\nI’ll know if you are good or not by\fbattling you right now.\r
+Blue: Yo! I’m Blue!\nYou here for the Earth Badge?\rMost Gym Leaders stick to one type.\nMakes it easy to plan ahead, huh?\rHeh! Let’s see what you do when\nyour plan falls apart!\r
 Blue: No way!\rHow the heck did I lose to you?\r...\rTch, all right...\fHere, take this.\fIt’s the Earth Badge.\r
 {STRVAR_1 3, 0, 0} received\nthe Earth Badge from Blue!
 Blue: With this Badge, you’ll be able\nto use the HM move Rock Climb!\fHere!\rTake this as well!\r

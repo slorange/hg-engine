@@ -370,9 +370,9 @@ VAR_UNK_4164 equ                       0x4164
 VAR_UNK_4165 equ                       0x4165
 VAR_UNK_4166 equ                       0x4166
 VAR_UNK_4167 equ                       0x4167
-VAR_UNK_4168 equ                       0x4168
-VAR_UNK_4169 equ                       0x4169
-VAR_UNK_416A equ                       0x416A
+VAR_RESEARCH_REPORTED_UNOWN equ        0x4168
+VAR_RESEARCH_REPORTED_PLATES equ       0x4169
+VAR_RESEARCH_REPORTED_DEX equ          0x416A
 VAR_UNK_416B equ                       0x416B
 VAR_UNK_416C equ                       0x416C
 VAR_UNK_416D equ                       0x416D
