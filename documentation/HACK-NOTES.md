@@ -723,6 +723,12 @@ Validation: `python scripts/dev/verify_cross_region_fly.py` exercises the instal
 **Resolved approach (Nov 2026):** retain the native spot filter and supply the neutral region through launcher arguments, as with Abra. The failed overlay patches are not required. Earlier session recon was **`scripts/local/`** only (not in git).
 
 
+### Unown roamers
+
+- **Release and advice** — `armips/include/unown_roamer_release.inc` checks the four native puzzle flags (2423–2426). `scripts/build/patch_alph_roamer_notice.py` adds the one-time notice after the underground landing movement and camera shake. Flag 2522 records the notice. The Research Society's Unown advice menu uses the four puzzle flags.
+- **Movement and persistence** — `src/field_roamer.c` uses the native route adjacency table for ordinary movement and a 1-in-16 long-jump roll. The Kanto pool skips Routes 12 and 18 as destinations and uses connections across them. The ordinary wild-battle exit at ARM9 `0x02050C8E` saves the punctuation forms' HP and status to the miscellaneous save block. Encounter finalization restores those values after setting level 45.
+- **Map and escape** — Overlay 101 draws two extra markers in the native roamer loop and scrolls them with the map. `scripts/build/patch_unown_map_icons.py` builds their tiles from members 532 and 533 of the base ROM's Pokémon icon archive. The enemy escape handler checks sleep and freeze at execution time. Subscripts 516 and 517 play recovery and then run the native enemy escape when trapping checks pass.
+
 ### Violet Gym (Falkner) — 859 / zone_event 131
 
 **Status (Nov 2026):** Elevator and guide hide verified. TM choice is in the leader slot and still needs a playtest: Aerial Ace and Pluck from the first badge (menu always opens), Roost at **4**. Rematch trainer **712**.

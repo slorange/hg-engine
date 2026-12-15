@@ -222,12 +222,12 @@ Each location’s **theme word** lists the **unique letter forms** that can appe
 | Slowpoke Well | SLOW | Ice Path | ICE | Victory Road | VICTORY |
 | Ilex Forest | ILEX | Dragon's Den | DRAGON | Tohjo Falls | TOHJO |
 | Sprout Tower | GROW | Whirl Islands | WHIRL | Cinnabar Island | MAGMA |
-| Burned Tower | FIRE | Mt. Moon | MOON |
+| Burned Tower | BURN | Mt. Moon | MOON |
 
 ### Endgame and exclusive forms
 
-- **B** is exclusive to **Bell Tower**. Check when the tower's encounter floors become accessible. If access is gated until the postgame, consider opening the lower floors earlier or adding Unown B to an earlier encounter location.
-- **!** and **?** are the **Johto** and **Kanto** roamers, respectively. Both start roaming when all four picture puzzles in the Ruins of Alph are solved. They are level 45 and the normal catch level cap applies. They use standard roamer fleeing and retain HP and status across encounters. A knocked-out roamer returns at full health after the player's next Pokémon League clear, including a repeat clear. A caught roamer stays caught. Each roamer changes routes when the player travels between maps.
+- **!** roams **Johto** and **?** roams **Kanto** once all four Ruins of Alph picture puzzles are solved. After the final drop and landing, a Pokégear sound plays and a one-time message announces both roamers. Their distinct icons show their current routes on the Pokégear map. The Research Society's roaming Unown hint unlocks at the same milestone. Both are level 45 and subject to the normal catch level cap.
+- **Roamer escape** — Sleep and freeze prevent all roamers from fleeing. A flee attempt advances the sleep countdown or rolls for thawing. A roamer can flee on the same turn it wakes or thaws if it can escape normally.
 - **Q** is exclusive to **Mt. Silver** and **Z** to **Cerulean Cave**.
 - **V** and **Y** — **Victory Road only** ([World-2](#world-2-routes-and-content-gating) **16-badge** gate).
 

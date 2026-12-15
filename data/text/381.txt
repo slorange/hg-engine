@@ -215,11 +215,11 @@ Some Pokémon become harder to\nfind in their earliest\revolutionary stages as y
 Ancient legends often contain\nclues about extraordinarily rare\rPokémon. Don’t dismiss the\nstories you hear during your\rtravels. There may be more truth\nto them than you think!
 You’ve already discovered an\nextraordinary number of Pokémon!\rAt this stage, I’d recommend\nreviewing the evolutionary\rfamilies you’ve encountered and\nrevisiting any unusual locations\ryou may have overlooked.
 You haven’t registered Unown A.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
-You haven’t registered Unown B.\nThe Unown at Bell Tower may be\rspelling out BELL. Please\ninvestigate.
+You haven’t registered Unown B.\nThe Unown at Burned Tower may be\rspelling out BURN. Please\ninvestigate.
 You haven’t registered Unown C.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.
 You haven’t registered Unown D.\nThe Unown at Dark Cave may be\rspelling out DARK. Please\ninvestigate.
 You haven’t registered Unown E.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.
-You haven’t registered Unown F.\nThe Unown at Burned Tower may be\rspelling out FIRE. Please\ninvestigate.
+You haven’t registered Unown F.\nThe Unown at Seafoam Islands may\rbe spelling out FROST. Please\ninvestigate.
 You haven’t registered Unown G.\nThe Unown at Sprout Tower may be\rspelling out GROW. Please\ninvestigate.
 You haven’t registered Unown H.\nThe Unown at Whirl Islands may be\rspelling out WHIRL. Please\ninvestigate.
 You haven’t registered Unown I.\nThe Unown at Ice Path may be\rspelling out ICE. Please\ninvestigate.

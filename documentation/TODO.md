@@ -15,11 +15,7 @@ Currently, none :-)
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
-- **Battle PC** - Thoroughly playtest single trainer and wild battles with full and partial parties. Cover repeated swaps, fainted replacements, the six-Pokémon limit, captures, and wipeouts. Verify that Pokémon return to their original party or box slots with the correct EXP, evolutions, moves, and held items.
-- **Gym ecology hints above the catch cap** - Choose a wild hint whose lowest ordinary encounter level exceeds the current catch cap. Verify that the Leader gives the correct minimum badge count. After reaching that count, request the same hint on a rematch and verify that the badge warning is gone.
 - **Power Plant / Machine Part** - Verify that the Power Plant is in the expected state when the Magnet Train is available without the quest.
-- **Ruins of Alph and roaming Unown** - On a fresh run, solve all four picture puzzles and verify each records completion. Check that neither roamer appears before the fourth puzzle and that it unlocks both. Find level 45 `!` in Johto and `?` in Kanto. Verify fleeing, HP and status persistence, the catch cap, and that a knocked-out roamer returns after the next League clear while a caught one stays gone.
-- **Poké Ball catch rates** - Test changed balls. Cover Fast and Heavy bracket boundaries, Fast’s legendary beast bonus, Level’s anchors and intermediate ratios, Dusk’s cave floors and outdoor day/night rates, Love’s gender and Egg Group cases, Friend’s family bonus and 200 friendship, Dream’s sleep. Include non-qualifying controls. Try Using Save States, repeated attempts and comparable balls with known outcomes. Eg Dream -> Pokeball & Dusk @ night
 - **Pickup ability** - After battles, verify that Pickup can grant one held item to a Pokémon with an empty slot and preserves any item already held. Check the reward cutoffs at levels 40 and 80 and verify that level 100 yields only Pokémon upgrades.
 
 ---
@@ -28,6 +24,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
 - **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Earth, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- Add a shiny icon to Pokémon in PC.
 
 ---
 
@@ -69,7 +66,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ## Lategame
 
-- **Unown roamer map markers** - Show the current routes of Unown `!` in Johto and Unown `?` in Kanto on the Pokégear map using the same marker behavior as other roamers.
 - **Endgame badge guards** - Ship **Route 23** + Victory Road / League and **Route 28** + Mt. Silver.
 - **Remove dev badge gate (Route 29 → 46)** - PoC **2-badge** gatehouse must go before release
 - Rival Victory Road, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
