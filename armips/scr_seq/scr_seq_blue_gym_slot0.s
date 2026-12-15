@@ -17,7 +17,6 @@
 .equ ITEM_TM092, 419
 
 .equ SCORE_EVENT_BADGE_GET, 22
-.equ VAR_BLUE_POST_WIN, 0x4096
 
 // data/text 454 (msgenc index). Vanilla 0–10; appended 11–19.
 .equ MSG_PRE_BATTLE, 0
@@ -75,7 +74,6 @@ scr_seq_blue_gym_leader:
     setflag 2431
     clearflag 663
     setflag 783
-    setvar VAR_BLUE_POST_WIN, 1
     buffer_players_name 0
     npc_msg MSG_RECEIVED_BADGE
     wait_button
