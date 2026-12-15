@@ -20767,10 +20767,10 @@ const TrainerData sTrainerData[] = {
     },
 
     [495] = {
-        .name = "Boy",
+        .name = "Silver",
         .data = {
             .trainerType = TRAINER_DATA_TYPE_NOTHING,
-            .trainerClass = TRAINERCLASS_PASSERBY,
+            .trainerClass = TRAINERCLASS_RIVAL,
             .items = { ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE },
             .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE,
             .battleType = SINGLE_BATTLE,
@@ -20801,10 +20801,10 @@ const TrainerData sTrainerData[] = {
     },
 
     [496] = {
-        .name = "Boy",
+        .name = "Silver",
         .data = {
             .trainerType = TRAINER_DATA_TYPE_NOTHING,
-            .trainerClass = TRAINERCLASS_PASSERBY,
+            .trainerClass = TRAINERCLASS_RIVAL,
             .items = { ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE },
             .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE,
             .battleType = SINGLE_BATTLE,
@@ -20835,10 +20835,10 @@ const TrainerData sTrainerData[] = {
     },
 
     [497] = {
-        .name = "Boy",
+        .name = "Silver",
         .data = {
             .trainerType = TRAINER_DATA_TYPE_NOTHING,
-            .trainerClass = TRAINERCLASS_PASSERBY,
+            .trainerClass = TRAINERCLASS_RIVAL,
             .items = { ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE },
             .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE,
             .battleType = SINGLE_BATTLE,

@@ -21,6 +21,7 @@ FLAGS = {
 }
 
 VARS = {
+    "VAR_CHERRYGROVE_RIVAL_STATE": 0x415F,
     "VAR_TEMP_x400F": 0x400F,
 }
 

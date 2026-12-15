@@ -15,6 +15,9 @@ Currently, none :-)
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Cherrygrove City — Silver** - Approach the Route 29 crossing from each direction on separate saves. Verify Rival Silver appears without a naming prompt or Trainer Card scene, a loss allows a retry, and a win prevents repeats. Check that the guide, New Bark lab and Mom’s intro events stay skipped.
+- **Pallet Town — Oak and Daisy** - Check the house sign and dialogue before and after earning Kanto badges. Verify Daisy still offers grooming and Blue’s number, beating Blue triggers no call from Oak, and Oak still evaluates the Pokédex and offers photos without giving Rock Climb or unlocking Mt. Silver.
+- **Pallet Town — after Red** - Verify no starter scene or Poké Balls appear and Mr. Pokémon offers the Orb directly. Try an older save awaiting a starter by visiting Oak’s lab first. Confirm rematching Red leaves quest progress intact and Oak still gives the Jade Orb when eligible.
 - **Route 29 ↔ Route 46 gatehouse** - With zero badges, walk through in both directions. Verify that neither crossing triggers a warning or forces a step back, and that both NPCs still give their usual advice.
 - **Pickup ability** - After battles, verify that Pickup can grant one held item to a Pokémon with an empty slot and preserves any item already held. Check the reward cutoffs at levels 40 and 80 and verify that level 100 yields only Pokémon upgrades.
 
@@ -39,7 +42,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ### Remaining rival events
 
-- Cherrygrove City - Silver is hidden by the intro. Restore the encounter and update the dialogue.
 - Mt. Moon - Verify the encounter and dialogue.
 - Route 22 – Giovanni event - The intro sets the hide flag for Silver's appearance.
 
@@ -47,10 +49,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - Copycat / S.S. Ticket story (partial) - Displaced-interior scripts still vanilla ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home))
 - Steven (Gen 3 Champion) scenes - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
-
-### HM and progression teaching
-
-- Rock Climb – Professor Oak in Pallet Town - Remove HM reward script.
 
 ---
 

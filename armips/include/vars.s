@@ -361,7 +361,7 @@ VAR_UNK_415B equ                       0x415B
 VAR_UNK_415C equ                       0x415C
 VAR_AZALEA_RIVAL_STATE equ             0x415D
 VAR_DRAGONS_DEN_BATTLE_STATE equ       0x415E
-VAR_UNK_415F equ                       0x415F
+VAR_CHERRYGROVE_RIVAL_STATE equ        0x415F
 VAR_UNK_4160 equ                       0x4160
 VAR_UNK_4161 equ                       0x4161
 VAR_UNK_4162 equ                       0x4162

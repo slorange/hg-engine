@@ -86,6 +86,23 @@
       "y": 0
     },
     {
+      "id": 4,
+      "spriteId": 148,
+      "movement": 0,
+      "type": 0,
+      "eventFlag": 412,
+      "scriptId": 0,
+      "facingDirection": 1,
+      "param0": 0,
+      "param1": 0,
+      "param2": 0,
+      "xRange": 0,
+      "yRange": 0,
+      "x": 575,
+      "z": 384,
+      "y": 0
+    },
+    {
       "id": 5,
       "spriteId": 328,
       "movement": 14,
@@ -140,5 +157,16 @@
       "y": 0
     }
   ],
-  "coords": []
+  "coords": [
+    {
+      "scriptId": 4,
+      "x": 575,
+      "z": 398,
+      "w": 1,
+      "h": 4,
+      "y": 0,
+      "val": 0,
+      "var": "VAR_CHERRYGROVE_RIVAL_STATE"
+    }
+  ]
 }

@@ -746,10 +746,12 @@ $(SCR_SEQ_NARC): scripts/build/patch_lake_of_rage_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_blackthorn_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_pallet_story.py
+$(SCR_SEQ_NARC): scripts/build/patch_cherrygrove_rival.py
 
 $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NOTICE_DEPS) armips/include/gym_pokemon_hint_menu.inc $(SCR_SEQ_NEW_BARK_PATCH_DEPS) $(SCR_SEQ_VIOLET_GATE_PATCH) armips/include/openworld_story_skip_flags.inc include/config.h scripts/build/patch_bug_contest_daily.py scripts/build/patch_route30_apricorn_box.py scripts/build/patch_route30_story.py tools/append_scr_seq_script.py scripts/build/patch_shard_traders.py scripts/build/patch_field_hm_badges.py scripts/build/patch_r32_outdoor_rod_guru.py scripts/build/patch_center_relearner.py scripts/build/patch_center_apricorn.py scripts/build/patch_center_abra.py scripts/build/patch_center_rest.py scripts/build/patch_center_researchers.py
 	$(PYTHON) tools/extract_scr_seq_vanilla.py $(SCR_SEQ_DIR)
 	$(PYTHON) -m scripts.build.patch_pallet_story $(SCR_SEQ_DIR)
+	$(PYTHON) -m scripts.build.patch_cherrygrove_rival $(SCR_SEQ_DIR)/2_850
 	$(PYTHON) scripts/build/patch_bug_contest_daily.py $(SCR_SEQ_DIR)
 	$(PYTHON) -m scripts.build.patch_route36_rock_smash $(SCR_SEQ_DIR)/2_243
 	$(PYTHON) -m scripts.build.patch_goldenrod_story $(SCR_SEQ_DIR)
