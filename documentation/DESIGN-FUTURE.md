@@ -262,7 +262,7 @@ Ideas that do not have their own `Future-*` section yet.
 - **Pokémon learnsets** — every species should have appropriate STAB through progression plus some coverage options.
 - **Evolution levels** — review evolution levels. Ponyta → Rapidash at level 40 is tragic
 - **Pokémon balance** — every species reasonably viable; encounter rarity roughly reflects power; adjust BST, abilities, and learnsets as needed.
-- **Battle AI** — increase switching for type matchups when no good damaging move is available.
+- **Battle AI** — Complete overhaul
 - **Seperate Blackthorn and Battle Frontier shops** — give each shop its own inventory so Blackthorn’s themed stock can change independently of the Battle Frontier.
 - Other Misc notes in [SCRATCHPAD.txt](SCRATCHPAD.txt)
 - **Precision Ball** — increased catch rate when the target has exactly **1 HP** remaining.
@@ -294,7 +294,6 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | **Difficulty** | Expected effort and risk. Higher is harder. Only unlimited moves is a **5**. Subtracted twice in the total. |
 | **Uniqueness** | How unlike other romhacks this is. A **1** is common hack craft. |
 | **Presence** | How often a player feels it on a normal run. A **1** is a single side track; a **5** shows up every session. |
-| **Depends on** | What should exist first. |
 
 | Item | Score | Vision | Excitement | Difficulty | Uniqueness | Presence | Notes |
 | ---- | :---: | :----: | :--------: | :--------: | :--------: | :------: | ---------- |

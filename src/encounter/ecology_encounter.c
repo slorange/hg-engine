@@ -132,7 +132,18 @@ static u8 EcologyWildParamToTimeBit(TimeOfDayWildParam param)
     }
 }
 
-static u16 RollEcologySpecies(u8 encBank, u8 method, u8 ability)
+static s8 HeadbuttGroupForMap(u16 mapId)
+{
+    switch (mapId) {
+    case MAP_T23: return ECOLOGY_GROUP_AZALEA_TOWN;
+    case MAP_T03: return ECOLOGY_GROUP_PEWTER_CITY;
+    case MAP_D47: return ECOLOGY_GROUP_SAFARI_ZONE_GATE_OUTSIDE;
+    case MAP_R16: return ECOLOGY_GROUP_ROUTE_16;
+    default: return -1;
+    }
+}
+
+static u16 RollEcologySpecies(u8 encBank, u8 method, u8 ability, u16 mapId)
 {
     s8 groupId;
     u8 capacity;
@@ -170,11 +181,12 @@ static u16 RollEcologySpecies(u8 encBank, u8 method, u8 ability)
         return 0;
     }
 
-    if (encBank == ENCDATA_NA) {
+    if (encBank != ENCDATA_NA)
+        groupId = EcologyFindGroupForEncBank(encBank);
+    else if (method == ECOLOGY_METHOD_HEADBUTT)
+        groupId = HeadbuttGroupForMap(mapId);
+    else
         return 0;
-    }
-
-    groupId = EcologyFindGroupForEncBank(encBank);
     if (groupId < 0) {
         return 0;
     }
@@ -184,11 +196,17 @@ static u16 RollEcologySpecies(u8 encBank, u8 method, u8 ability)
     if (capacity == 0) {
         return 0;
     }
+    base = EcologyGenSlotLayoutBase((u8)groupId, method, slotBases);
+    if (method == ECOLOGY_METHOD_GOOD_ROD || method == ECOLOGY_METHOD_SUPER_ROD) {
+        // Rod slots are contiguous in the save. Include every earlier tier
+        // in the same roll so lead abilities can favor any unlocked slot.
+        u16 first = EcologyGenSlotLayoutBase((u8)groupId, ECOLOGY_METHOD_OLD_ROD, slotBases);
+        capacity += base - first;
+        base = first;
+    }
     if (capacity > ECOLOGY_GEN_MAX_SLOTS_PER_BUCKET) {
         capacity = ECOLOGY_GEN_MAX_SLOTS_PER_BUCKET;
     }
-
-    base = EcologyGenSlotLayoutBase((u8)groupId, method, slotBases);
 
     periodBit = EcologyWildParamToTimeBit(GF_RTC_GetTimeOfDayWildParam());
     eligibleCount = 0;
@@ -249,7 +267,7 @@ static u16 RollEcologySpecies(u8 encBank, u8 method, u8 ability)
 
 u16 EcologyRollSpeciesForEncounterBank(u8 encBank, u8 method)
 {
-    return RollEcologySpecies(encBank, method, 0);
+    return RollEcologySpecies(encBank, method, 0, MAP_NOTHING);
 }
 
 u16 EcologyApplySpeciesWithLeadAbility(u16 vanillaSpecies, u8 ecologyMethod, u8 ability)
@@ -264,7 +282,7 @@ u16 EcologyApplySpeciesWithLeadAbility(u16 vanillaSpecies, u8 ecologyMethod, u8 
     if (!EncounterResolveMapId(&mapId)) {
         return vanillaSpecies;
     }
-    ecologySpecies = RollEcologySpecies(MapHeader_GetWildEncounterBank(mapId), ecologyMethod, ability);
+    ecologySpecies = RollEcologySpecies(MapHeader_GetWildEncounterBank(mapId), ecologyMethod, ability, mapId);
     if (ecologySpecies != 0) {
         return ecologySpecies;
     }

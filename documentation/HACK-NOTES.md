@@ -2304,7 +2304,7 @@ Derived in **gen-compat** from eco-loc columns (presence = `> 0`, not the numeri
 
 **Morning / Day / Night** on eco-loc: which **periods exist** (`landPeriodMask`), not slot counts. Runtime (future) rolls only slots whose **`land_time`** mask matches the current period.
 
-**Rods (future in-game):** Good Rod encounter roll = pool(**Old** ∪ **Good**); Super Rod = **Old** ∪ **Good** ∪ **Super**. **assign** / **gen-core** still fill three separate buckets for inspection; merge at hook time.
+**Fishing:** The generator stores two Old Rod slots, one Good Rod slot and one Super Rod slot separately. At encounter time, the Good Rod draws from the first three slots and the Super Rod draws from all four. Lead ability preferences apply across the combined pool.
 
 ### Ecology assignment (gen-core)
 

@@ -803,13 +803,22 @@ def write_header(
     path: Path,
     version: int,
     num_families: int,
-    num_groups: int,
+    groups: list[Group],
     num_edges: int,
     num_required_routes: int,
     max_slots_per_bucket: int,
     total_slots: int,
     max_family_edge_scratch: int,
 ) -> None:
+    num_groups = len(groups)
+    # These outdoor maps have trees but no wild encounter bank in the map header.
+    tree_groups = []
+    for name in ("Azalea Town", "Pewter City", "Safari Zone Gate Outside", "Route 16"):
+        group = next(g for g in groups if g.name == name)
+        if METHOD_HEADBUTT not in group.methods:
+            raise ValueError(f"Missing Headbutt pool for {name}")
+        tree_groups.append(f"#define ECOLOGY_GROUP_{name.upper().replace(' ', '_')} {group.group_id}")
+    tree_defines = "\n".join(tree_groups)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         f"""#ifndef CONSTANTS_GENERATED_ECOLOGY_COMPAT_H
@@ -910,6 +919,7 @@ typedef struct EcologyGroupBucketEntry {{
 
 #define ECOLOGY_NUM_FAMILIES {num_families}
 #define ECOLOGY_NUM_GROUPS {num_groups}
+{tree_defines}
 #define ECOLOGY_NUM_EDGES {num_edges}
 #define ECOLOGY_NUM_REQUIRED_ROUTES {num_required_routes}
 
@@ -1342,7 +1352,7 @@ def main() -> None:
         args.out_h,
         version,
         len(families),
-        len(groups),
+        groups,
         len(edges),
         len(required_routes),
         max_slots,

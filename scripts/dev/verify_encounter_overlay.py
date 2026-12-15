@@ -42,6 +42,7 @@ class EncounterMachine(Machine):
         self.forced_random = []
         self.hint_choice = None
         self.bank = 23  # National Park, shared normal/contest roster.
+        self.map_id = 66
         self.uc.mem_write(rom.arm9RamAddress, bytes(rom.arm9))
         for ident in (129,131):
             entry = struct.unpack_from('<8I',rom.arm9OverlayTable,ident*32)
@@ -69,6 +70,10 @@ class EncounterMachine(Machine):
         bank_offset = struct.unpack_from('<H',blob,off_groups+group*6)[0]
         self.type_test_bank = blob[off_banks+bank_offset]
         self.type_test_slot = sum(blob[off_slots:off_slots+group*7]) + 1
+        group = next(g for g in range(groups) if blob[off_slots+g*7+2:off_slots+g*7+5] == bytes([2,1,1]))
+        self.rod_bank = blob[off_banks+struct.unpack_from('<H',blob,off_groups+group*6)[0]]
+        self.rod_slot = sum(blob[off_slots:off_slots+group*7+2])
+        self.rod_species = [struct.unpack_from('<H',blob,off_family+8*i)[0] for i in range(4)]
         self.uc.mem_write(BLOB,blob)
         assert self.call('EcologyCompatBindBlob',BLOB) == 1
         compat_header = (ROOT/'include/constants/generated/ecology_compat.h').read_text()
@@ -129,7 +134,7 @@ class EncounterMachine(Machine):
         elif at('EcologyCompatSessionEnsure'):
             result = 1
         elif at('EncounterResolveMapId'):
-            uc.mem_write(r0,struct.pack('<H',66));result=1
+            uc.mem_write(r0,struct.pack('<H',self.map_id));result=1
         elif at('MapHeader_GetWildEncounterBank'):
             result = self.bank
         elif at('GetScriptVar'):
@@ -272,6 +277,26 @@ def main():
         assert m.events[0]=='load' and m.events[-1]=='unload'
         assert m.events.count('load')==m.events.count('unload')==1
         assert 'moves' in m.events and not m.loaded
+    # Distinct families reveal missing lower tiers and leakage into later tiers.
+    m.uc.mem_write(ECO + 16 + m.rod_slot, bytes(range(4)))
+    for method, count in ((2,2),(3,3),(4,4)):
+        for roll in range(count + 1):
+            m.forced_random = [roll]
+            species = m.call('EcologyRollSpeciesForEncounterBank',m.rod_bank,method)
+            assert species == m.rod_species[roll % count], (method, roll, species)
+    m.uc.mem_write(ECO + 16 + m.rod_slot, bytes(4))
+    # Exercise every packed tree map, including those with no wild bank.
+    trees = ndspy.narc.NARC(rom.getFileByName('a/2/5/2')).files
+    for map_id, tree in enumerate(trees):
+        if not any(tree[:4]):
+            continue
+        m.map_id = map_id
+        m.bank = rom.arm9[0x020F6BE0 - rom.arm9RamAddress + 24 * map_id]
+        m.species_writes.clear()
+        assert m.call('CreateEcologyWildMon',4,0,31)==MON
+        assert m.species_writes and m.species_writes[0]==m.base_species, map_id
+        assert m.mons[MON][F['MON_DATA_SPECIES']] != wooloo, map_id
+    m.map_id = 66
     # Both seven-argument entry points must preserve battler/setup stack args.
     lead=0x030E0000
     enc_state = lead + 256

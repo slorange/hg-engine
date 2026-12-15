@@ -261,7 +261,7 @@ Empty slots are omitted from the file. A full world has **`ECOLOGY_GEN_TOTAL_SLO
 | Valid save | Magic + **`compatVersion == ECOLOGY_COMPAT_VERSION`** + **`slotCount == ECOLOGY_GEN_TOTAL_SLOTS`** |
 | Encounter | `src/ecology_encounter.c`, `src/setencount_ecology.c`, `src/wild_encounter_finalize.c` |
 
-Grass/surf/rods/headbutt/smash roll a species from the assigned bucket for the current map’s encounter bank → ecology group. Land rolls respect **time-of-day** masks. Good/Super rod hooks may merge rod tiers at encounter time (see HACK-NOTES); assignment still stores three separate rod buckets for inspection.
+Grass, Surf, rods, Headbutt and Rock Smash draw species from the current map’s ecology group. Land rolls respect **time-of-day** masks. Each rod draws from its own slots and all earlier rod tiers. Assignment stores the three rod tiers separately for inspection.
 
 After **compat version**, **slot layout**, or **slot count** changes, use a **new save** or reset the emulator session so ecology regenerates.
 
