@@ -19383,7 +19383,7 @@ const ITEMDATA __data[] =
 
 [ITEM_FLAME_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_FIRE,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19391,7 +19391,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19448,7 +19448,7 @@ const ITEMDATA __data[] =
 
 [ITEM_SPLASH_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_WATER,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19456,7 +19456,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19513,7 +19513,7 @@ const ITEMDATA __data[] =
 
 [ITEM_ZAP_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_ELECTRIC,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19521,7 +19521,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19578,7 +19578,7 @@ const ITEMDATA __data[] =
 
 [ITEM_MEADOW_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_GRASS,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19586,7 +19586,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19643,7 +19643,7 @@ const ITEMDATA __data[] =
 
 [ITEM_ICICLE_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_ICE,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19651,7 +19651,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19708,7 +19708,7 @@ const ITEMDATA __data[] =
 
 [ITEM_FIST_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_FIGHTING,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19716,7 +19716,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19773,7 +19773,7 @@ const ITEMDATA __data[] =
 
 [ITEM_TOXIC_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_POISON,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19781,7 +19781,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19838,7 +19838,7 @@ const ITEMDATA __data[] =
 
 [ITEM_EARTH_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_GROUND,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19846,7 +19846,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19903,7 +19903,7 @@ const ITEMDATA __data[] =
 
 [ITEM_SKY_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_FLYING,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19911,7 +19911,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -19968,7 +19968,7 @@ const ITEMDATA __data[] =
 
 [ITEM_MIND_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_PSYCHIC,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -19976,7 +19976,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20033,7 +20033,7 @@ const ITEMDATA __data[] =
 
 [ITEM_INSECT_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_BUG,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20041,7 +20041,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20098,7 +20098,7 @@ const ITEMDATA __data[] =
 
 [ITEM_STONE_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_ROCK,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20106,7 +20106,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20163,7 +20163,7 @@ const ITEMDATA __data[] =
 
 [ITEM_SPOOKY_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_GHOST,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20171,7 +20171,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20228,7 +20228,7 @@ const ITEMDATA __data[] =
 
 [ITEM_DRACO_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_DRAGON,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20236,7 +20236,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20293,7 +20293,7 @@ const ITEMDATA __data[] =
 
 [ITEM_DREAD_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_DARK,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20301,7 +20301,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -20358,7 +20358,7 @@ const ITEMDATA __data[] =
 
 [ITEM_IRON_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_STEEL,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -20366,7 +20366,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -41873,7 +41873,7 @@ const ITEMDATA __data[] =
 
 [ITEM_PIXIE_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_FAIRY,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -41881,7 +41881,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
@@ -115713,7 +115713,7 @@ const ITEMDATA __data[] =
 
 [ITEM_BLANK_PLATE] =
 {
-    ITEM_PRICE(1000),
+    ITEM_PRICE(0),
     .holdEffect = HOLD_EFFECT_ARCEUS_NORMAL,
     .holdEffectParam = 20,
     .pluckEffect = 0,
@@ -115721,7 +115721,7 @@ const ITEMDATA __data[] =
     .flingPower = 90,
     .naturalGiftPower = 0,
     .naturalGiftType = 31,
-    .prevent_toss = FALSE,
+    .prevent_toss = TRUE,
     .selectable = FALSE,
     .fieldPocket = POCKET_ITEMS,
     .battlePocket = BATTLE_POCKET_NONE,
