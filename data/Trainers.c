@@ -13212,7 +13212,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "Hey, you! Trainer from Johto!\\rBrock is tough. He’ll punish you if you\\ndon’t take him seriously.\\n",
+                .text = "Hey, listen up!\\rBrock is tough. He’ll punish you if you\\ndon’t take him seriously.\\n",
             },
         },
     },

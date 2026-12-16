@@ -2,11 +2,12 @@
 """Patch Pewter Gym Brock (scr_seq 752): badge-count HM + level cap before TM grant.
 
 Script IDs are 1-based: Brock (zone_event 426 obj1) uses script 1 = slot 0.
-Slot 3 (script 4) is the on-transition script (level scripts member 525) — leave vanilla.
+Slot 3 (script 4) keeps Brock present on entry in open-world mode.
 """
 
 from __future__ import annotations
 
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -61,10 +62,13 @@ def main(argv: list[str]) -> int:
 
     target = Path(argv[1])
     vanilla = load_vanilla_member()
+    if config_flag("OPENWORLD_STORY_SKIP_AND_STARTING_ITEMS"):
+        # Clear Brock's hide flag before objects load, including on existing saves.
+        patch_script_slot(vanilla, 3, struct.pack("<3H", 31, 756, 2))
 
     if not config_flag("GYM_BADGE_COUNT_FIELD_REWARDS"):
         target.write_bytes(vanilla)
-        print(f"GYM_BADGE_COUNT_FIELD_REWARDS disabled; left vanilla scr_seq in {target}")
+        print(f"GYM_BADGE_COUNT_FIELD_REWARDS disabled; kept vanilla Brock dialogue in {target}")
         return 0
 
     SLOT_BIN.parent.mkdir(parents=True, exist_ok=True)

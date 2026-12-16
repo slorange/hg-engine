@@ -1,4 +1,4 @@
-Brock: Wow, it’s not often that we\nget a challenger from Johto.\rI’m Brock, the Pewter Gym Leader.\fI’m an expert on Rock-type Pokémon.\rMy Pokémon are impervious to most\nphysical attacks.\rYou’ll have a hard time inflicting\nany damage.\rCome on!\r
+Brock: I’m Brock, the Leader of\nPewter Gym.\rMy Rock-type Pokémon can take a hit.\nCan yours?\rLet’s find out!\r
 Brock: Your Pokémon’s powerful\nattacks overcame my\frock-hard resistance...\rYou’re stronger than\nI expected...\fGo ahead--take this Badge.\r
 {STRVAR_1 3, 0, 0} received\nthe Boulder Badge from Brock!
 Brock: I really enjoyed the battle\nwith you, {STRVAR_1 3, 0, 0}!\fI’ll give you the move Rock Slide, too.\rIt can sometimes cause your foe\nto flinch.\r
