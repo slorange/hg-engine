@@ -293,7 +293,7 @@ FLAG_UNK_115                                               equ 277
 FLAG_CAUGHT_HO_OH                                          equ 278
 FLAG_CAUGHT_LUGIA                                          equ 279
 FLAG_RESTORED_POWER                                        equ 280
-FLAG_UNK_119                                               equ 281
+FLAG_COPYCAT_REQUESTED_DOLL                                equ 281
 FLAG_GOT_EVERSTONE_FROM_ELM                                equ 282
 FLAG_GOT_BAG                                               equ 283
 FLAG_GOT_TRAINER_CARD                                      equ 284
@@ -780,7 +780,7 @@ FLAG_UNK_2F7                                              equ 759
 FLAG_HIDE_VIRIDIAN_CITY_OLD_MAN_OUTSIDE_GYM_LOCKED        equ 760
 FLAG_HIDE_VIRIDIAN_CITY_OLD_MAN_OUTSIDE_GYM_UNLOCKED      equ 761
 FLAG_HIDE_SAFFRON_CITY_STEVEN                             equ 762
-FLAG_UNK_2FB                                              equ 763
+FLAG_HIDE_COPYCAT_DOLL                                     equ 763
 FLAG_HIDE_VERMILION_FAN_CLUB_LOST_ITEM                    equ 764
 FLAG_HIDE_VERMILION_CITY_STEVEN                           equ 765
 FLAG_HIDE_OAKS_LAB_BULBASAUR_BALL                         equ 766
@@ -1381,7 +1381,7 @@ FLAG_UNK_542                                              equ 1346
 FLAG_UNK_543                                              equ 1347
 FLAG_UNK_544                                              equ 1348
 FLAG_UNK_545                                              equ 1349
-FLAG_UNK_546                                              equ 1350
+FLAG_GOT_COPYCAT_MIND_PLATE                                equ 1350
 FLAG_GOT_FUJI_SPOOKY_PLATE                                equ 1351
 FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE                         equ 1352
 FLAG_DEFEATED_ZAPDOS                                      equ 1353

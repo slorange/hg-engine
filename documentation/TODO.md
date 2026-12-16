@@ -16,6 +16,11 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Saffron — Copycat** - With Mom’s Pass, visit the Vermilion Fan Club before and after talking to Copycat. Only her request should make the Clefairy doll available. Take it, leave the club without a Steven or Lati event, then save and reload. Confirm the member cannot give a second doll.
+- **Copycat — Mind Plate** - Try returning the doll with a full item pocket. Keep the Lost Item until the Plate fits. Verify the doll reappears in her room, the Lost Item is gone, the Pass still works and the Society registers the Plate. Revisit Copycat, her mother and the neighbor. Check both player appearances for mimicry and no repeat gift.
+- **Route 7 and Silph Co.** - Check the Celadon gate guard’s Game Corner and Saffron Mart directions. Use an Up-Grade on Porygon and a Dubious Disc on Porygon2. Confirm the Silph guard gives only a Rotom hint. Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
+- **Saffron Gym and Dojo** - Check Sabrina is in the Gym on Monday and Friday as well as during a scheduled Dojo rematch on an older save. Check the guide’s type advice, teleporters and direct rematch. Talk to the Black Belt before and after defeating Kiyo. For a Saffron start, check Mr. Psychic still gives TM29 through the New Bark house.
+- **Magnet Train** - On separate saves take the first ride from Saffron and Goldenrod before meeting Copycat. Check normal ticket dialogue, no Power Plant announcement and successful travel both ways. Check the outdoor directions in Saffron on a Kanto start.
 - **Routes 5 and 6 — Underground Path** - Before visiting the Power Plant, enter from each end and walk through in both directions. Check both signs, the northern entrance NPC and the two hidden items. Verify the Route 5 Training Camp and Route 6 twins still work.
 - **Underground Path — Uncle Rage** - Talk to him without a RageCandyBar. Try a full Bag, then make room and collect TM64 Explosion. Check the countdown and Ka-Boom, then reenter from the other end and confirm he only talks about the echo. If carrying a RageCandyBar, verify he leaves it alone.
 - **Saffron gates and Route 8** - Visit with zero badges. Check that the Route 5 guard keeps his dating questions without assuming a Johto start. Battle Harris and Tyrone and check their follow-up lines. Confirm both Route 7 and Route 8 Underground Path doors stay sealed.
@@ -42,9 +47,8 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Tohjo Falls — Earth Plate** - Enter the hidden room behind the waterfall and collect the Earth Plate beside the broken radio. Check that a full Bag allows a retry, the pickup stays gone after re-entry, and the Research Society registers the Plate. Verify the radio and Celebi/Giovanni scene still work when available.
 - **Route 2 — Cut access** - Before badge two, travel between Viridian and Vermilion through Diglett’s Cave in both directions without Cut. Confirm the northern tree still forces the trip to Pewter through Viridian Forest until Cut is available.
 - **Route 2 — research aide** - Before reporting research, check that the aide recommends the Pokémon Research Society at any Pokémon Center. Report one discovery, then verify the aide gives one Bottle Cap and never repeats the gift. Check that a full Bag allows a retry and that a save that received Sacred Ash can still claim the cap.
-- **Viridian City** - Visit before Cinnabar with zero badges. Check Blue’s introduction, the Gym sign and the spectator. Verify Cameron offers photos when present, the Trainer House sign works, and neither interaction triggers Oak’s call. Confirm the rod guru and Dream Eater gift still work.
-- **Cherrygrove City — Silver** - Approach the Route 29 crossing from each direction on separate saves. Verify Rival Silver appears without a naming prompt or Trainer Card scene, a loss allows a retry, and a win prevents repeats. Check that the guide, New Bark lab and Mom’s intro events stay skipped.
-- **Pallet Town — Oak and Daisy** - Check the house sign and dialogue before and after earning Kanto badges. Verify Daisy still offers grooming and Blue’s number, beating Blue triggers no call from Oak, and Oak still evaluates the Pokédex and offers photos without giving Rock Climb or unlocking Mt. Silver.
+- **Cherrygrove City — Silver** - Approach the Route 29 crossing from each direction on separate saves. Verify Rival Silver appears without a naming prompt or Trainer Card scene, a loss allows a retry, and a win prevents repeats. Check that the guide, New Bark lab and Mom’s intro events stay skipped. - Test failed, character becomes unmovable but no Silver appears.
+- **Pallet Town — Oak and Daisy** - Check the house sign and dialogue before and after earning Kanto badges. Verify Daisy still offers grooming and Blue’s number, beating Blue triggers no call from Oak, and Oak still evaluates the Pokédex and offers photos without giving Rock Climb or unlocking Mt. Silver.. - Playtest Note: Thinking we should remove the day of the week requirement for her grooming.
 - **Pallet Town — after Red** - Verify no starter scene or Poké Balls appear and Mr. Pokémon offers the Orb directly. Try an older save awaiting a starter by visiting Oak’s lab first. Confirm rematching Red leaves quest progress intact and Oak still gives the Jade Orb when eligible.
 - **Route 29 ↔ Route 46 gatehouse** - With zero badges, walk through in both directions. Verify that neither crossing triggers a warning or forces a step back, and that both NPCs still give their usual advice.
 - **Pickup ability** - After battles, verify that Pickup can grant one held item to a Pokémon with an empty slot and preserves any item already held. Check the reward cutoffs at levels 40 and 80 and verify that level 100 yields only Pokémon upgrades.
@@ -69,7 +73,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ### Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
 
-- Copycat / S.S. Ticket story (partial) - Displaced-interior scripts still vanilla ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home))
+- S.S. Ticket story (partial) - Check the displaced interior scripts ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home)).
 - Steven (Gen 3 Champion) scenes - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
 - Any dialog references to Team rocket/Power Plant quest or coming from Johto
 
@@ -80,7 +84,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - Johto has 17 locations, to Kanto's 6 (and one in between)
 
 ### Arceus Plate Locations
-- Finalize and place Mind, Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- Finalize and place Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ## Additional Cleanup
 - All references to starting in Newbarktown

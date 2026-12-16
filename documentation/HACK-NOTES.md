@@ -1734,7 +1734,9 @@ build/test_center_hub
 
 **Ride scripts (895 / 836):** unchanged — no power or ticket checks; only play ride animation after coord gate sets boarding vars.
 
-**Patch style:** in-place bytecode (`checkflag 280` + `goto_if` → `goto`); no `build_scr_seq()` rebuild (table layout is non-sequential).
+**Patch style.** Patch the non-sequential table in place. Both stations bypass the power checks (flag **280**) and take the regular boarding dialogue branch (flag **291**) even on the first ride. The regular branch rejoins the Pass check.
+
+**Copycat.** `scripts/build/patch_saffron.py` retains the original transformations and movement routines in member **841**. Flag **281** records the request and **1350** records the Mind Plate. The room and Fan Club use doll hide flags **763** and **764**. The new Fan Club member interaction in **782** leaves Steven’s variable **0x4130** and hide flag **765** alone. Copycat checks Plate capacity before taking the Lost Item. The Pass remains with the player throughout.
 
 **Files:** `tools/patch_scr_seq_train.py` (`2_893`, `2_834` in narcs.mk), `scripts/dev/verify_train_patch.py`, `scripts/dev/scan_train_power.py`.
 

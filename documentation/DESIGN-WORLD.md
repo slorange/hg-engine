@@ -286,10 +286,10 @@ The full plan distributes **17 Plates** across Johto and Kanto, including the Pi
 - **Stone** — behind breakable rocks in the southwest corner of Rock Tunnel B1F.
 - **Zap** — the Power Plant Manager gives it once after the Trainer catches or defeats Zapdos. Before ten badges he describes intermittent trouble with the generator. At ten badges he tells the Trainer the Pokémon is outside. Trainers can battle Zapdos before speaking to him.
 - **Spooky** — Mr. Fuji in Lavender Town’s House of Memories gives the Plate once when the first conscious Pokémon in the party has at least 220 friendship.
+- **Mind** — Copycat in Saffron asks the Trainer to retrieve her Clefairy doll from the Vermilion Pokémon Fan Club. Returning the doll earns the Mind Plate once. The quest is independent of the Magnet Train Pass, Steven and the roaming Pokémon.
 
 ### Proposed Plate locations
 
-- **Mind** — Whirl Islands or Copycat quest
 - **Flame** — Burned Tower or Seafoam
 - **Toxic** — Route 13/14
 - **Sky** — Outside Mt. Silver

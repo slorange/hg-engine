@@ -727,6 +727,7 @@ SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_alph_roamer_notice.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_power_plant.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_lavender.s
+SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_saffron.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00007_D02R0101.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00181_R05R0202.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
@@ -751,6 +752,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_blackthorn_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_lavender.py
+$(SCR_SEQ_NARC): scripts/build/patch_saffron.py tools/patch_scr_seq_train.py
 $(SCR_SEQ_NARC): scripts/build/patch_pallet_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_cherrygrove_rival.py
 $(SCR_SEQ_NARC): $(wildcard tools/patch_scr_seq_*_rod_guru.py) tools/patch_scr_seq_olivine_gym_story.py scripts/build/verify_rod_guru_layouts.py
@@ -862,6 +864,8 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_786
 	$(PYTHON) tools/patch_scr_seq_gym_sabrina.py $(SCR_SEQ_DIR)/2_829
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_829
+	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_saffron.s
+	$(PYTHON) -m scripts.build.patch_saffron $(SCR_SEQ_DIR)
 	$(PYTHON) tools/patch_scr_seq_gym_blaine.py $(SCR_SEQ_DIR)/2_015
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_015
 	$(PYTHON) tools/patch_scr_seq_gym_bugsy.py $(SCR_SEQ_DIR)/2_869

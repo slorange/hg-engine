@@ -27,6 +27,7 @@ Python helpers for hg-engine. See `.cursor/rules/agents.mdc` § **Scripts layout
 | `patch_power_plant.py` | `narcs.mk` installs Route 10 and Power Plant scripts, keeps Surge in his Gym and places the Stone Plate in Rock Tunnel |
 | `patch_lavender.py` | `narcs.mk` installs Mr. Fuji’s gift and the free EXPN Card and keeps one Radio Director |
 | `patch_underground_path.py` | `narcs.mk` removes the Route 5 and Route 6 entrance blockers |
+| `patch_saffron.py` | `narcs.mk` installs Copycat’s Mind Plate quest, the Route 7 and Silph hints and Sabrina’s permanent Gym presence |
 | `verify_r44_rod_guru_patch.py` | `narcs.mk` |
 | `verify_olivine_rod_guru_scr_seq.py` | `narcs.mk` |
 | `rod_guru_patch_checks.py` | imported by rod guru patcher + verify script |

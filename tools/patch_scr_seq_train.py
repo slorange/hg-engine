@@ -79,12 +79,12 @@ def find_power_checks(data: bytes) -> list[int]:
     return hits
 
 
-def patch_goto_if_set_to_goto(data: bytearray, off: int) -> int:
+def patch_goto_if_set_to_goto(data: bytearray, off: int, flag: int = FLAG_RESTORED_POWER) -> int:
     """Replace checkflag+goto_if(1) with unconditional goto; return jump target."""
     if struct.unpack_from("<H", data, off)[0] != CHECKFLAG:
         raise ValueError(f"@{off}: expected checkflag")
-    if struct.unpack_from("<H", data, off + 2)[0] != FLAG_RESTORED_POWER:
-        raise ValueError(f"@{off}: expected FLAG_RESTORED_POWER")
+    if struct.unpack_from("<H", data, off + 2)[0] != flag:
+        raise ValueError(f"@{off}: expected flag {flag}")
     if struct.unpack_from("<H", data, off + 4)[0] != GOTO_IF:
         raise ValueError(f"@{off + 4}: expected goto_if")
     if data[off + 6] != 1:
@@ -108,6 +108,13 @@ def patch_member(data: bytearray, index: int) -> list[tuple[int, int]]:
         applied.append((off, target))
     if find_power_checks(data):
         raise ValueError(f"2_{index:03d}: FLAG_RESTORED_POWER checks remain after patch")
+    # Follow the repeat-boarding dialogue even on the first ride. Both paths
+    # converge at the normal Pass check, without the Power Plant announcement.
+    intro = bytes.fromhex("200023011c00014b0000002d000135001e002301")
+    if data.count(intro) != 1:
+        raise ValueError(f"Unexpected first boarding script in {index}")
+    start = data.index(intro)
+    patch_goto_if_set_to_goto(data, start, 291)
     return applied
 
 
