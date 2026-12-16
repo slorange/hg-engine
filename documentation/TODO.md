@@ -16,6 +16,12 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Fishing Gurus — rod progression** - Visit the gurus on Routes 12, 32, 34 and 44, in Olivine, Viridian, Vermilion and Fuchsia, and at the Route 24/25 boundary from both sides. Earn the Old, Good and Super Rods at different sites. Check that progress carries over and repeat visits never duplicate a rod. Test the Route 44 ferry separately.
+- **Fishing Gurus — Johto interactions** - Read the Route 34 signs, collect Kate’s Pixie Plate and check that the Day Care introduction stays skipped. In Olivine, talk to the sailors and walk past the Gym without triggering the rival or phone scenes. Try Cameron at both locations when present.
+- **Fishing Gurus — Kanto interactions** - Read signs and try Cameron when present on Route 12 and in Fuchsia and Vermilion. Check Fuchsia’s shard trades. With the Suicune chase active, trigger the Vermilion encounter and verify that Eusine’s scene finishes and the chase advances.
+- **Cerulean City and Gym** - On a new save, visit before the Power Plant. Check the Misty fan, east house, Gym guide, Diana, Joy and Misty for stale theft, date or Johto references. Check both statues before and after victory, the TM choice and direct rematch. No Rocket or Machine Part should appear.
+- **Routes 24 and 25** - Talk to both people on the bridge and read the Sea Cottage sign. Beat the six Trainers and Pat, then check Kevin gives one Nugget and battles. Revisit the cape when Misty is there with and without a Water-type lead. Check the photo offer and fallback dialogue without a phone registration prompt or scheduled rematch.
+- **Cerulean Cave** - Check that the guard blocks entry after beating Blue and again with all 16 badges before entering the Hall of Fame. Return as Champion and verify the entrance is clear, matching Mt. Silver.
 - **Mt. Moon — Silver** - Approach from Route 3 and Route 4 on separate saves. Check that the battle starts beside Silver, everyone faces correctly, and Silver walks away without getting stuck. Verify a loss allows a retry and a win prevents repeats, including on saves that beat him before this change.
 - **Mt. Moon — rival progression** - Beat Silver after completing the Dragon’s Den double battle. Check that the double battle stays complete and Indigo Plateau rematches remain available on their usual days.
 - **Mt. Moon Square** - Check the shopkeeper’s companion gives the Monday-night hint. Return on Monday night to see the Clefairy dance and collect the Moon Stone.
@@ -38,7 +44,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ## World ([DESIGN-WORLD.md](DESIGN-WORLD.md))
 
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
-- **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 - Add a shiny icon to Pokémon in PC.
 
 ---
@@ -50,12 +55,22 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
+## Kanto Pass
 
-### Services and items
+### Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
 
 - Copycat / S.S. Ticket story (partial) - Displaced-interior scripts still vanilla ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home))
 - Steven (Gen 3 Champion) scenes - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
+
+### Rival Fights
+- **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
+
+### Apricorn locations
+- Johto has 17 locations, to Kanto's 6 (and one in between)
+
+### Arceus Plate Locations
+- Finalize and place Mind, Spooky, Zap, Stone, Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+
 
 ---
 
@@ -64,8 +79,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Apricorn regrowth clock** - Whether or not to tie tree regrowth to the accelerated clock
 - **Safari Zone**
 - **Swarms**
-- **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
-- **New Apricorn tree locations**
 
 ---
 

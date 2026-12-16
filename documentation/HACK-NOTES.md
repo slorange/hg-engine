@@ -2611,6 +2611,8 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 
 **Text buffers:** Progress line uses `{STRVAR_1 52, 0, 0}` + script `TextNumber 0, var`. Do **not** use STRVAR type **50** (shows “GOLD” / points UI) or **51** (item names — “Good Rod” when buffer stale).
 
+**Preserving map scripts.** Use `append_preserving_layout` in `tools/append_scr_seq_script.py` to grow the entry table and move the complete script body together. Entries can point backwards or share code. Slicing from one entry to the next broke signs, photography and story events on Route 12, Route 34, Olivine, Vermilion and Fuchsia. Route 44 appends the guru first and ferry second. After all patches, `python3 -m scripts.build.verify_rod_guru_layouts build/a012` checks the original entry offsets and the start of the guru script against the vanilla banks for all ten maps.
+
 **Recipe (all sites):** shared `scr_seq_*_rod_guru.s` → `tools/patch_scr_seq_<prefix>_rod_guru.py` on the inventory **scr_seq** member; `tools/patch_zone_event_*_rod_guru.py` on **zone_event**; append guru lines to the inventory **msg** bank. **`type=0`** + map `scriptId` for talk NPCs; **`type=1`** + 3000-range script for vanilla bridge fishermen (not your guru). After `make`: `python3 scripts/build/verify_<prefix>_rod_guru_scr_seq.py build/a012/2_<NNN>` and matching `scripts/dev/verify_*_zone_event.py` — see [`scripts/README.md`](../scripts/README.md) rod-guru list.
 
 **Reference — Route 44 (outdoor matrix):** header **46**, zone_event **043**, scr_seq **257** (not **260** = Route 47), msg **404**; guru obj **15** @ **(568, 183)**, slot **3** / scriptId **4**, lines **2–6**. **Olivine:** header **77** → events **074**, scr_seq **911**, msg **604** (member **077** is Ecruteak Gym).
@@ -2621,7 +2623,7 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 
 **Route 32:** for World-5, the guru now stands outside at world **(466, 419)** beside the Center door **(468, 419)**. The build patch removes interior objects 4/5, appends outdoor script 11 while preserving the original route bytecode and relative branches, and uses outdoor text bank 380. The hub relearner subsequently occupies interior object 4 with a new script; the original scripts in member 233 remain intact. Verify after building with `python scripts/dev/verify_r32_outdoor_rod_guru.py`; check placement and conversation in-game.
 
-**Gym-area story skip (Radio Tower / Elm phone coord):** vanilla **coord script 2** at world **(272, 239)** (west of the gym) when **`VAR_UNK_4078`** is 0 — not the rival hide flag (**470**). Mom intro sets **4078 → 1** (`openworld_story_skip_flags.inc`); **`tools/patch_scr_seq_olivine_gym_story.py`** NOPs scr_seq **911** slot **2** entry; **`tools/patch_zone_event_olivine_gym_story.py`** removes the coord from **074**.
+**Gym-area story skip (Radio Tower / Elm phone coord):** vanilla **coord script 2** at world **(272, 239)** (west of the gym) when **`VAR_UNK_4078`** is 0 — not the rival hide flag (**470**). Mom intro sets **4078 → 1** (`openworld_story_skip_flags.inc`); **`tools/patch_scr_seq_olivine_gym_story.py`** disables the Gym coordinate and Rocket frame scripts separately in scr_seq **911** slots **1** and **2**; **`tools/patch_zone_event_olivine_gym_story.py`** removes the coord from **074**.
 
 
 

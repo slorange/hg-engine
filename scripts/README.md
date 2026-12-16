@@ -23,6 +23,7 @@ Python helpers for hg-engine. See `.cursor/rules/agents.mdc` § **Scripts layout
 | `build_tests.py` | `data/codetables.mk` |
 | `update_machine_moves.py` | `Makefile` |
 | `check_rod_guru_text.py` | `narcs.mk` |
+| `verify_rod_guru_layouts.py` | `narcs.mk` checks all ten Fishing Guru maps after story patches |
 | `verify_r44_rod_guru_patch.py` | `narcs.mk` |
 | `verify_olivine_rod_guru_scr_seq.py` | `narcs.mk` |
 | `rod_guru_patch_checks.py` | imported by rod guru patcher + verify script |
