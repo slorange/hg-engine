@@ -15,6 +15,9 @@ Currently, none :-)
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Route 27 — regional border** - Cross from both directions without a forced introduction. Talk to the guide for the border explanation. Check that Reena’s first battle and phone rematch no longer assume a New Bark start.
+- **Route 27 — friendship house** - Check the new greeting and try the first conscious Pokémon at 149 and 150 friendship. Verify the woman gives TM37 Sandstorm once at 150 or higher.
+- **Tohjo Falls — Earth Plate** - Enter the hidden room behind the waterfall and collect the Earth Plate beside the broken radio. Check that a full Bag allows a retry, the pickup stays gone after re-entry, and the Research Society registers the Plate. Verify the radio and Celebi/Giovanni scene still work when available.
 - **Route 2 — Cut access** - Before badge two, travel between Viridian and Vermilion through Diglett’s Cave in both directions without Cut. Confirm the northern tree still forces the trip to Pewter through Viridian Forest until Cut is available.
 - **Route 2 — research aide** - Before reporting research, check that the aide recommends the Pokémon Research Society at any Pokémon Center. Report one discovery, then verify the aide gives one Bottle Cap and never repeats the gift. Check that a full Bag allows a retry and that a save that received Sacred Ash can still claim the cap.
 - **Viridian City** - Visit before Cinnabar with zero badges. Check Blue’s introduction, the Gym sign and the spectator. Verify Cameron offers photos when present, the Trainer House sign works, and neither interaction triggers Oak’s call. Confirm the rod guru and Dream Eater gift still work.
@@ -29,7 +32,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ## World ([DESIGN-WORLD.md](DESIGN-WORLD.md))
 
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
-- **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Earth, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- **Remaining Arceus Plate locations** - Finalize and place Mind, Spooky, Zap, Stone, Flame, Toxic, and Sky, including the planned postgame gates. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 - Add a shiny icon to Pokémon in PC.
 
 ---
@@ -60,7 +63,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Apricorn regrowth clock** - Whether or not to tie tree regrowth to the accelerated clock
 - **Safari Zone**
 - **Swarms**
-- **Rival Kanto Encounter locations**
+- **Kanto rival encounters** - Choose three new Silver battles from four candidates — Route 22, Nugget Bridge in Cerulean City, Lavender Town, and the S.S. Aqua. Mt. Moon already has a battle and does not count toward the three. Consider its proximity to Nugget Bridge when choosing.
 - **New Apricorn tree locations**
 
 ---

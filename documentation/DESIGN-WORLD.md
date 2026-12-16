@@ -275,7 +275,7 @@ Proposed locations
 - **Mind** — Whirl Islands or Copycat quest
 - **Spooky** — Lavender Town
 - **Zap** — Power Plant
-- **Earth** — Diglett's Cave
+- **Earth** — hidden room behind the waterfall in Tohjo Falls (done)
 - **Stone** — Rock Tunnel
 - **Flame** — Burned Tower or Seafoam
 - **Toxic** — Route 13/14

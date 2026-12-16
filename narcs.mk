@@ -872,6 +872,7 @@ ZONE_EVENT_DEPENDENCIES_DIR := data/zone_event
 ZONE_EVENT_JSONS := $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/*.json)
 ZONE_EVENT_PATCH_SCRIPTS := $(wildcard tools/patch_zone_event*.py) scripts/dev/verify_olivine_rod_guru_zone_event.py scripts/dev/verify_start_city_patch.py scripts/dev/verify_saffron_mart_clerks.py scripts/build/patch_r32_outdoor_rod_guru.py scripts/build/patch_center_relearner.py scripts/build/patch_center_apricorn.py scripts/build/patch_center_abra.py scripts/build/patch_center_researchers.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_apricorn_trees.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route27_story.py
 ZONE_EVENT_PATCH_SCRIPTS += $(UNION_CAVE_PLATE_PATCH)
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route34_story.py tools/patch_zone_event_r32_badge.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_ilex_kimono.py
@@ -889,6 +890,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) tools/extract_zone_event_vanilla.py $(ZONE_EVENT_DIR)
 	for json in $(ZONE_EVENT_JSONS); do $(PYTHON) tools/zone_event_enc.py $$json $(ZONE_EVENT_DIR); done
 	$(PYTHON) -m tools.patch_zone_event_route2 $(ZONE_EVENT_DIR)/2_007
+	$(PYTHON) -m scripts.build.patch_route27_story $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_route42_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_lake_of_rage_story events $(ZONE_EVENT_DIR)/2_085
 	$(PYTHON) -m scripts.build.patch_lake_of_rage_story gate-events $(ZONE_EVENT_DIR)/2_231

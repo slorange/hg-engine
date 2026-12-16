@@ -4823,7 +4823,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "You came from New Bark Town?\\nYou must be exhausted.\\r",
+                .text = "All those bridges, all that wind...\\rStill got the energy for a battle?\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -4835,7 +4835,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_PHONE_REMATCH_INTRO,
-                .text = "You said you came from New Bark Town,\\nright? I’ll watch and see how far\\fyou’ll go!\\r",
+                .text = "You’re back!\\rLet’s see which of us has come\\nfarther since our last battle!\\r",
             },
         },
     },

@@ -1386,7 +1386,7 @@ FLAG_UNK_547                                              equ 1351
 FLAG_UNK_548                                              equ 1352
 FLAG_UNK_549                                              equ 1353
 FLAG_UNK_54A                                              equ 1354
-FLAG_UNK_54B                                              equ 1355
+FLAG_HIDE_TOHJO_FALLS_EARTH_PLATE                         equ 1355
 FLAG_ROUTE_2_RESEARCH_BOTTLE_CAP                          equ 1356
 FLAG_GOT_DRACO_PLATE_FROM_MASTER                           equ 1357
 FLAG_GOT_OLIVINE_LIGHTHOUSE_IRON_PLATE                   equ 1358
