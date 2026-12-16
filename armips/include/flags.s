@@ -620,7 +620,7 @@ FLAG_UNK_258                                              equ 600
 FLAG_HIDE_LAVENDER_RADIO_TOWER_DIRECTOR                   equ 601
 FLAG_UNK_25A                                              equ 602
 FLAG_UNK_25B                                              equ 603
-FLAG_UNK_25C                                              equ 604
+FLAG_HIDE_MT_MOON_RIVAL                                   equ 604
 FLAG_UNK_25D                                              equ 605
 FLAG_UNK_25E                                              equ 606
 FLAG_UNK_25F                                              equ 607

@@ -1,0 +1,2 @@
+{STRVAR_1 3, 1, 0}: ...Quiet.\rHear that?\nYou can tell how strong a Trainer is\fby the sound of their footsteps.\r...What? You don’t believe me?\nFine. Let’s battle!\r
+{STRVAR_1 3, 1, 0}: ...Tch!\rI knew you were strong.\nI didn’t think you were that strong.\rNext time, you’ll hear me coming.\r

@@ -8,13 +8,18 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 | ID | Symptom | Notes |
 | -- | ------- | ----- |
-Currently, none :-)
+| **KB-26** | The post-battle evolution check skips a Pokémon that leveled up on the bench and was sent to the PC. | Let a party Pokémon gain enough shared EXP to evolve without entering battle. Replace it with a Pokémon from the PC and leave it in the PC until the battle ends. The original Pokémon should still get its evolution check. |
+
 ---
 
 ## Needs testing
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Mt. Moon — Silver** - Approach from Route 3 and Route 4 on separate saves. Check that the battle starts beside Silver, everyone faces correctly, and Silver walks away without getting stuck. Verify a loss allows a retry and a win prevents repeats, including on saves that beat him before this change.
+- **Mt. Moon — rival progression** - Beat Silver after completing the Dragon’s Den double battle. Check that the double battle stays complete and Indigo Plateau rematches remain available on their usual days.
+- **Mt. Moon Square** - Check the shopkeeper’s companion gives the Monday-night hint. Return on Monday night to see the Clefairy dance and collect the Moon Stone.
+- **Routes 3 and 4** - Check Ander’s post-battle line makes no assumption about Johto and Hank explains full-party EXP. Pay $100 for the Route 4 ledge boost and confirm you can reach Mt. Moon from Cerulean.
 - **Pewter City** - Beat Blue before challenging Brock. Enter Pewter Gym at different times of day and verify Brock is present for the first battle and rematches. Check Brock’s greeting, Jerry’s post-battle line and the old man’s dialogue on a Kanto start. Confirm the old man still gives the Silver Wing only once.
 - **Route 27 — regional border** - Cross from both directions without a forced introduction. Talk to the guide for the border explanation. Check that Reena’s first battle and phone rematch no longer assume a New Bark start.
 - **Route 27 — friendship house** - Check the new greeting and try the first conscious Pokémon at 149 and 150 friendship. Verify the woman gives TM37 Sandstorm once at 150 or higher.
@@ -47,10 +52,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ## Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
 
-### Remaining rival events
-
-- Mt. Moon - Verify the encounter and dialogue.
-
 ### Services and items
 
 - Copycat / S.S. Ticket story (partial) - Displaced-interior scripts still vanilla ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home))
@@ -63,7 +64,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Apricorn regrowth clock** - Whether or not to tie tree regrowth to the accelerated clock
 - **Safari Zone**
 - **Swarms**
-- **Kanto rival encounters** - Choose three new Silver battles from four candidates — Route 22, Nugget Bridge in Cerulean City, Lavender Town, and the S.S. Aqua. Mt. Moon already has a battle and does not count toward the three. Consider its proximity to Nugget Bridge when choosing.
+- **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
 - **New Apricorn tree locations**
 
 ---

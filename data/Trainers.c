@@ -12171,7 +12171,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_LAST_POKE,
-                .text = "I see. You weren’t coming to Kanto just\\nto show off...\\n",
+                .text = "...Down to my last Pokémon?\\nI’m not done yet!\\n",
             },
             {
                 .type = TRMSG_LAST_POKE_HALF,
@@ -12250,7 +12250,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_LAST_POKE,
-                .text = "I see. You weren’t coming to Kanto just\\nto show off...\\n",
+                .text = "...Down to my last Pokémon?\\nI’m not done yet!\\n",
             },
             {
                 .type = TRMSG_LAST_POKE_HALF,
@@ -12329,7 +12329,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_LAST_POKE,
-                .text = "I see. You weren’t coming to Kanto just\\nto show off...\\n",
+                .text = "...Down to my last Pokémon?\\nI’m not done yet!\\n",
             },
             {
                 .type = TRMSG_LAST_POKE_HALF,
@@ -12864,7 +12864,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "If you have a specific Pokémon that you\\nwant to raise, put it out first, then\\fswitch it right away.\\rThat’s how to do it.\\n",
+                .text = "Even Pokémon that sit out a battle\\nget full Exp. Points!\\rJust keep them in your party.\\nIf they faint or hit the level cap,\\fthey won’t get any.\\n",
             },
         },
     },
@@ -22860,7 +22860,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "You came all the way from Johto?\\nYou must be very persistent!\\n",
+                .text = "You didn’t slow down for a second!\\nI could learn a thing or two from you.\\n",
             },
         },
     },

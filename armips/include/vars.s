@@ -255,7 +255,7 @@ VAR_UNK_40F1 equ                       0x40F1
 VAR_UNK_40F2 equ                       0x40F2
 VAR_UNK_40F3 equ                       0x40F3
 VAR_UNK_40F4 equ                       0x40F4
-VAR_UNK_40F5 equ                       0x40F5
+VAR_MT_MOON_RIVAL_STATE equ            0x40F5
 VAR_UNK_40F6 equ                       0x40F6
 VAR_UNK_40F7 equ                       0x40F7
 VAR_UNK_40F8 equ                       0x40F8

@@ -1,0 +1,2 @@
+On Monday nights, I can hear little\nfeet tapping out a rhythm outside.\rThat’s when the CLEFAIRY come out\nto dance!
+You must be tired from climbing.\nHow about stocking up on supplies? {YESNO 0}
