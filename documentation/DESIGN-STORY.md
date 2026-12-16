@@ -64,9 +64,15 @@ Open-world intro replaces the vanilla opening: [Story-1](DESIGN-STORY.md#story-1
 
 **League arc (reordered, not removed):** collect **16 badges** from Johto and Kanto Gyms in **any order** ([Battle-3](DESIGN-BATTLES.md#battle-3-gyms)), then **Elite Four and Champion** behind the usual endgame gates ([World-2](DESIGN-WORLD.md#world-2-routes-and-content-gating)). No linear rival or fetch chain is required to reach Gyms or the League.
 
-**Postgame legendaries:** vanilla **post–Champion legendary** encounters and quests (e.g. box legends, roaming beasts, Mt. Silver) stay **as HGSS designed them** unless we explicitly decide otherwise — we are not stripping endgame legendaries/mythicals for open-world travel.
+**Postgame legendaries:** Keep the original postgame legendary and mythical quests unless a specific change is agreed upon. Defeating Red unlocks Mr. Pokémon’s Orb event directly. Professor Oak still gives the Jade Orb for Rayquaza once the player meets the requirements.
 
 **Dex and species scope:** **Completing the Pokédex** remains a **primary goal**. Release scope is **every Gen I–IV species obtainable**, plus evolutions of those that were added in later-generation, as well as the Volcarona line ([Wilds-5](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope)); **additional legendary** stories may be added to fill that goal. Broader generations stay [Future-14](DESIGN-FUTURE.md#future-14-other-potential-changes).
+
+## Pallet Town and Viridian City
+
+Oak welcomes Trainers from either region, evaluates the Pokédex and offers photos. He no longer gives a Kanto starter or Rock Climb. The [14th Gym badge](DESIGN-WORLD.md#badge--field-abilities) grants Rock Climb, and becoming Champion opens the [route to Mt. Silver](DESIGN-WORLD.md#world-2-routes-and-content-gating). Neither requires Oak’s permission.
+
+The sign outside Red’s house reads “A Trainer’s Home” so it also fits a Pallet start. Daisy still offers grooming and Blue’s phone number. Blue is available in Viridian Gym from the start, and his challenge assumes no previous meeting on Cinnabar Island or victories in Johto.
 
 ## Route Cut on travel routes — remove
 
@@ -78,7 +84,9 @@ Rocket grunts, hideouts, Radio Tower arc, and related roadblocks must not gate t
 
 ## Silver — flexible encounter order
 
-Newbarktown storyline and rocket encounters are removed. But all other encounter locations remain, and additional ones are to be added in Kanto. Encounters can be done in any order and dialogue is reworked to handle that.
+Silver always uses his own name. The New Bark theft and naming sequence and the Rocket storyline battles are removed. At the Cherrygrove entrance to Route 29, Silver challenges Trainers arriving from either direction. A loss allows a retry, and a win ends the encounter without starting any New Bark events.
+
+The Cherrygrove, Azalea and Burned Tower battles can happen in any order. Silver joins the player as a partner in Dragon’s Den after the player becomes Champion. Kanto keeps the Mt. Moon battle, with three additional battles planned. Celebi’s time-travel sequence on Route 22 and in Tohjo Falls remains a separate event.
 
 ## Safari Zone — open from the start
 

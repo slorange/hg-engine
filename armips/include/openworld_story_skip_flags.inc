@@ -89,7 +89,6 @@
     setflag FLAG_HIDE_ECRUTEAK_RIVAL
     setflag FLAG_HIDE_INDIGO_PLATEAU_RIVAL
     setflag FLAG_HIDE_DRAGONS_DEN_RIVAL
-    setflag FLAG_HIDE_ROUTE_22_GIOVANNI_RIVAL
 
 // Blackthorn — gym door guard (in-front vs aside); hide in-front so gym is enterable
     setflag FLAG_HIDE_BLACKTHORN_GYM_GUARD_INFRONT

@@ -61,6 +61,8 @@ Additional consideration is needed for Pickup ability.
 
 ## Ground and hidden items
 
+Item balls containing [research Plates](DESIGN-WORLD.md#plate-research) always give their designated Plate. These rewards are fixed across saves.
+
 Ground and hidden pickups roll a category, then a reward within that category. The category weights are **20% Treasures**, **15% Evolution items**, **10% Held items**, **10% TMs**, **10% Balls**, **15% Apricorns**, and **20% Pokémon upgrades**. Pokémon upgrades include Rare Candy, PP Up and PP Max, vitamins, Bottle Caps, Mints, Ability Capsule, and Ability Patch. Treasures are the vanilla ones, plus Heart Scale. Berries and field utility items are disabled. If enabled, the Berry pool uses the 45 berries mentioned in Items-5.
 
 Ultra Balls come in bundles of **3–5** and specialty Balls in bundles of **2–3**. Apricorns go directly into the Bag in bundles of **3–5** of one color. Each spot's reward is stable within a save and the spot is collected only after the full reward fits.

@@ -85,11 +85,15 @@ Before [Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level
 **Pokémon League Reception Gate** — guards check the exit you’re taking. You can always enter the junction from any direction.
 
 - **East to Route 22** — open at all times.
-- **South to Route 26** — requires **12 Gym Badges**, matching the [Waterfall unlock](#badge--field-abilities-single-reference).
+- **South to Route 26** — requires **12 Gym Badges**, matching the [Waterfall unlock](#badge--field-abilities).
 - **North to Victory Road** — requires **all 16 Gym Badges** to continue toward Route 23 and the Pokémon League.
 - **West to Route 28 and Mt. Silver** — open only to **Pokémon League Champions**. Earning all 16 badges alone is insufficient.
 
 If you don’t qualify, the guard explains the requirement and moves you back one step. Once you qualify, you can walk through without interruption or talk to the guard for confirmation.
+
+**Route 2** connects Viridian City to Vermilion City through Diglett’s Cave before the second badge. The northern shortcut to Pewter City still requires Cut. Until then, Trainers travel through Viridian Forest.
+
+**Route 27** can be explored from either direction. Surf lets Trainers reach the western shore from New Bark Town. Waterfall is required to cross Tohjo Falls. The guide explains the regional border when approached and lets passing Trainers continue uninterrupted.
 
 The Route 29 ↔ Route 46 gatehouse is open in both directions from the start.
 
@@ -114,8 +118,8 @@ Field abilities unlock by **badges earned** (any Gym order): when badge count hi
 | 6 | **Surf** (HM03) |  |
 | 7 | **Strength** (HM04) |  |
 | 10 | **Whirlpool** (HM05) |  |
-| 12 | **Waterfall** (HM07) | Route 26 and Route 27 stay blocked until this unlock. |
-| 14 | **Rock Climb** (HM08) |  |
+| 12 | **Waterfall** (HM07) | Opens the crossing through Tohjo Falls and the south exit of the Pokémon League Reception Gate. |
+| 14 | **Rock Climb** (HM08) | Whichever Leader awards the 14th badge gives HM08. No call from Professor Oak or visit to Pallet Town is required. |
 
 Badge counts not in the table get Badge + TM only
 
@@ -257,25 +261,30 @@ The Pokémon Research Society has representatives in every [Pokémon Center hub]
 
 Advice unlocks as the player hands in discoveries. The Society tracks Arceus Plates, [Unown forms](#world-6-unown-collection-quest), and Pokédex entries. Its rewards include items and Pokémon unavailable through regular ecology, including additional starters and, eventually, legendary or mythical Pokémon.
 
+The Route 2 aide directs new Trainers to the Pokémon Research Society at any Pokémon Center. After the first reported Pokédex entry, Unown form or Plate, the aide gives one Bottle Cap. Even a report worth less than 1% qualifies. If the Bag is full, the Trainer can return for the gift.
+
 ## Plate research
 
-The full plan distributes **17 Plates**, including the Pixie Plate, across Johto and Kanto. Some are reserved for the postgame to gate the final reward. The researcher registers Plates in the Bag, and the player keeps them. Locations either replace unused vanilla quests and locations or encourage exploration in unnecessary caves.
+The full plan distributes **17 Plates** across Johto and Kanto, including the Pixie Plate. The researcher registers Plates in the Bag and the player keeps them. Some locations are reserved for the postgame so the final reward requires becoming Champion.
 
-Proposed locations
+### Placed Plates
 
-- **Meadow** — Sprout Tower (done)
-- **Insect** — Lapras's spot in Union Cave or Farfetch'd quest (done, Lapras)
-- **Pixie** — Route 34 trainer trio or Copycat quest (done, Route 34 trio)
-- **Iron** — Olivine Lighthouse (done)
-- **Fist** — Mt mortar (done)
-- **Splash** — Red Gyarados (done)
-- **Icicle** — Ice Path or Seafoam (done)
-- **Draco** — Dragon's Den (done)
-- **Dread** — Dark Cave (done)
+- **Meadow** — Sprout Tower
+- **Insect** — Lapras’s former spot in Union Cave
+- **Pixie** — the Route 34 Trainer trio
+- **Iron** — Olivine Lighthouse
+- **Fist** — Kiyo in Mt. Mortar
+- **Splash** — Red Gyarados at the Lake of Rage
+- **Icicle** — Ice Path 1F, where Waterfall used to be
+- **Draco** — the elder in Dragon’s Den
+- **Dread** — the man in Dark Cave
+- **Earth** — beside the broken radio in the hidden room behind Tohjo Falls. The Plate can be collected independently of Celebi’s time-travel event.
+
+### Proposed Plate locations
+
 - **Mind** — Whirl Islands or Copycat quest
 - **Spooky** — Lavender Town
 - **Zap** — Power Plant
-- **Earth** — hidden room behind the waterfall in Tohjo Falls (done)
 - **Stone** — Rock Tunnel
 - **Flame** — Burned Tower or Seafoam
 - **Toxic** — Route 13/14

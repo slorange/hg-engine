@@ -15,6 +15,7 @@ Currently, none :-)
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Pewter City** - Beat Blue before challenging Brock. Enter Pewter Gym at different times of day and verify Brock is present for the first battle and rematches. Check Brock’s greeting, Jerry’s post-battle line and the old man’s dialogue on a Kanto start. Confirm the old man still gives the Silver Wing only once.
 - **Route 27 — regional border** - Cross from both directions without a forced introduction. Talk to the guide for the border explanation. Check that Reena’s first battle and phone rematch no longer assume a New Bark start.
 - **Route 27 — friendship house** - Check the new greeting and try the first conscious Pokémon at 149 and 150 friendship. Verify the woman gives TM37 Sandstorm once at 150 or higher.
 - **Tohjo Falls — Earth Plate** - Enter the hidden room behind the waterfall and collect the Earth Plate beside the broken radio. Check that a full Bag allows a retry, the pickup stays gone after re-entry, and the Research Society registers the Plate. Verify the radio and Celebi/Giovanni scene still work when available.
@@ -49,7 +50,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ### Remaining rival events
 
 - Mt. Moon - Verify the encounter and dialogue.
-- Route 22 – Giovanni event - The intro sets the hide flag for Silver's appearance.
 
 ### Services and items
 
