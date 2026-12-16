@@ -16,6 +16,9 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Routes 5 and 6 — Underground Path** - Before visiting the Power Plant, enter from each end and walk through in both directions. Check both signs, the northern entrance NPC and the two hidden items. Verify the Route 5 Training Camp and Route 6 twins still work.
+- **Underground Path — Uncle Rage** - Talk to him without a RageCandyBar. Try a full Bag, then make room and collect TM64 Explosion. Check the countdown and Ka-Boom, then reenter from the other end and confirm he only talks about the echo. If carrying a RageCandyBar, verify he leaves it alone.
+- **Saffron gates and Route 8** - Visit with zero badges. Check that the Route 5 guard keeps his dating questions without assuming a Johto start. Battle Harris and Tyrone and check their follow-up lines. Confirm both Route 7 and Route 8 Underground Path doors stay sealed.
 - **Lavender — House of Memories** - Talk to Mr. Fuji with the first conscious Pokémon at 219 and 220 friendship. Try a fainted lead and a full Bag. Make room and confirm he gives the Spooky Plate once, returns to his original greeting and the Society registers the Plate.
 - **Lavender — Radio Station** - Visit before the Power Plant. Check that one Director is present, the guard explains the staff-only floors and the Music Director mentions the EXPN Card. Get the free upgrade, tune in to Kanto broadcasts and revisit both directors. Confirm no repeated gift or Rocket and power outage references.
 - **Lavender — town and Mart** - Check the outdoor flute story and the Mart’s Pokémon Center crafting hint. Verify the Name Rater still works and the Volunteer Pokémon House still directs visitors to Mr. Fuji.

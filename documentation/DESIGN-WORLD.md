@@ -95,6 +95,8 @@ If you don’t qualify, the guard explains the requirement and moves you back on
 
 **Route 2** connects Viridian City to Vermilion City through Diglett’s Cave before the second badge. The northern shortcut to Pewter City still requires Cut. Until then, Trainers travel through Viridian Forest.
 
+**Routes 5 and 6** connect through the Underground Path beneath Saffron from the start. Uncle Rage gives TM64 Explosion once for talking to him. The east–west Underground Path between Routes 7 and 8 remains sealed.
+
 **Route 27** can be explored from either direction. Surf lets Trainers reach the western shore from New Bark Town. Waterfall is required to cross Tohjo Falls. The guide explains the regional border when approached and lets passing Trainers continue uninterrupted.
 
 The Route 29 ↔ Route 46 gatehouse is open in both directions from the start.

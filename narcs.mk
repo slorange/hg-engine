@@ -728,6 +728,7 @@ SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_power_plant.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_lavender.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00007_D02R0101.s
+SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00181_R05R0202.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_ev_camp.s
 SCR_SEQ_DEPENDENCIES := $(filter-out $(SCR_SEQ_PATCH_ONLY),$(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.s))
@@ -771,6 +772,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	for file in $(SCR_SEQ_DEPENDENCIES); do $(ARMIPS) $$file; done
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00007_D02R0101.s
+	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00181_R05R0202.s
 	$(PYTHON) scripts/build/patch_field_hm_badges.py $(SCR_SEQ_DIR) --cave-flash $(BUILD)/cave_flash.bin
 	$(PYTHON) -m scripts.build.patch_ilex_kimono scripts $(SCR_SEQ_DIR)/2_092 $(BUILD)/ilex_kimono.bin $(BUILD)/ilex_headbutt.bin
 	$(PYTHON) tools/patch_scr_seq_r32_badge.py $(SCR_SEQ_DIR)/2_232
@@ -888,6 +890,7 @@ ZONE_EVENT_PATCH_SCRIPTS := $(wildcard tools/patch_zone_event*.py) scripts/dev/v
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_apricorn_trees.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route27_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_mt_moon_rival.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_underground_path.py
 ZONE_EVENT_PATCH_SCRIPTS += $(UNION_CAVE_PLATE_PATCH)
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route34_story.py tools/patch_zone_event_r32_badge.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_ilex_kimono.py
@@ -910,6 +913,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) -m tools.patch_zone_event_route2 $(ZONE_EVENT_DIR)/2_007
 	$(PYTHON) -m scripts.build.patch_route27_story $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_mt_moon_rival $(ZONE_EVENT_DIR)/2_104
+	$(PYTHON) -m scripts.build.patch_underground_path $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_route42_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_lake_of_rage_story events $(ZONE_EVENT_DIR)/2_085
 	$(PYTHON) -m scripts.build.patch_lake_of_rage_story gate-events $(ZONE_EVENT_DIR)/2_231

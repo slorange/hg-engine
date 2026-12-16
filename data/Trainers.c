@@ -13301,7 +13301,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "Wiped out by some punk from Johto...\\n",
+                .text = "Wiped out by some punk on foot...\\n",
             },
         },
     },
@@ -15501,7 +15501,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Hmm... You’ve got many Gym Badges.\\r",
+                .text = "Hmm... You look like you’ve got\\na trick up your sleeve.\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -15509,7 +15509,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "That’s to be expected for someone who\\nhas as many Gym Badges as you do!\\n",
+                .text = "I was so busy trying to guess your\\nnext move that I forgot to plan mine!\\n",
             },
         },
     },

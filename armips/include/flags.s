@@ -368,7 +368,7 @@ FLAG_ELMS_LAB_PREVENT_PLAYER_ESCAPE                        equ 352
 FLAG_UNK_161                                               equ 353
 FLAG_TRADE_LT_SURGE_PIKACHU                                equ 354
 FLAG_GOT_RAGECANDYBAR                                      equ 355
-FLAG_UNK_164                                               equ 356
+FLAG_GOT_TM64_FROM_UNCLE_RAGE                              equ 356
 FLAG_TRADE_BROCK_BONSLY_RHYHORN                            equ 357
 FLAG_TRADE_JASMINE_STEELIX                                 equ 358
 FLAG_TRADE_STEVEN_FORRETRESS_BELDUM                        equ 359
