@@ -73,7 +73,6 @@ scr_seq_blue_gym_leader:
     settrainerflag 684
     setflag 2431
     clearflag 663
-    setflag 783
     buffer_players_name 0
     npc_msg MSG_RECEIVED_BADGE
     wait_button

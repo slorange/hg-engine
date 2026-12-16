@@ -91,6 +91,8 @@ Before [Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level
 
 If you don’t qualify, the guard explains the requirement and moves you back one step. Once you qualify, you can walk through without interruption or talk to the guard for confirmation.
 
+**Cerulean Cave** opens to Pokémon League Champions under the same rule as Mt. Silver. Defeating Blue alone does not grant access.
+
 **Route 2** connects Viridian City to Vermilion City through Diglett’s Cave before the second badge. The northern shortcut to Pewter City still requires Cut. Until then, Trainers travel through Viridian Forest.
 
 **Route 27** can be explored from either direction. Surf lets Trainers reach the western shore from New Bark Town. Waterfall is required to cross Tohjo Falls. The guide explains the regional border when approached and lets passing Trainers continue uninterrupted.

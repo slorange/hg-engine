@@ -104,6 +104,8 @@
     setflag FLAG_HIDE_ROUTE_25_MISTY
     setflag FLAG_HIDE_CERULEAN_GYM_MACHINE_PART
     setflag FLAG_HIDE_ROUTE_25_MISTYS_BOYFRIEND
+    setvar VAR_SCENE_ROUTE_24_ROCKET, 4
+    setvar VAR_UNK_4088, 2 // Gym statues after Misty returns
     setvar VAR_SCENE_ROUTE_25, 3
 
 // Viridian — Blue in gym without 7 Kanto badges; outdoor “unlocked” old man (Story-3)

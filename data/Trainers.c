@@ -12772,7 +12772,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Sorry about being away.\\nLet’s get on with it!\\r",
+                .text = "Last one in the pool is a Slowpoke!\\nLet’s get on with it!\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -27975,7 +27975,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "It seems an intruder has appeared in\\nthis Gym...\\fI don’t like that idea...\\n",
+                .text = "I’ll have to practice losing gracefully,\\ntoo...\\n",
             },
         },
     },

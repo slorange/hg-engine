@@ -1,7 +1,7 @@
 Misty: Aww! Why did you have to\nshow up and bug us now?\rDo you know what they call people\nlike you?\rPests! You heard me right, pest!\r...\r...Oh? Those Badges you have...\nAre they Johto Gym Badges?\rIf you have eight, you must be good.\rOK, then. Come to Cerulean Gym.\nI’ll be happy to take you on.\rI’m Misty, the Gym Leader\nin Cerulean.\r
 Misty: I love the sunset here!\nIt gives me courage to go on, you know?\rRight!\rWhy don’t we exchange numbers? {YESNO 0}
 {STRVAR_1 3, 0, 0} registered Misty\nin the Pokégear!
-Misty: Give me a call on Wednesday\nmorning if you want another\fbattle with me!
+Misty: I love the sunset here!\rWhen I get back to the Gym, let’s\nhave another battle!
 Misty: That’s a shame!
 Misty: So you do want to know\nmy number? {YESNO 0}
 Misty: Ah! You have a cool\nWater-type Pokémon!\fCan I take a picture with it? {YESNO 0}

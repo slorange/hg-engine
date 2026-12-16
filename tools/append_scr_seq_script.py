@@ -27,6 +27,30 @@ def script_offset(data: bytes, index: int) -> int:
     return word_pos + 4 + rel
 
 
+def append_preserving_layout(data: bytes, patch: bytes, slot_index: int) -> bytes:
+    table_end, count = find_scrdef_end(data)
+    if count == slot_index + 1:
+        start = script_offset(data, slot_index)
+        if start <= max(script_offset(data, i) for i in range(slot_index)):
+            raise ValueError("Expected the appended script at the end of the bank")
+        return data[:start] + patch
+    if count != slot_index:
+        raise ValueError(f"Expected {slot_index} scripts, got {count}")
+
+    # Entries can point backwards into the bank. Move the whole body four
+    # bytes as a unit to preserve jumps, movement data and shared routines.
+    out = bytearray()
+    for slot in range(count):
+        out.extend(struct.pack("<i", script_offset(data, slot) - 4 * slot))
+    out.extend(struct.pack("<i", len(data) - table_end))
+    out.extend(data[table_end:])
+    out.extend(patch)
+    for slot in range(count):
+        if script_offset(out, slot) != script_offset(data, slot) + 4:
+            raise ValueError(f"Original script {slot + 1} moved unexpectedly")
+    return bytes(out)
+
+
 def extract_scripts(data: bytes) -> list[bytes]:
     _, count = find_scrdef_end(data)
     scripts: list[bytes] = []
