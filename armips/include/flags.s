@@ -1382,7 +1382,7 @@ FLAG_UNK_543                                              equ 1347
 FLAG_UNK_544                                              equ 1348
 FLAG_UNK_545                                              equ 1349
 FLAG_UNK_546                                              equ 1350
-FLAG_UNK_547                                              equ 1351
+FLAG_GOT_FUJI_SPOOKY_PLATE                                equ 1351
 FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE                         equ 1352
 FLAG_DEFEATED_ZAPDOS                                      equ 1353
 FLAG_GOT_ZAP_PLATE                                        equ 1354

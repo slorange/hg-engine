@@ -16,6 +16,9 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Lavender — House of Memories** - Talk to Mr. Fuji with the first conscious Pokémon at 219 and 220 friendship. Try a fainted lead and a full Bag. Make room and confirm he gives the Spooky Plate once, returns to his original greeting and the Society registers the Plate.
+- **Lavender — Radio Station** - Visit before the Power Plant. Check that one Director is present, the guard explains the staff-only floors and the Music Director mentions the EXPN Card. Get the free upgrade, tune in to Kanto broadcasts and revisit both directors. Confirm no repeated gift or Rocket and power outage references.
+- **Lavender — town and Mart** - Check the outdoor flute story and the Mart’s Pokémon Center crafting hint. Verify the Name Rater still works and the Volunteer Pokémon House still directs visitors to Mr. Fuji.
 - **Route 10 — Zapdos** - With nine badges including Blue’s, check that Zapdos is absent and the Manager describes occasional trouble. With ten badges and Blue unbeaten, check that the Manager says Zapdos is outside. On a separate run, encounter it at level 50 without speaking to the Manager first.
 - **Power Plant — Zap Plate** - Flee or lose, then return and confirm Zapdos is available and the Manager gives no reward. Test capture and knockout separately. Try claiming the Plate with a full Bag, make room and collect it exactly once. After entering the Hall of Fame, check that only a knocked-out Zapdos returns and the Manager gives no duplicate.
 - **Power Plant — staff and Surge** - Check the magnetic evolution hints and trade Dugtrio for Magneton. After catching Zapdos, visit Route 10 and Vermilion Gym between 9 AM and noon. Surge should stay in the Gym, offer no phone registration and remain available for direct rematches. Verify the Gym puzzle before the first win.
@@ -74,7 +77,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - Johto has 17 locations, to Kanto's 6 (and one in between)
 
 ### Arceus Plate Locations
-- Finalize and place Mind, Spooky, Zap, Stone, Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- Finalize and place Mind, Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ## Additional Cleanup
 - All references to starting in Newbarktown

@@ -283,11 +283,11 @@ The full plan distributes **17 Plates** across Johto and Kanto, including the Pi
 - **Earth** — beside the broken radio in the hidden room behind Tohjo Falls. The Plate can be collected independently of Celebi’s time-travel event.
 - **Stone** — behind breakable rocks in the southwest corner of Rock Tunnel B1F.
 - **Zap** — the Power Plant Manager gives it once after the Trainer catches or defeats Zapdos. Before ten badges he describes intermittent trouble with the generator. At ten badges he tells the Trainer the Pokémon is outside. Trainers can battle Zapdos before speaking to him.
+- **Spooky** — Mr. Fuji in Lavender Town’s House of Memories gives the Plate once when the first conscious Pokémon in the party has at least 220 friendship.
 
 ### Proposed Plate locations
 
 - **Mind** — Whirl Islands or Copycat quest
-- **Spooky** — Lavender Town
 - **Flame** — Burned Tower or Seafoam
 - **Toxic** — Route 13/14
 - **Sky** — Outside Mt. Silver
