@@ -5,6 +5,7 @@
 #include "constants/item.h"
 #include "map_events_internal.h"
 
+#define FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE 1352
 #define FLAG_HIDE_TOHJO_FALLS_EARTH_PLATE 1355
 #define FLAG_HIDE_UNION_CAVE_INSECT_PLATE 1359
 #define FLAG_HIDE_ITEMBALL_D39R0101_ICICLE_PLATE 1111
@@ -58,7 +59,10 @@ void FieldPickup_FieldRun(SCRIPTCONTEXT *ctx, u16 action, const PickupPool *pool
             if (target != NULL && *target != NULL)
                 flag = (*target)->evFlagId;
         }
-        if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_TOHJO_FALLS_EARTH_PLATE) {
+        if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE) {
+            *item = ITEM_STONE_PLATE;
+            *quantity = 1;
+        } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_TOHJO_FALLS_EARTH_PLATE) {
             *item = ITEM_EARTH_PLATE;
             *quantity = 1;
         } else if (action == FIELD_PICKUP_CHECK_GROUND && flag == FLAG_HIDE_UNION_CAVE_INSECT_PLATE) {

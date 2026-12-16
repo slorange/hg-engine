@@ -24,6 +24,7 @@ Python helpers for hg-engine. See `.cursor/rules/agents.mdc` § **Scripts layout
 | `update_machine_moves.py` | `Makefile` |
 | `check_rod_guru_text.py` | `narcs.mk` |
 | `verify_rod_guru_layouts.py` | `narcs.mk` checks all ten Fishing Guru maps after story patches |
+| `patch_power_plant.py` | `narcs.mk` installs Route 10 and Power Plant scripts, keeps Surge in his Gym and places the Stone Plate in Rock Tunnel |
 | `verify_r44_rod_guru_patch.py` | `narcs.mk` |
 | `verify_olivine_rod_guru_scr_seq.py` | `narcs.mk` |
 | `rod_guru_patch_checks.py` | imported by rod guru patcher + verify script |

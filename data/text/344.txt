@@ -1,0 +1,16 @@
+Manager: Every so often, a powerful\nPokémon flies over the plant.\rWhen it flaps its wings, the needles\non all my gauges go wild!
+Manager: That powerful Pokémon is\nback! It’s right outside!\rLook at those needles! My poor\ngenerator can’t take much more!
+Manager: You took care of ZAPDOS?\nMy gauges are steady again!\rWe found this plate when we got the\nold plant running. It still crackles\fwhen you touch it.\rHere, take it! You’ve earned it!\r
+Manager: My beloved generator!\rKeep pumping the electricity out to\nprovide a pleasant life for Kanto!
+See the rubber soles on my shoes?\nRead the staff mottos and you’ll\fknow why I wear them!
+Feel your hair standing on end?\nThat’s some magnetic field out there!\rLevel up MAGNETON or NOSEPASS on\nRoute 10 outside the plant and\fwatch what happens!
+I took my EEVEE out to train on\nRoute 10, right outside the plant.\rIt grew a level and evolved into\nJOLTEON! I didn’t even need a\fThunder Stone!
+This place used to be abandoned.\nWhen we moved in, we had to shoo\fVOLTORB out of the toolboxes!
+Every time the Magnet Train leaves\nthe station, I can tell just by\fwatching this meter.
+I collect Pokémon.\nDo you have a DUGTRIO?\rWant to trade it for my MAGNETON? {YESNO 0}
+Yay! I got myself a DUGTRIO!\nThanks!
+Huh? That’s not DUGTRIO.\nWhat a letdown...
+You don’t want to trade? Aww...
+Hi, how’s my old MAGNETON doing?
+Staff Mottos:\r1. Electricity is not infinite.\n2. Conserve wherever possible.\f3. Watch out for each other.\f4. Idle hands are not allowed.\f5. Wear shoes with rubber soles.\f6. The Manager is awesome.
+Use electricity wisely\nfor a bright and pleasant life.\f           Kanto Power Plant

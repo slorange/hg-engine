@@ -245,7 +245,9 @@ Cresselia and Darkrai are tied to a moon event. Its timing and encounter details
 
 ## Encounter requirements
 
-The location plan leaves badge gates and encounter levels open. Vanilla uses Kanto access for Articuno and 16 badges for Zapdos, Moltres, and Mewtwo. In Johto, the Burned Tower event releases Raikou and Entei, Eusine's chase leads to Suicune, and the Silver Wing and Rainbow Wing unlock Lugia and Ho-Oh respectively.
+Legendary Pokémon with a base stat total below 600 can be available before the player becomes Champion. Level 50 Zapdos appears outside the Power Plant with ten badges from either region, when the player's level cap reaches 50. Defeating Blue is unnecessary. The [Zap Plate](DESIGN-WORLD.md#plate-research) rewards either a capture or a knockout.
+
+Other encounter levels and requirements remain open. In Johto, the Burned Tower event releases Raikou and Entei, Eusine's chase leads to Suicune, and the Silver Wing and Rainbow Wing unlock Lugia and Ho-Oh respectively.
 
 ---
 

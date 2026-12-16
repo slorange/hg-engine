@@ -16,6 +16,10 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Route 10 — Zapdos** - With nine badges including Blue’s, check that Zapdos is absent and the Manager describes occasional trouble. With ten badges and Blue unbeaten, check that the Manager says Zapdos is outside. On a separate run, encounter it at level 50 without speaking to the Manager first.
+- **Power Plant — Zap Plate** - Flee or lose, then return and confirm Zapdos is available and the Manager gives no reward. Test capture and knockout separately. Try claiming the Plate with a full Bag, make room and collect it exactly once. After entering the Hall of Fame, check that only a knocked-out Zapdos returns and the Manager gives no duplicate.
+- **Power Plant — staff and Surge** - Check the magnetic evolution hints and trade Dugtrio for Magneton. After catching Zapdos, visit Route 10 and Vermilion Gym between 9 AM and noon. Surge should stay in the Gym, offer no phone registration and remain available for direct rematches. Verify the Gym puzzle before the first win.
+- **Rock Tunnel — Stone Plate** - On B1F, check that the southwest item ball cannot be reached before smashing a rock. Try each approach on separate saves. Verify the ball always gives the Stone Plate, stays gone after reentry and leaves the other pickups independent.
 - **Fishing Gurus — rod progression** - Visit the gurus on Routes 12, 32, 34 and 44, in Olivine, Viridian, Vermilion and Fuchsia, and at the Route 24/25 boundary from both sides. Earn the Old, Good and Super Rods at different sites. Check that progress carries over and repeat visits never duplicate a rod. Test the Route 44 ferry separately.
 - **Fishing Gurus — Johto interactions** - Read the Route 34 signs, collect Kate’s Pixie Plate and check that the Day Care introduction stays skipped. In Olivine, talk to the sailors and walk past the Gym without triggering the rival or phone scenes. Try Cameron at both locations when present.
 - **Fishing Gurus — Kanto interactions** - Read signs and try Cameron when present on Route 12 and in Fuchsia and Vermilion. Check Fuchsia’s shard trades. With the Suicune chase active, trigger the Vermilion encounter and verify that Eusine’s scene finishes and the chase advances.
@@ -61,6 +65,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - Copycat / S.S. Ticket story (partial) - Displaced-interior scripts still vanilla ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home))
 - Steven (Gen 3 Champion) scenes - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
+- Any dialog references to Team rocket/Power Plant quest or coming from Johto
 
 ### Rival Fights
 - **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
@@ -71,6 +76,9 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 ### Arceus Plate Locations
 - Finalize and place Mind, Spooky, Zap, Stone, Flame, Toxic, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
+## Additional Cleanup
+- All references to starting in Newbarktown
+- All methods to acquire gym leader phone numbers. Look into these one at a time, we like gym leaders being out in the world, but we don't need the phone numbers for rematch. We also don't like having them missing from their gyms, so even if they're out there we want them available in the gym.
 
 ---
 

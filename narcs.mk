@@ -725,6 +725,7 @@ SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_unown.s $(SCR_S
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_center_research_advice.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_alph_roamer_notice.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_cave_flash.s
+SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_power_plant.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_00007_D02R0101.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
 SCR_SEQ_PATCH_ONLY += $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_ev_camp.s
@@ -746,6 +747,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_route42_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lake_of_rage_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_blackthorn_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
+$(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_pallet_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_cherrygrove_rival.py
 $(SCR_SEQ_NARC): $(wildcard tools/patch_scr_seq_*_rod_guru.py) tools/patch_scr_seq_olivine_gym_story.py scripts/build/verify_rod_guru_layouts.py
@@ -843,6 +845,8 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(PYTHON) tools/patch_scr_seq_gym_misty.py $(SCR_SEQ_DIR)/2_760
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_760
 	$(PYTHON) tools/patch_scr_seq_gym_surge.py $(SCR_SEQ_DIR)/2_778
+	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_power_plant.s
+	$(PYTHON) -m scripts.build.patch_power_plant scripts $(SCR_SEQ_DIR)
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_778
 	$(PYTHON) tools/patch_scr_seq_gym_janine.py $(SCR_SEQ_DIR)/2_809
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_809
@@ -891,6 +895,7 @@ ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_olivine_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_lake_of_rage_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_blackthorn_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_cerulean_story.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_power_plant.py
 ZONE_EVENT_PATCH_SCRIPTS += tools/patch_zone_event_t23_azalea.py
 ZONE_EVENT_DEPENDENCIES := tools/zone_event_enc.py tools/extract_zone_event_vanilla.py include/config.h $(ZONE_EVENT_JSONS) $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/events/*) $(ZONE_EVENT_PATCH_SCRIPTS)
 
@@ -905,6 +910,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) -m scripts.build.patch_lake_of_rage_story gate-events $(ZONE_EVENT_DIR)/2_231
 	$(PYTHON) -m scripts.build.patch_blackthorn_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_cerulean_story guard $(ZONE_EVENT_DIR)/2_049
+	$(PYTHON) -m scripts.build.patch_power_plant events $(ZONE_EVENT_DIR)
 	$(PYTHON) tools/patch_zone_event_r04_boost.py $(ZONE_EVENT_DIR)/2_009
 	$(PYTHON) tools/patch_zone_event_r32_badge.py $(ZONE_EVENT_DIR)/2_033
 	$(PYTHON) -m scripts.build.patch_union_cave_plate events $(ZONE_EVENT_DIR)/2_149

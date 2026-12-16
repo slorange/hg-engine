@@ -1383,9 +1383,9 @@ FLAG_UNK_544                                              equ 1348
 FLAG_UNK_545                                              equ 1349
 FLAG_UNK_546                                              equ 1350
 FLAG_UNK_547                                              equ 1351
-FLAG_UNK_548                                              equ 1352
-FLAG_UNK_549                                              equ 1353
-FLAG_UNK_54A                                              equ 1354
+FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE                         equ 1352
+FLAG_DEFEATED_ZAPDOS                                      equ 1353
+FLAG_GOT_ZAP_PLATE                                        equ 1354
 FLAG_HIDE_TOHJO_FALLS_EARTH_PLATE                         equ 1355
 FLAG_ROUTE_2_RESEARCH_BOTTLE_CAP                          equ 1356
 FLAG_GOT_DRACO_PLATE_FROM_MASTER                           equ 1357
