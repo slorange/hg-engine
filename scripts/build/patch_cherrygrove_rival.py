@@ -31,21 +31,41 @@ def patch(path: Path):
     win = words(20, 2070) + struct.pack("<HB", 45, 14) + words(50, 53)
     depart = words(95, 101, 4, 30, 412, 20, 2071, 41, 0x415F, 1, 97, 2)
     loss = words(101, 4, 30, 412, 219, 97, 2)
-    # Retrace the seven steps east, away from the player.
-    win += words(94, 4) + struct.pack("<i", len(depart) + len(loss)) + depart
+    # Movement commands are read directly as halfwords, unlike script bytes.
+    # Keep both new lists on word boundaries like the original approach.
+    exit_offset = len(win)
+    win += words(94, 4) + bytes(4) + depart
     result = words(220, 0x800C, 17, 0x800C, 0, 28) + struct.pack("<Bi", 1, len(win))
-    body = result + win + loss + words(15, 7, 254, 0)
+    exit_move = tail + len(result) + exit_offset
+    body = result + win + loss
     # Mom hides this actor on both new and existing saves. Spawn him only
     # during the encounter before the original SetOWPosition command.
     position = data.index(words(339, 4, 583, 0, 0x4001, 2), start, tail)
     spawn = tail + len(body)
+    # The crossing is x=575 on all four rows. After the player turns east,
+    # ApplyMovement prepares the follower for scripted movement. Wait until
+    # both steps finish before showing Silver on the same row.
+    reposition = words(94, 253) + bytes(4) + words(95)
+    check_row = words(18, 0x8003, 0x4001, 28) + struct.pack("<Bi", 5, len(reposition))
+    check_tile = words(106, 253, 0x8002, 0x8003, 17, 0x8002, 576, 28)
+    check_tile += struct.pack("<Bi", 5, len(check_row) + len(reposition)) + check_row + reposition
+    body += words(729, 0x800C, 17, 0x800C, 1, 28) + struct.pack("<Bi", 5, len(check_tile))
+    body += check_tile
+    follower_move = tail + len(body) - len(reposition)
     body += words(31, 412, 100, 4) + data[position:position + 12]
     body += struct.pack("<Hi", 22, position + 12 - (tail + len(body) + 6))
     struct.pack_into("<Hi", data, position, 22, spawn - position - 6)
-    # Face east even when entering town from Route 29.
+    # Face east even when entering town from Route 29, then let Silver
+    # retrace the seven steps east after battle.
+    body += bytes(-(tail + len(body)) % 4)
     reaction = data.index(words(94, 255), start, position)
     struct.pack_into("<i", data, reaction + 4, tail + len(body) - reaction - 8)
     body += words(3, 1, 75, 1, 254, 0)
+    body = bytearray(body)
+    struct.pack_into("<i", body, exit_move - tail + 4, tail + len(body) - exit_move - 8)
+    body += words(15, 7, 254, 0)
+    struct.pack_into("<i", body, follower_move - tail + 4, tail + len(body) - follower_move - 8)
+    body += words(14, 2, 3, 1, 254, 0)
     if tail + len(body) > limit:
         raise ValueError("Cherrygrove ending overlaps the approach")
     data[tail:limit] = body.ljust(limit - tail, b"\0")

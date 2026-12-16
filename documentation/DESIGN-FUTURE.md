@@ -221,7 +221,7 @@ Legendary and Mythical Pokémon are found through fixed encounters, roaming, and
 
 ## Johto and Kanto landmarks
 
-Articuno stays in the Seafoam Islands and Zapdos stays outside the Power Plant. Moltres moves from Mt. Silver to Cinnabar Island, which also hosts Regirock and Heatran. Regice joins Articuno in the Seafoam Islands, and Registeel joins Zapdos outside the Power Plant. Cerulean Cave is home to both Mewtwo and Regigigas.
+Articuno stays in the Seafoam Islands and Zapdos stays outside the Power Plant (It now becomes available after 10 badges). Moltres moves from Mt. Silver to Cinnabar Island, which also hosts Regirock and Heatran. Regice joins Articuno in the Seafoam Islands, and Registeel joins Zapdos outside the Power Plant. Cerulean Cave is home to both Mewtwo and Regigigas.
 
 At shared locations with a vanilla encounter, that Pokémon appears first. The added Pokémon appear after a later unlock. One option is to require the player to catch the original Pokémon and clear the Elite Four. The final condition is undecided.
 
@@ -241,13 +241,7 @@ The Society offers location hints for Mew, Jirachi, Deoxys, and Shaymin. Mew's l
 
 The Society awards the GS Ball for Celebi's encounter at the Ilex Forest shrine and gives Manaphy as an Egg. Phione is obtained through breeding. Completing plate research earns the Azure Flute, which starts the path to Arceus at the Ruins of Alph and leads to an encounter at the Sinjoh Ruins.
 
-Cresselia and Darkrai are tied to a moon event. Its timing and encounter details are open.
-
-## Encounter requirements
-
-Legendary Pokémon with a base stat total below 600 can be available before the player becomes Champion. Level 50 Zapdos appears outside the Power Plant with ten badges from either region, when the player's level cap reaches 50. Defeating Blue is unnecessary. The [Zap Plate](DESIGN-WORLD.md#plate-research) rewards either a capture or a knockout.
-
-Other encounter levels and requirements remain open. In Johto, the Burned Tower event releases Raikou and Entei, Eusine's chase leads to Suicune, and the Silver Wing and Rainbow Wing unlock Lugia and Ho-Oh respectively.
+Cresselia and Darkrai are tied to a moon event. Its timing and encounter details are open. Alternatively, we replace the Masterballs for Tier 5 reward with these two, Darkrai in Lavender and Cresselia at Mt Moon.
 
 ---
 

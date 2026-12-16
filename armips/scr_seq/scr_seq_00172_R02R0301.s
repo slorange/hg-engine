@@ -29,6 +29,7 @@ aide:
 
 reward:
     npc_msg 1
+    wait_ab_press
     goto_if_no_item_space_2 ITEM_BOTTLE_CAP, 1, full
     giveitem_no_check ITEM_BOTTLE_CAP, 1
     setflag FLAG_ROUTE_2_RESEARCH_BOTTLE_CAP

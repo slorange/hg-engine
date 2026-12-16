@@ -1,6 +1,6 @@
 Speak to my wife if you’d like us\nto look after a Pokémon for you.
 There’s an Egg waiting for you.\nWould you like to take it? {YESNO 0}
-Your {STRVAR_1 0, 0, 0} seems to be enjoying\nitself. Perhaps it would like a\nlittle company?
+Your {STRVAR_1 0, 0, 0} seems to be\nenjoying itself.\rPerhaps it would like a\nlittle company?
 All right. I’ll take care of this Egg.
 You have no room for it right now...\nCome back when you’ve made room.
 {STRVAR_1 3, 0, 0} received the Egg from\nthe Day-Care Man.

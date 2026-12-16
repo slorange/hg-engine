@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 from tools.append_scr_seq_script import script_offset
-from tools.patch_zone_event_t23_azalea import object_fields, pack_object, parse_zone_event, rebuild
+from tools.patch_zone_event_t23_azalea import object_fields, parse_zone_event, rebuild
 
 
 def install(data: bytearray, slot: int, prefix: str, body: bytes) -> None:
@@ -44,12 +44,14 @@ def scripts(directory: Path) -> None:
 def events(directory: Path) -> None:
     cave = directory / "2_407"
     bgs, objects, warps, coords = parse_zone_event(cave.read_bytes())
-    # The north and east rocks guard this corner. South and west are walls.
-    for index, xy in [(13, [5, 37]), (14, [5, 36]), (15, [6, 37])]:
-        rock = object_fields(objects[index])
-        if rock[1] != 85 or rock[5] != 10001 or rock[12:] != xy:
-            raise ValueError("Unexpected Rock Tunnel B1F rock layout")
-    objects[13] = pack_object([13, 87, 0, 0, 1352, 7199, 0, 0, 0, 0, 0, 0, 5, 37], 0)
+    # Western pickup beyond the Rock Climb walls. Keep the Plate's save
+    # flag independent of whether the old randomized pickup was collected.
+    ball = bytearray(objects[18])
+    fields = object_fields(ball)
+    if fields[:2] != [18, 87] or fields[4:6] != [1296, 7199] or fields[12:] != [15, 31]:
+        raise ValueError("Unexpected Rock Tunnel B1F western ledge pickup")
+    struct.pack_into("<H", ball, 8, 1352)
+    objects[18] = bytes(ball)
     cave.write_bytes(rebuild(bgs, objects, warps, coords))
 
 

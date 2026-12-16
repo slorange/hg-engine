@@ -15,6 +15,20 @@ def replace(data, offset, expected, body):
 
 
 def main(directory: Path):
+    # Groom once per day at any hour. Only offer Blue's number on a
+    # follow-up visit so declining the number never blocks grooming.
+    daisy = directory / "2_738"
+    data = bytearray(daisy.read_bytes())
+    gate = struct.pack("<3HBi", 32, 2728, 28, 0, 97 - 25)
+    gate += struct.pack("<4HBi", 17, 0x4122, 7, 28, 1, 59 - 38)
+    gate += struct.pack("<Hi", 22, 48 - 44)
+    replace(data, 14, "ea 01 22 41 11 00 22 41 07 00 1c 00 01 1c 00 00 00 "
+            "0a 02 0c 80 11 00 0c 80 0f 00 1c 00 01 26 00 00 00", gate)
+    # Already registered Blue: use the normal family dialogue.
+    replace(data, 71, "1c 00 01 d1 ff ff ff", struct.pack("<HBi", 28, 1, 48 - 78))
+    replace(data, 97, "2d 00 01", b"")
+    daisy.write_bytes(data)
+
     lab = bytearray((directory / "2_740").read_bytes())
     red = bytearray((directory / "2_107").read_bytes())
     # Red's victory subroutine used to reveal the balls. Start Mr. Pokémon's

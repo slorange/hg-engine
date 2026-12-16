@@ -72,7 +72,7 @@ Open-world intro replaces the vanilla opening: [Story-1](DESIGN-STORY.md#story-1
 
 Oak welcomes Trainers from either region, evaluates the Pokédex and offers photos. He no longer gives a Kanto starter or Rock Climb. The [14th Gym badge](DESIGN-WORLD.md#badge--field-abilities) grants Rock Climb, and becoming Champion opens the [route to Mt. Silver](DESIGN-WORLD.md#world-2-routes-and-content-gating). Neither requires Oak’s permission.
 
-The sign outside Red’s house reads “A Trainer’s Home” so it also fits a Pallet start. Daisy still offers grooming and Blue’s phone number. Blue is available in Viridian Gym from the start, and his challenge assumes no previous meeting on Cinnabar Island or victories in Johto.
+The sign outside Red’s house reads “A Trainer’s Home” so it also fits a Pallet start. Daisy grooms one Pokémon per day at any hour. After seven groomings, talk to her again on a day she has groomed a Pokémon to get Blue’s phone number. Blue is available in Viridian Gym from the start, and his challenge assumes no previous meeting on Cinnabar Island or victories in Johto.
 
 ## Route Cut on travel routes — remove
 

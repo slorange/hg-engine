@@ -6,7 +6,7 @@ Copycat: Hmm? Quit mimicking?\nBut that’s my main hobby!\r
 Copycat: Pardon?\rI shouldn’t decide what you should do?\rBut I’m really worried...\nWhat if someone finds it?\r
 Copycat: Yay! That’s my CLEFAIRY\nPoké Doll!\rSee the tear where the right arm is\nsewn on? That’s proof!\rI want you to have this!\r
 ...
-Copycat: When they tore down our\nold house to build the station,\fthey found that plate under the floor.\rFunny... I was just thinking about\nhow to thank you, and you knew\fwhat I was going to say!
+Copycat: When they tore down our\nold house to build the station,\fthey found that plate under the floor.\rFunny... With a Mind Plate, maybe\nI could copy what people think,\ftoo!\rHehe! Just kidding!
 {STRVAR_1 3, 0, 0}: Hi! Thanks for the\nMind Plate!\r{STRVAR_1 3, 0, 0}: Pardon?\r{STRVAR_1 3, 0, 0}: Is it that fun to mimic\nmy every move?\r
 {STRVAR_1 3, 0, 0}: Hi! Thanks for the\nMind Plate!\r{STRVAR_1 3, 0, 0}: Pardon?\r{STRVAR_1 3, 0, 0}: Is it that fun to mimic\nmy every move?\r
 Copycat: You bet! It’s a scream!\r
