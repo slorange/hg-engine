@@ -25,8 +25,10 @@ def verify(original: bytes, current: bytes, member: int) -> None:
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    for member in (199, 215, 216, 232, 237, 257, 741, 776, 807, 911):
+    if (directory / "2_199").read_bytes() != (directory.parent / "a012_vanilla/2_199").read_bytes():
+        raise ValueError("Route 12 outdoors should retain the original script bank")
+    for member in (215, 216, 232, 237, 257, 741, 776, 807, 911):
         name = f"2_{member}"
         verify((directory.parent / "a012_vanilla" / name).read_bytes(),
                (directory / name).read_bytes(), member)
-    print("Fishing Guru script layouts verified on all 10 maps")
+    print("Fishing Guru layouts verified on nine outdoor maps and the Route 12 exterior")

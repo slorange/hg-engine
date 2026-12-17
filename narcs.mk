@@ -805,8 +805,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(PYTHON) scripts/build/verify_viridian_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_741
 	$(PYTHON) tools/patch_scr_seq_vermilion_rod_guru.py $(SCR_SEQ_DIR)/2_776
 	$(PYTHON) scripts/build/verify_vermilion_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_776
-	$(PYTHON) tools/patch_scr_seq_r12_rod_guru.py $(SCR_SEQ_DIR)/2_199
-	$(PYTHON) scripts/build/verify_r12_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_199
+	$(PYTHON) scripts/build/verify_r12_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_200
 	$(PYTHON) tools/patch_scr_seq_fuchsia_rod_guru.py $(SCR_SEQ_DIR)/2_807
 	$(PYTHON) scripts/build/verify_fuchsia_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_807
 	$(PYTHON) scripts/build/patch_shard_traders.py $(SCR_SEQ_DIR)
@@ -895,6 +894,7 @@ ZONE_EVENT_DEPENDENCIES_DIR := data/zone_event
 ZONE_EVENT_JSONS := $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/*.json)
 ZONE_EVENT_PATCH_SCRIPTS := $(wildcard tools/patch_zone_event*.py) scripts/dev/verify_olivine_rod_guru_zone_event.py scripts/dev/verify_start_city_patch.py scripts/dev/verify_saffron_mart_clerks.py scripts/build/patch_r32_outdoor_rod_guru.py scripts/build/patch_center_relearner.py scripts/build/patch_center_apricorn.py scripts/build/patch_center_abra.py scripts/build/patch_center_researchers.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_apricorn_trees.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/dev/verify_r12_rod_guru_zone_event.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_route27_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_mt_moon_rival.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_underground_path.py
@@ -956,8 +956,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) scripts/dev/verify_viridian_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_047
 	$(PYTHON) tools/patch_zone_event_vermilion_rod_guru.py $(ZONE_EVENT_DIR)/2_051
 	$(PYTHON) scripts/dev/verify_vermilion_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_051
-	$(PYTHON) tools/patch_zone_event_r12_rod_guru.py $(ZONE_EVENT_DIR)/2_017
-	$(PYTHON) scripts/dev/verify_r12_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_017
+	$(PYTHON) scripts/dev/verify_r12_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_485
 	$(PYTHON) tools/patch_zone_event_fuchsia_rod_guru.py $(ZONE_EVENT_DIR)/2_053
 	$(PYTHON) scripts/dev/verify_fuchsia_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_053
 	$(PYTHON) tools/patch_zone_event_r24_rod_guru.py $(ZONE_EVENT_DIR)/2_025

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify rod guru script in scr_seq 199 slot 6 (scriptId 7)."""
+"""Verify the Route 12 fishing house's only NPC script."""
 import struct
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rod_guru_patch_checks import validate_rod_guru_body, ValueExit
 
-GURU_SLOT = 6
+GURU_SLOT = 0
 
 
 def slot_body(data: bytes, slot: int) -> bytes:
@@ -24,7 +24,7 @@ def slot_body(data: bytes, slot: int) -> bytes:
 
 def main(argv: list[str]) -> int:
     if len(argv) != 2:
-        print(f"usage: {argv[0]} <build/a012/2_199>", file=sys.stderr)
+        print(f"usage: {argv[0]} <build/a012/2_200>", file=sys.stderr)
         return 1
 
     path = Path(argv[1])

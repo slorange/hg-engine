@@ -11,13 +11,16 @@
 .equ ITEM_GOOD_ROD, 446
 .equ ITEM_SUPER_ROD, 447
 
-.equ MSG_GIVE_OLD, 4
-.equ MSG_GIVE_GOOD, 5
-.equ MSG_GIVE_SUPER, 6
-.equ MSG_PROGRESS, 7
-.equ MSG_ALL_DONE, 8
+.equ MSG_GIVE_OLD, 0
+.equ MSG_GIVE_GOOD, 1
+.equ MSG_GIVE_SUPER, 2
+.equ MSG_PROGRESS, 3
+.equ MSG_ALL_DONE, 4
 
-.create "build/r12_rod_guru.bin", 0
+.create "build/a012/2_200", 0
+    scrdef guru
+    scrdef_end
+guru:
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
@@ -114,4 +117,5 @@ _finish:
     closemsg
     releaseall
     end
+    .align 4
 .close

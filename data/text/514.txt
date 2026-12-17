@@ -1,10 +1,10 @@
 Fufufufu...\nI’m sorry to disappoint you...\rI’m only joking! I’m the real deal!\rJanine of Fuchsia Gym, that’s me!\r
-Janine: I see... You have defeated\nKoga, my father and a member of the\fElite Four, to come here.\rNo wonder you are strong!\rYou’ve definitely won...\nHere’s the Soul Badge. Take it.\r
+Janine: You’re incredible!\rMy father, Koga, is a member of\nthe Elite Four.\rIf I want to follow in his footsteps,\nI’ve still got a lot to learn!\rYou’ve earned the Soul Badge!\r
 {STRVAR_1 3, 0, 0} received\nthe Soul Badge from Janine!
 Janine: You’re so tough!\nI have a special gift!\rIt’s Poison Jab, a powerful Poison-type\nmove that may poison its victim.\r
 Janine: I’m going to really apply\nmyself and improve my skills.\rI want to become much better than\nboth my father and you!
 Yo, legend in the making!\nWhoops! Take a good look around you.\rThe Trainers all look like the\nGym Leader, Janine.\rWhich of them is the real Janine?
-That was a great battle,\nTrainer from Johto!
+That was a great battle!\nYou saw right through us!
 Fooled you!\nHahaha!\r
 Well? Wasn’t my disguise perfect?
 Wahahaha!\rYou betcha! I’m Janine!\r

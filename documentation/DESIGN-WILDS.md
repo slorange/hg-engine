@@ -173,7 +173,7 @@ Where a pokemon can have multiple evolutions and the requirements are met, one i
 
 **All Fishing Gurus** are able to give **any rod** provided the player meets the requirements.
 
-**Guru locations** — Route 44, Olivine City, Route 34, Route 32, Route 24, Viridian City, Vermilion City, Fuchsia City, Route 12
+**Guru locations** — Route 44, Olivine City, Route 34, Route 32, Route 24, Viridian City, Vermilion City, Fuchsia City, and the fishing house on Route 12.
 
 Rod tiers advance by **catching Water-type Pokémon**, not badges or visit order. Every shipped guru uses the same progression; the player can talk to any of them for the next rod.
 

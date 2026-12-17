@@ -13416,7 +13416,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Hey, you!\\nYou’re from Johto, huh?\\r",
+                .text = "Hey, you!\\nThink you can ride with us?\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -13424,11 +13424,11 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "Don’t get cocky, you Johto punk!\\n",
+                .text = "Don’t get cocky, punk!\\n",
             },
             {
                 .type = TRMSG_PHONE_REMATCH_INTRO,
-                .text = "Hey! I’ve been waiting for you!\\nYou Johto punk!\\r",
+                .text = "Hey! I’ve been waiting for you!\\nReady for another round?\\r",
             },
         },
     },
@@ -13824,7 +13824,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "I think electricity is the most\\nimportant thing in our daily lives.\\rIf it weren’t, people wouldn’t have\\nmade such a fuss when the Power Plant\\fwent out of commission.\\n",
+                .text = "I think electricity is the most\\nimportant thing in our daily lives.\\rHow else would I keep my freshly\\ncaught fish cold?\\n",
             },
         },
     },

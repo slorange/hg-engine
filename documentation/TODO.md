@@ -16,12 +16,15 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Routes 11 and 12** - Check the gate guard’s Route 2 directions, both outdoor signs, Cameron and Fisherman Barney’s post-battle line. Enter and leave the fishing house freely. Verify the single indoor guru gives the Old Rod first, counts down to the Good and Super Rods at 5 and 15 Water families, shares progress with other gurus and never duplicates a rod.
+- **Cycling Road and Fuchsia Gym** - Check Biker Reese’s opening, post-battle and rematch lines. Beat Janine before facing Koga on a Kanto start. Check her Soul Badge speech and the Gym guide’s congratulations.
+- **Route 19** - Visit the south gate before and after Blaine. Verify the same coast directions, open beach and working ferry both times.
+
 - **Cycling Road — Toxic Plate** - Check the hint in southwestern Fuchsia. Confirm Charles names the challenge before battle without a Yes/No prompt and finishes the ditch joke before handing over the Plate. Beat Charles first on Route 18 and verify he reports 11 left. Check the count after reloading, with one left and after beating all 11 Route 17 Bikers. Also try Charles last by talking and by walking into his sight. Check a loss, a full Bag and retry, prior wins on an older save, and no duplicate Plate after reentry. Confirm other trainers still use their usual dialogue.
 
 - **Vermilion** - Check the Mart and pier dialogue on a Kanto start. Keep the southern house’s distant-town line. Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip.
 - **S.S. Aqua** - Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
 - **Diglett’s Cave** - Check Brock before and after the Boulder Badge at different times. Decline the Bonsly trade for a photo, then trade for Thunder Fang Rhyhorn. Confirm photos still work on reentry, no second trade or phone prompt appears and Brock remains in Pewter Gym.
-- **Copycat** - Return the doll and check that the Mind Plate joke scrolls through "too!" before "Hehe! Just kidding!" appears on its own page.
 - **Silph Co.** - Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
 - **Magnet Train** - On separate saves take the first ride from Saffron and Goldenrod before meeting Copycat. Check normal ticket dialogue, no Power Plant announcement and successful travel both ways. Check the outdoor directions in Saffron on a Kanto start.
 - **Route 10 — Zapdos** - With nine badges including Blue’s, check that Zapdos is absent and the Manager describes occasional trouble. With ten badges and Blue unbeaten, check that the Manager says Zapdos is outside. On a separate run, encounter it at level 50 without speaking to the Manager first.
