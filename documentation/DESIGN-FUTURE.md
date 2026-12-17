@@ -258,6 +258,14 @@ Ideas that do not have their own `Future-*` section yet.
 - **Viridian Trainer House** — revisit the daily practice battles, Battle Point rewards and Pokéwalker opponents. Consider how the facility could support repeat battles with local Trainers or Silver.
 - Other Misc notes in [SCRATCHPAD.txt](SCRATCHPAD.txt)
 
+## HG-Engine updates since the fork
+
+Review upstream changes individually for improvements that fit Wandering Heart.
+
+- **Battle fixes** — Prioritize crashes. Review damage modifiers, Berry activation, switch-in abilities and forced switches. Bring over relevant battle tests with each fix.
+- **Potential overlay savings** — Check whether moving battle selection and ability popups into separate overlays frees space in our most crowded overlays. Measure the savings and check for loading conflicts when opening the battle PC, switching Pokémon or interrupting a move.
+- **Cynthia** — Consider using the new trainer class and sprites for a special battle. A visiting Champion could make a memorable postgame opponent at the Battle Frontier or elsewhere in Johto or Kanto.
+
 ## Apricorn recipes and new Poké Balls
 
 Expand [Apricorn crafting](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) so each Ball requires a distinct combination of Apricorns. Match the ingredients to the Ball’s colours where possible. For example:
