@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#16233b"/><stop offset=".29" stop-color="#635578"/><stop offset=".54" stop-color="#e78676"/><stop offset=".68" stop-color="#ffc575"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#d48a7c"/><stop offset="1" stop-color="#364c70"/></linearGradient>
+ <linearGradient id="orb" x2="0" y2="1"><stop stop-color="#fff4bb"/><stop offset="1" stop-color="#ffbf65"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#101a2b"/><stop offset=".36" stop-color="#101a2b" stop-opacity="0"/></linearGradient>
+ <linearGradient id="top" x2="0" y2="1"><stop stop-color="#101a2b"/><stop offset=".3" stop-color="#101a2b" stop-opacity="0"/></linearGradient>
+ <path id="pine" d="M0 0l13-26H6l11-22h-6l10-20h-4l8-16 8 16h-4l10 20h-6l11 22h-7L50 0z"/>
+ <g id="grove"><use href="#pine"/><use href="#pine" transform="translate(34 0) scale(.7)"/><use href="#pine" transform="translate(54 0) scale(1.2)"/><use href="#pine" transform="translate(95 0) scale(.76)"/></g>
+ <path id="arch" fill="#263451" d="M0 0h83v136H72V50a31 31 0 0 0-62 0v86H0z"/>
+ <g id="coach"><rect width="68" height="18" rx="3" fill="#ffd7a0"/><path stroke="#cf5e52" stroke-width="4" d="M0 14h68"/><path stroke="#384462" stroke-width="6" stroke-dasharray="8 3" d="M5 7h58"/></g>
+ <path id="bird" d="M0 0q9 0 13 6Q19-1 29-2L14 10z"/>
+ <path id="star" d="M0-6L1-1 5 0 1 1 0 6-1 1-5 0-1-1z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h1000v640H0z"/><path fill="url(#top)" d="M0 0h1000v640H0z"/>
+<g fill="#ffe4aa"><use href="#star" x="343" y="135"/><use href="#star" x="804" y="94"/><use href="#star" x="560" y="71"/><circle cx="462" cy="110" r="2"/><circle cx="696" cy="122" r="1.7"/><circle cx="913" cy="146" r="2"/><circle cx="382" cy="183" r="1.5"/></g>
+<circle cx="650" cy="281" r="144" fill="#ffbd80" opacity=".08"/><circle cx="650" cy="281" r="120" fill="url(#orb)"/>
+<path fill="#ffd29a" opacity=".48" d="M277 239h270l-50-7h-62l-28-6h-69zm410 2h290l-110-9h-95l-42 6zm-271 44h215l-77-5h-95z"/>
+<g fill="#443b59"><use href="#bird" x="461" y="178"/><use href="#bird" transform="translate(502 158) scale(.7)"/><use href="#bird" transform="translate(513 193) scale(.55)"/></g>
+<path fill="#85617a" d="M0 430l232-158 65 24 104-79 125 106 46-24 87 50 139-87 44 16 158-109v284H0z"/>
+<path fill="#f3af91" d="M336 267l65-50 75 64-68-40-5 10-13-10zm412 27 50-32 44 16-47-3z"/>
+<path fill="#4b4969" d="M0 375l203-85 88 41 90-43 152 81 76-24 50 27 101-68 38 11 93-104 109 81v166H0z"/>
+<path fill="#b98891" d="M832 277l59-66 79 59-68-36-11 16-8-8z"/>
+<path fill="#343e60" d="M0 418l260-74 110 22 103-15 163 62 92-26 98-53 45-7 129-64v189H0z"/>
+<path fill="url(#lake)" d="M0 419h1000v170H0z"/>
+<path stroke="#ffd38e" stroke-width="4" d="M582 426h120m-94 9h117m-146 9h105m-87 11h131m-100 12h62m-100 12h119m-111 16h52m-32 15h80"/>
+<g transform="translate(215 382)"><use href="#arch"/><use href="#arch" x="82"/><use href="#arch" x="164"/><use href="#arch" x="246"/><use href="#arch" x="328"/><use href="#arch" x="410"/><use href="#arch" x="492"/><use href="#arch" x="574"/><path stroke="#17273f" stroke-width="7" d="M0 1h670"/></g>
+<g transform="translate(423 360)"><use href="#coach"/><use href="#coach" x="70"/><use href="#coach" x="140"/><path fill="#ffe5b2" d="M210 0h34q11 0 27 17h-61z"/><path fill="#384462" d="M218 4h30l8 6h-38z"/><path stroke="#cf5e52" stroke-width="4" d="M210 14h54"/></g>
+<g fill="#1c304a"><path d="M0 345l315 40 110 83 153 62 151-49 136-114 135-24v297H0z"/><use href="#grove" transform="translate(268 424) scale(.8)"/><use href="#grove" transform="translate(829 400) scale(.95)"/><use href="#grove" transform="translate(723 487) scale(.75)"/></g>
+<path fill="#101a2b" d="M0 390l331 57 125 63 165 51 218-86 161-32v197H0z"/>
+<g fill="#101a2b"><use href="#grove" transform="translate(274 499) scale(1.65)"/><use href="#grove" transform="translate(446 554) scale(.82)"/><use href="#grove" transform="translate(810 504) scale(1.6)"/><use href="#grove" transform="translate(933 493) scale(2.35)"/></g>
+<path fill="url(#fade)" d="M0 0h1000v640H0z"/>
+</svg>

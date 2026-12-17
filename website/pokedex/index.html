@@ -8,18 +8,17 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="../header.css">
 </head>
 <body>
-<header><div class="wrap top">
-<a href="#" class="brand"><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 20h34M20 0v5m0 30v5" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="#101a2b" stroke="currentColor" stroke-width="3"/><path d="M20 15l4 5-4 5-4-5z" fill="currentColor"/></svg>Wandering Heart</a>
-<button id="shine" aria-pressed="false">✦ &nbsp;Shiny<span> sprites</span></button>
-</div></header>
+<header><div class="wrap top"><a class="brand" href="../index.html"><img src="../compass.svg" width="36" height="36" alt="">Wandering Heart</a>
+<nav aria-label="Main"><a href="../index.html">Home</a><a href="../features.html">Features</a><a href="#" aria-current="page">Pokédex</a></nav></div></header>
 <main class="wrap">
 <div id="home">
 <div class="hero">
 <svg viewBox="0 0 600 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 <defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe397"/><stop offset="1" stop-color="#f29661"/></linearGradient>
-<path id="tree" d="M0 0l9-16H4l7-13H7l6-15 6 15h-4l7 13h-5l9 16z"/></defs>
+<path id="tree" d="M0 0l9-18H4l7-14H7l6-12 6 12h-4l7 14h-5l9 18z"/></defs>
 <circle cx="402" cy="83" r="59" fill="url(#sun)"/>
 <path fill="#324966" d="M0 150l120-60 30 9 77-49 40 36 22-16 65 33 88-51 20 9 63-45 75 60v74"/>
 <path fill="#78909e" d="M181 79l46-29 33 30-32-16-5 8-6-6zm290-24 54-39 47 38-47-22-5 8-8-4z"/>
@@ -38,7 +37,7 @@
 <select id="ability" aria-label="Ability"></select>
 <select id="learnable" aria-label="Learnable move"></select>
 <select id="changed" aria-label="Changes"></select></div>
-<div class="bar"><strong id="count" aria-live="polite"></strong><button type="reset" class="link" id="reset">Reset</button><label>Sort by <select id="sort" aria-label="Sort by"></select></label></div>
+<div class="bar"><strong id="count" aria-live="polite"></strong><button type="reset" class="link" id="reset">Reset</button><button type="button" id="shine" aria-pressed="false">✦ Shiny</button><label>Sort by <select id="sort" aria-label="Sort by"></select></label></div>
 </form>
 <p class="legend"><b>◆</b> Highlights a change to stats, types, abilities, evolutions or the roster.</p><div id="grid"></div>
 </div>

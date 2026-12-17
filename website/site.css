@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101a2b;--line:#314159;--gold:#ffda81;--muted:#baccde;--ink:#f5f7fc}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+.wrap{width:min(1190px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.top,.brand,nav,.actions,.switch,footer{display:flex;align-items:center;gap:12px}
+.top,footer,.switch{justify-content:space-between}
+a{text-decoration:none;color:inherit}
+.brand{font-weight:750;font-size:20px;letter-spacing:-.6px}
+a:hover,nav [aria-current],em,small,.more,.guide p a{color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em}
+h1{font-size:clamp(60px,7.3vw,106px);line-height:.98;letter-spacing:-.065em;margin:18px 0 24px}
+em{font-style:normal}
+small{font:600 13px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.7px}
+p{color:var(--muted);max-width:65ch}
+.hero,.mast{background:url(journey.svg) no-repeat}
+.hero{background-size:auto 100%;background-position:calc(50% + min(25vw,390px)) center}
+.intro{padding:clamp(64px,6vw,100px) 0;width:48%}
+.intro p,.mast p{font-size:clamp(17px,1.4vw,20px);max-width:43ch}
+.actions{margin-top:30px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border:1px solid var(--gold);background:var(--gold);color:var(--bg);border-radius:10px;font-weight:700}
+.button:hover{background:#ffe9b6;color:var(--bg)}
+.secondary{background:var(--bg);border-color:#586b84;color:var(--ink)}
+.secondary:hover{background:#23344c;color:var(--gold)}
+.highlights,#picks{display:grid;grid-template-columns:repeat(3,1fr)}
+.highlights{border-block:1px solid var(--line);padding:34px 0}
+.highlights a{padding:0 9%;border-left:1px solid var(--line)}
+.highlights a:first-child{padding-left:0;border:0}
+.highlights a:last-child{padding-right:0}
+.highlights h2{margin:12px 0;font-size:clamp(20px,1.7vw,25px)}
+.highlights span{color:var(--gold);font-size:.8em}
+.team{padding:82px 0;text-align:center}
+.team h2,.guide h2{font-size:clamp(30px,3.4vw,48px);margin:12px 0 16px}
+.team p{margin:auto}
+#picks{gap:18px;margin:34px 0}
+.Grass{--accent:#85d795}.Fire{--accent:#ff995e}.Water{--accent:#75b6ff}
+.pick{border:1px solid var(--line);border-radius:18px;padding:24px 12px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 16%,#19263b),#19263b 78%)}
+.pick small{color:var(--accent)}
+.pick a{font-size:20px;font-weight:700}
+.switch{max-width:245px;margin:24px auto}
+.switch i{background:url(starters.png);width:80px;height:80px;image-rendering:pixelated;transform:scale(1.5)}
+button{font-size:26px;line-height:1;color:var(--ink);background:#101a2b88;border:1px solid #55667c;border-radius:50%;width:42px;height:42px;cursor:pointer;z-index:1}
+button:hover{color:var(--gold);border-color:currentColor}
+.more,.guide p a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer .brand{font-size:16px}
+.mast{padding:66px 0 56px;background-size:auto 100%;background-position:right bottom;border-bottom:1px solid var(--line)}
+.mast h1{font-size:clamp(46px,6vw,78px)}
+.guide{display:grid;grid-template-columns:25% 1fr;gap:6%;margin:48px 0 80px}
+aside{align-self:start;position:sticky;top:30px}
+aside a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+aside span{font:14px Consolas,monospace;color:var(--muted);margin-right:16px}
+.guide section{scroll-margin-top:30px;padding-bottom:44px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.guide section:target small{border-bottom:2px solid;padding-bottom:4px}
+.guide svg{float:right;color:var(--gold);margin:0 0 12px 14px}
+.guide h2{font-size:clamp(30px,3vw,40px)}
+.guide h3{margin:26px 0 7px;font-size:20px;letter-spacing:-.025em}
+.guide p{font-size:17px}
+@media(min-width:1600px){.hero{max-width:1640px;margin:auto;mask-image:linear-gradient(to left,transparent,#000 7%)}}
+@media(max-width:1050px){
+.hero{background-size:78% auto;background-position:140% center}
+.intro{width:53%}
+.mast{background-size:48% auto}
+.mast p{max-width:52%}
+.highlights a{padding:0 6%}
+}
+@media(max-width:760px){
+.hero,.mast{background-size:112% auto;background-position:center bottom;padding-bottom:57vw}
+.intro,.mast{padding-top:38px;text-align:center;width:100%}
+.intro{padding-bottom:0}
+.intro p,.mast p{margin:auto;max-width:42ch}
+.actions{justify-content:center;gap:8px;margin-top:22px}
+.button{font-size:14px;padding:12px}
+.highlights,#picks,.guide{grid-template-columns:1fr}
+.highlights{padding:0}
+.highlights a,.highlights a:first-child{border:0;padding:24px 0}
+.highlights a+a{border-top:1px solid var(--line)}
+.team{padding:48px 0}
+.pick{padding:15px}
+.switch{margin:16px auto}
+.guide{gap:32px;margin:30px auto 48px}
+aside{position:static;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;font-size:14px}
+aside small{grid-column:1/-1}
+aside span{margin-right:6px;font-size:12px}
+footer{flex-direction:column;text-align:center}
+.guide svg{width:34px;height:34px}
+}
+@media(max-width:370px){.button{padding:10px 8px;font-size:13px}h1{font-size:50px}aside span{display:none}}

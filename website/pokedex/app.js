@@ -69,7 +69,8 @@ $('more').onclick=()=>{
   $('advanced').hidden=!$('advanced').hidden;
   $('more').setAttribute('aria-expanded',!$('advanced').hidden);
 };
-$('shine').onclick=()=>$('shine').setAttribute('aria-pressed',document.body.classList.toggle('shiny'));
+const shine=$('shine');
+shine.onclick=()=>shine.setAttribute('aria-pressed',document.body.classList.toggle('shiny'));
 
 const panel=(name,body,wide='')=>`<section class="${wide}"><h2>${name}</h2>${body}</section>`;
 const facts=rows=>`<dl>${rows.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
@@ -205,7 +206,7 @@ function details(p){
   };
   $('detail').innerHTML=`<nav><a href="#">← Pokédex</a><div>${nav(-1,'‹')} ${nav(1,'›')}</div></nav>
   <div class="panels">
-  <section class="wide profile ${p.types[0]}"><button id="flip" aria-label="Toggle front and back sprite">${sprite(p)}<small>↻ Turn around</small></button>
+  <section class="wide profile ${p.types[0]}"><div class="portrait">${sprite(p)}<div id="spriteTools"><button id="flip">↻ Turn around</button></div></div>
   <div><small>${num(p)} &nbsp; / &nbsp; GEN ${p.gen}</small><h1>${p.name}</h1>${badges(p)}<h3>${p.category} · ${p.height} m · ${p.weight} kg</h3><p>${p.entry}</p></div></section>
   ${panel('Base stats',stats.map((s,i)=>`<div class="stat"><span>${s}</span><strong>${p.stats[i]}</strong><div><i style="width:${p.stats[i]/2.55}%"></i></div></div>`).join('')+`<h3>Total &nbsp; ${p.total}</h3>`)}
   ${panel('Abilities',p.abilities.map(([name,desc,h])=>`<h3>${name} ${h?'<small>Hidden</small>':''}</h3><p>${desc}</p>`).join(''))}
@@ -217,7 +218,8 @@ function details(p){
   ${panel('Wild held items',held(p))}
   ${panel('Learnset','<div id="learn"></div>','wide')}
   </div>`;
-  $('flip').onclick=()=>$('flip').firstElementChild.classList.toggle('back');
+  $('spriteTools').append(shine);
+  $('flip').onclick=()=>document.querySelector('.portrait .sprite').classList.toggle('back');
   learnsets(p);
 }
 let scrollPosition=0;
@@ -229,6 +231,7 @@ function route(){
   $('detail').hidden=!p;
   document.title=(p?p.name+' · ':'')+'Pokédex · Wandering Heart';
   if(p)details(p);
+  else document.querySelector('.bar label').before(shine);
   window.scrollTo(0,p?0:scrollPosition);
 }
 window.onhashchange=route;

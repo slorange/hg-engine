@@ -1,0 +1,6 @@
+header .top{display:flex;align-items:center;justify-content:space-between;width:min(1190px,90%);min-height:76px;line-height:1.6}
+header .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:750;letter-spacing:-.6px}
+header nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:600;color:#baccde}
+header a:hover,header [aria-current]{color:var(--gold)}
+@media(max-width:760px){header .top{flex-direction:column;gap:10px;padding:14px 0}}
+html{scrollbar-gutter:stable}

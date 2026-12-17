@@ -268,6 +268,12 @@ for row in families.values():
         terrain=[x for x in ['Field','Mountain','Forest','Cave','Ruins','Tower','Headbutt','Rock Smash','Bug Catching Contest'] if row[x]])
 for i,sheet in enumerate(sheets):
     sheet.save(out/('sprites'+str(i)+'.png'))
+# Keep the homepage independent of the complete Pokédex download.
+starters = Image.new('RGBA',(12*80,80))
+for slot,n in enumerate([1,152,252,387,4,155,255,390,7,158,258,393]):
+    x,y = (n-1)%24*80,(n-1)//24*80
+    starters.paste(sheets[0].crop((x,y,x+80,y+80)),(slot*80,0))
+starters.save(out.parent/'starters.png')
 data = dict(dex=dex,moves=moves,chart=matchups,habitats=habitats,wild=wild,babies=read('data/encounter_babies.txt').splitlines())
 (out/'data.js').write_text('const DATA = '+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n',encoding='utf8')
 print(len(dex),'species,',len(moves),'moves,',len(habitats),'families')
