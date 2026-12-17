@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a2b">
+<title>Pokédex · Wandering Heart</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a href="#" class="brand"><svg viewBox="0 0 40 40" width="36" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M3 20h34M20 0v5m0 30v5" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="8" fill="#101a2b" stroke="currentColor" stroke-width="3"/><path d="M20 15l4 5-4 5-4-5z" fill="currentColor"/></svg>Wandering Heart</a>
+<button id="shine" aria-pressed="false">✦ &nbsp;Shiny<span> sprites</span></button>
+</div></header>
+<main class="wrap">
+<div id="home">
+<div class="hero">
+<svg viewBox="0 0 600 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe397"/><stop offset="1" stop-color="#f29661"/></linearGradient>
+<path id="tree" d="M0 0l9-16H4l7-13H7l6-15 6 15h-4l7 13h-5l9 16z"/></defs>
+<circle cx="402" cy="83" r="59" fill="url(#sun)"/>
+<path fill="#324966" d="M0 150l120-60 30 9 77-49 40 36 22-16 65 33 88-51 20 9 63-45 75 60v74"/>
+<path fill="#78909e" d="M181 79l46-29 33 30-32-16-5 8-6-6zm290-24 54-39 47 38-47-22-5 8-8-4z"/>
+<path fill="#1d314b" d="M0 150l150-31 62-23 124 28 72-21 70-24 40 5 82-36v102"/>
+<g fill="#101a2b"><path d="M0 150l158-9 92-20 144 16 129-28 77-33v74"/><use href="#tree" x="203" y="136"/><use href="#tree" x="226" y="128"/><use href="#tree" x="247" y="134"/><use href="#tree" x="471" y="126"/><use href="#tree" x="498" y="117"/><use href="#tree" x="523" y="114"/><use href="#tree" transform="translate(545 109) scale(1.5)"/><use href="#tree" transform="translate(574 102) scale(2)"/></g>
+<path stroke="#dfbe76" stroke-width="2" fill="none" d="M297 34l8 4 7-6m-42 14 6 3 5-5m33 10 6 3 5-5"/></svg>
+<div><small>FIELD GUIDE &nbsp; / &nbsp; NATIONAL</small><h1>Pokédex</h1></div></div>
+<form id="filters">
+<div class="controls"><label class="search"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" placeholder="Search by name or number" aria-label="Search by name or number"></label>
+<select id="type" aria-label="Primary or secondary type"></select>
+<select id="gen" aria-label="Generation"></select>
+<button type="button" id="more" aria-expanded="false">☷ &nbsp; More filters</button></div>
+<div id="advanced" hidden>
+<select id="second" aria-label="Additional type"></select>
+<select id="stage" aria-label="Evolution stage"></select>
+<select id="ability" aria-label="Ability"></select>
+<select id="learnable" aria-label="Learnable move"></select>
+<select id="changed" aria-label="Changes"></select></div>
+<div class="bar"><strong id="count" aria-live="polite"></strong><button type="reset" class="link" id="reset">Reset</button><label>Sort by <select id="sort" aria-label="Sort by"></select></label></div>
+</form>
+<p class="legend"><b>◆</b> Highlights a change to stats, types, abilities, evolutions or the roster.</p><div id="grid"></div>
+</div>
+<article id="detail" hidden></article>
+</main>
+<footer class="wrap">Wandering Heart &nbsp; / &nbsp; Local Pokédex</footer>
+</body></html>
+
