@@ -33,7 +33,8 @@ static const PickupEntry sHeldItems[] = {
 #define UNIFORM_RANGE(first, last) RANGE(first, last, (last) - (first) + 1, 1, 1)
 
 static const PickupEntry sTms[] = {
-    UNIFORM_RANGE(ITEM_TM001, ITEM_TM092),
+    UNIFORM_RANGE(ITEM_TM001, ITEM_TM009),
+    UNIFORM_RANGE(ITEM_TM011, ITEM_TM092),
 };
 
 static const PickupEntry sBalls[] = {

@@ -67,7 +67,7 @@ Ground and hidden pickups roll a category, then a reward within that category. T
 
 Ultra Balls come in bundles of **3–5** and specialty Balls in bundles of **2–3**. Apricorns go directly into the Bag in bundles of **3–5** of one color. Each spot's reward is stable within a save and the spot is collected only after the full reward fits.
 
-Evolution items are Fire, Thunder, Water, Leaf, Ice, and Dusk Stones, plus Metal Coat. The held-item pool contains one standard booster for each of the 18 types, including Fairy Feather. TM01 through TM92 are eligible. The Ball pool contains Ultra, Net, Repeat, Timer, Fast, Level, Heavy, Love, Friend, Dream, Quick, and Dusk Balls.
+Evolution items are Fire, Thunder, Water, Leaf, Ice, and Dusk Stones, plus Metal Coat. The held-item pool contains one standard booster for each of the 18 types, including Fairy Feather. TM01 through TM92 are eligible except TM10, which is exclusive to wild Unown. The Ball pool contains Ultra, Net, Repeat, Timer, Fast, Level, Heavy, Love, Friend, Dream, Quick, and Dusk Balls.
 
 ## Bug-Catching Contest, Pokéathlon, and Battle Frontier
 
@@ -99,7 +99,7 @@ Caught Pokédex entries contribute toward [Research Society milestones](DESIGN-W
 
 **Bottle Caps.** A Silver Bottle Cap raises one IV of your choice to 31. A Gold Bottle Cap sets all six IVs to 31. Stats update immediately. A cap is consumed only if at least one IV improves.
 
-**Hidden Power** type is set by using an Arceus Plate on the Pokémon. The plate stays in the bag ([World-7](DESIGN-WORLD.md#hidden-power)). Until then, the type stays IV-dependent. The Unown collection scales Hidden Power’s power ([World-6](DESIGN-WORLD.md#world-6-unown-collection-quest)).
+Wild Unown are the only source of TM10 (Hidden Power). **Hidden Power** type is set by using an Arceus Plate on the Pokémon. The plate stays in the bag ([World-7](DESIGN-WORLD.md#hidden-power)). Until then, the type stays IV-dependent. The Unown collection scales Hidden Power’s power ([World-6](DESIGN-WORLD.md#world-6-unown-collection-quest)).
 
 ---
 

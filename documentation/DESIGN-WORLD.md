@@ -209,7 +209,7 @@ Unown's base catch rate falls geometrically from **255** on the first new form t
 - **Typelessness (Unown only):** Unown has no type weaknesses, resistances, immunities, or STAB, even when its ability is suppressed.
 - **Ability (Unown only):** **Runic Power** multiplies ordinary move damage by **1.33×**. Ability suppression disables the damage bonus. Fixed-damage moves keep their stated damage.
 - **EV yield:** **1 HP** and **1 Sp. Atk**.
-- **Wild held item:** Wild Unown have a **50%** chance to hold **TM10 (Hidden Power)**. TM10 can also appear among randomized field pickups.
+- **Wild held item:** Wild Unown have a **50%** chance to hold **TM10 (Hidden Power)**. This is the only way to obtain TM10.
 
 ## Moveset
 
@@ -341,7 +341,7 @@ Tier 5 generally gives players a clue about a sighting or an encounter. Manaphy 
 
 Registering every plate earns the **Azure Flute**. Bringing it to the Ruins of Alph brings us to the Sinjoh Ruins for an Arceus encounter.
 
-The planned Unown completion reward is repeatable TM10 (Hidden Power). The Pokédex completion reward is undecided.
+The rewards for completing the Unown collection and the Pokédex are undecided.
 
 ---
 

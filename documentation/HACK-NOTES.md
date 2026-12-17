@@ -1903,7 +1903,7 @@ International HGSS prize menus are **hardcoded scr_seq** (not the unused `sDPPlG
 | Corner | Map | scr_seq member | Text bank |
 | ------ | --- | -------------- | --------- |
 | **Goldenrod** prize clerks | `T25SP0101` | **910** (`2_910`) | **603** (`data/text/603.txt`) — TM menu lines **15–20** (indices 14–19) |
-| **Celadon** prize clerks | `T07R0501` (dept store 5F) | **804** (`2_804`) | **509** (`data/text/509.txt`) — TM menu lines **24–29** |
+| **Celadon** prize clerks | `T07R0501` (prize building beside the Game Corner) | **804** (`2_804`) | **509** (`data/text/509.txt`) — TM menu lines **24–29** |
 
 **Not** the Voltorb Flip floor (`T07SP0101` → scr_seq **806**).
 
@@ -1931,9 +1931,11 @@ International HGSS prize menus are **hardcoded scr_seq** (not the unused `sDPPlG
 
 **Build:** wired in `narcs.mk` after gym scr_seq patches.
 
-**Verify in-game:** Coin Case → Goldenrod Game Corner → right-hand clerk → TM, held-item, and Pokémon submenus; Celadon dept store 5F prize clerk → same lists (different corner).
+**Verify in-game:** Coin Case → Goldenrod Game Corner → right-hand clerk → TM, held-item, and Pokémon submenus; Celadon prize clerk beside the Game Corner → same lists (different corner).
 
 ### Pokémon prize levels and script safety
+
+**Celadon Condominiums.** The Sound Designer gives GB Sounds on first contact. The rooftop Poké Ball at (13, 2) gives a level 10 Eevee and sets flag 1348 only after the party grows. The Spell Tag story checks the scaled clock through command 40. Flags 1346 and 1347 record the Erika/Jasmine and Falkner/Janine conversations independently of phone contacts. Each requires both participants’ badges and leaves the first leader available for photos.
 
 **Prize level:** all Pokémon prizes at both clerks arrive at **level 10** (`PRIZE_LEVEL` in `tools/patch_scr_seq_game_corner.py`). Each clerk assigns the selected species to variable **0x4002**, then calls one shared **GiveMon** command (**137**): offset **2744** in Goldenrod member **910**, **2359** in Celadon member **804**. The level argument is the `u16` at command offset **+4**; vanilla was **15**.
 
@@ -2504,7 +2506,7 @@ Validation: Docker `make test.nds -j24`; `python scripts/dev/verify_center_abra.
 
 All three researchers begin with the Society greeting and a role introduction. The left researcher's **Unown**, **Plates**, and **Pokédex** lists use the most recent confirmed report. Command **208/subcommand 30** reads the three reported counts and missing-letter clue from persistent variables **0x4168–0x416B**. It returns the counts in **0x8000–0x8002** and the two contextual clue message IDs in **0x8003–0x8004**. Text bank **381** stores the clues in letter order (**216–242**) and in implemented Plate location order (**243–252**), with a fallback at the end of each range.
 
-The middle researcher asks for confirmation before scanning Plates or running command **27**. On acceptance, the command saves the report and returns its three deltas in **0x8007–0x8009**. The totals reveal denominators separately at **24 Unown**, **14 Plates**, and **450 Pokédex species**. Successful token delivery plays the item fanfare. The right researcher only lists tiers for which the player holds a matching token. The TM10 exchange is currently out of the menu.
+The middle researcher asks for confirmation before scanning Plates or running command **27**. On acceptance, the command saves the report and returns its three deltas in **0x8007–0x8009**. The totals reveal denominators separately at **24 Unown**, **14 Plates**, and **450 Pokédex species**. Successful token delivery plays the item fanfare. The right researcher only lists tiers for which the player holds a matching token. TM10 is exclusive to wild Unown.
 
 The three former Union Room/link attendants at the top of shared Center 1F are now lab-coated researchers (sprite **338**, `SPRITE_GSASSISTANTM`). Objects **0/1/2** remain at local **(2,4)/(6,4)/(11,4)** and use scripts **9/10/11**.
 

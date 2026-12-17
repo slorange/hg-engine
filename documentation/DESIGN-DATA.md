@@ -28,8 +28,8 @@ Renewable coin prizes at each Game Corner's prize clerks.
 | Category | Prizes |
 | -------- | ------ |
 | Pokémon | Porygon, Eevee, Castform |
-| TMs | TM10, TM41, TM49, TM58, TM67, TM82 |
-| Held Items | Focus Band, Zoom Lens, Scope Lens, Luck Incense |
+| TMs | TM41, TM49, TM58, TM67, TM82 |
+| Held Items | Focus Band, Zoom Lens, Scope Lens, Amulet Coin |
 
 ---
 

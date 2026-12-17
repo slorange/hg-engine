@@ -752,6 +752,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_blackthorn_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_vermilion_story.py
+$(SCR_SEQ_NARC): scripts/build/patch_celadon_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lavender.py
 $(SCR_SEQ_NARC): scripts/build/patch_saffron.py tools/patch_scr_seq_train.py
 $(SCR_SEQ_NARC): scripts/build/patch_pallet_story.py
@@ -830,6 +831,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(PYTHON) tools/patch_scr_seq_t23_azalea.py $(SCR_SEQ_DIR)/2_866 $(SCR_SEQ_DIR)/2_874
 	$(PYTHON) tools/patch_scr_seq_ss_aqua_weekday.py $(SCR_SEQ_DIR)/2_152 $(SCR_SEQ_DIR)/2_154 $(SCR_SEQ_DIR)/2_153 $(SCR_SEQ_DIR)/2_155
 	$(PYTHON) -m scripts.build.patch_vermilion_story scripts $(SCR_SEQ_DIR)
+	$(PYTHON) -m scripts.build.patch_celadon_story scripts $(SCR_SEQ_DIR)
 	$(PYTHON) scripts/build/verify_ss_aqua_weekday_scr_seq.py $(SCR_SEQ_DIR)/2_152 $(SCR_SEQ_DIR)/2_154 $(SCR_SEQ_DIR)/2_153 $(SCR_SEQ_DIR)/2_155
 	$(PYTHON) tools/patch_scr_seq_t20_mom.py $(SCR_SEQ_DIR)/2_845
 	$(PYTHON) tools/patch_scr_seq_start_city.py $(SCR_SEQ_DIR)/2_845
@@ -911,6 +913,7 @@ ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_blackthorn_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_cerulean_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_power_plant.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_vermilion_story.py
+ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_celadon_story.py
 ZONE_EVENT_PATCH_SCRIPTS += scripts/build/patch_lavender.py
 ZONE_EVENT_PATCH_SCRIPTS += tools/patch_zone_event_t23_azalea.py
 ZONE_EVENT_DEPENDENCIES := tools/zone_event_enc.py tools/extract_zone_event_vanilla.py include/config.h $(ZONE_EVENT_JSONS) $(wildcard $(ZONE_EVENT_DEPENDENCIES_DIR)/events/*) $(ZONE_EVENT_PATCH_SCRIPTS)
@@ -929,6 +932,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) -m scripts.build.patch_cerulean_story guard $(ZONE_EVENT_DIR)/2_049
 	$(PYTHON) -m scripts.build.patch_power_plant events $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_vermilion_story events $(ZONE_EVENT_DIR)/2_300
+	$(PYTHON) -m scripts.build.patch_celadon_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) -m scripts.build.patch_lavender events $(ZONE_EVENT_DIR)
 	$(PYTHON) tools/patch_zone_event_r04_boost.py $(ZONE_EVENT_DIR)/2_009
 	$(PYTHON) tools/patch_zone_event_r32_badge.py $(ZONE_EVENT_DIR)/2_033

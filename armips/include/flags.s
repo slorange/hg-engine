@@ -1377,9 +1377,9 @@ FLAG_UNK_53E                                              equ 1342
 FLAG_UNK_53F                                              equ 1343
 FLAG_UNK_540                                              equ 1344
 FLAG_UNK_541                                              equ 1345
-FLAG_UNK_542                                              equ 1346
-FLAG_UNK_543                                              equ 1347
-FLAG_UNK_544                                              equ 1348
+FLAG_CELADON_ERIKA_SCENE                                  equ 1346
+FLAG_CELADON_FALKNER_SCENE                                equ 1347
+FLAG_GOT_CELADON_EEVEE                                    equ 1348
 FLAG_GOT_CYCLING_ROAD_TOXIC_PLATE                         equ 1349
 FLAG_GOT_COPYCAT_MIND_PLATE                                equ 1350
 FLAG_GOT_FUJI_SPOOKY_PLATE                                equ 1351

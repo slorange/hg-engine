@@ -1,3 +1,4 @@
+#include "../include/rtc.h"
 #include "../include/config.h"
 #include "../include/apricorn_craft.h"
 #include "../include/apricorn_tree.h"
@@ -48,6 +49,7 @@
 #define SCRIPT_NEW_CMD_DAYCARE_PC                   37
 #define SCRIPT_NEW_CMD_DAYCARE_NAMES                38
 #define SCRIPT_NEW_CMD_EV_CAMP                      39
+#define SCRIPT_NEW_CMD_IS_NIGHT                    40
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -388,6 +390,9 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_IS_NIGHT:
+        SetScriptVar(0x800C, IsNighttime());
+        break;
     case SCRIPT_NEW_CMD_DAYCARE_PC:
         return DaycarePC_HandleScript(ctx, arg0);
 #ifdef ALLOW_SAVE_CHANGES
@@ -488,11 +493,7 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     case SCRIPT_NEW_CMD_UNOWN_RESEARCH: {
         void *save = ctx->fsys->savedata;
         u8 count = Pokedex_CountCaughtUnown(SaveData_GetDexPtr(save));
-        u16 result = count;
-        if (arg0 != 0) {
-            result = count == 28 && Bag_AddItem(Sav2_Bag_get(save), ITEM_TM010, 1, HEAPID_WORLD);
-        }
-        SetScriptVar(0x800C, result);
+        SetScriptVar(0x800C, arg0 == 0 ? count : 0);
         break;
     }
     case SCRIPT_NEW_CMD_APRICORN_TREE:

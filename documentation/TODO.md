@@ -17,6 +17,9 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
 - **Routes 11 and 12** - Check the gate guard’s Route 2 directions, both outdoor signs, Cameron and Fisherman Barney’s post-battle line. Enter and leave the fishing house freely. Verify the single indoor guru gives the Old Rod first, counts down to the Good and Super Rods at 5 and 15 Water families, shares progress with other gurus and never duplicates a rod.
+- **Celadon Condominiums** - Visit Game Freak with no badges, check for no forced scene and get GB Sounds once. Check the rooftop story by day and at night using the in-game clock, including a full Bag and Spell Tag retry. Walk behind the house to the northeast Poké Ball with six Pokémon, then return with room. Verify a level 10 Eevee joins directly and the ball stays gone after reentry and reload.
+- **Celadon leaders** - Check each pair with one and both badges on different weekdays. Start the street scene from either Erika or Jasmine and the 4F argument from either Falkner or Janine. Try both answers on separate saves. Verify no phone prompts, no repeats, Erika and Falkner photos, and all four Gym rematches.
+- **Celadon shops and dialogue** - Check the pond, Erika’s intro, both sides of the Porygon joke and the 4F/5F stock hints. Redeem the Amulet Coin and confirm TM10 is absent from the prize menu and random pickups. Check wild Unown still hold TM10.
 - **Cycling Road and Fuchsia Gym** - Check Biker Reese’s opening, post-battle and rematch lines. Beat Janine before facing Koga on a Kanto start. Check her Soul Badge speech and the Gym guide’s congratulations.
 - **Route 19** - Visit the south gate before and after Blaine. Verify the same coast directions, open beach and working ferry both times.
 
@@ -88,5 +91,5 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - **Battle Frontier prizes** - See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
 - **Azure Flute reward and Arceus encounter** - Award the Azure Flute for registering all 17 Plates and connect the Ruins of Alph to the Arceus encounter at the Sinjoh Ruins. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
-- **Other Research Society completion rewards** - Restore repeatable TM10 for catching all 28 Unown forms, and decide and implement the reward for completing the 502-species Pokédex. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
+- **Other Research Society completion rewards** - Decide and implement rewards for catching all 28 Unown forms and completing the 502-species Pokédex. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).
 - **Tier 5 Research Society redemptions** - Enable token exchanges for the two Master Ball claims and six Mythical Pokémon opportunities. See [World-7 Tier 5 rewards](DESIGN-WORLD.md#planned-tier-5-rewards).
