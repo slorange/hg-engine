@@ -224,7 +224,9 @@ Legendary and Mythical Pokémon are found through fixed encounters, roaming, and
 
 ## Johto and Kanto landmarks
 
-Articuno stays in the Seafoam Islands and Zapdos stays outside the Power Plant (It now becomes available after 10 badges). Moltres moves from Mt. Silver to Cinnabar Island, which also hosts Regirock and Heatran. Regice joins Articuno in the Seafoam Islands, and Registeel joins Zapdos outside the Power Plant. Cerulean Cave is home to both Mewtwo and Regigigas.
+Articuno in the Seafoam Islands and Zapdos outside the Power Plant both become available at 10 badges. Moltres moves from Mt. Silver to Cinnabar Island, which also hosts Regirock and Heatran. Regice joins Articuno in the Seafoam Islands, and Registeel joins Zapdos outside the Power Plant. Cerulean Cave is home to both Mewtwo and Regigigas.
+
+Moltres appears only when the player enters Cinnabar Island with at least 10 badges and has already received the Flame Plate from Blaine. Blaine must leave before Moltres appears, so the two never share the island.
 
 At shared locations with a vanilla encounter, that Pokémon appears first. The added Pokémon appear after a later unlock. One option is to require the player to catch the original Pokémon and clear the Elite Four. The final condition is undecided.
 

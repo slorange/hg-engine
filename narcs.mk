@@ -753,6 +753,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_vermilion_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_celadon_story.py
+$(SCR_SEQ_NARC): scripts/build/patch_cinnabar_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lavender.py
 $(SCR_SEQ_NARC): scripts/build/patch_saffron.py tools/patch_scr_seq_train.py
 $(SCR_SEQ_NARC): scripts/build/patch_pallet_story.py
@@ -871,6 +872,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_saffron.s
 	$(PYTHON) -m scripts.build.patch_saffron $(SCR_SEQ_DIR)
 	$(PYTHON) tools/patch_scr_seq_gym_blaine.py $(SCR_SEQ_DIR)/2_015
+	$(PYTHON) -m scripts.build.patch_cinnabar_story $(SCR_SEQ_DIR)
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_015
 	$(PYTHON) tools/patch_scr_seq_gym_bugsy.py $(SCR_SEQ_DIR)/2_869
 	$(PYTHON) scripts/build/verify_falkner_gym_hm_patch.py $(SCR_SEQ_DIR)/2_869

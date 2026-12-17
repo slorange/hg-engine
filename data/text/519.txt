@@ -8,11 +8,11 @@ Blue: All right!\r
 Blue: Thanks for the nice picture!
 Blue: Oh, well...
 Your Photo Album is full.\rAccess your PC and delete\nsome pictures.
-Blaine: I’ll never give up until the \nday I’ve rebuilt the Cinnabar Gym!\rWhy not exchange numbers! {YESNO 0}
-{STRVAR_1 3, 0, 0} registered Blaine\nin the Pokégear!
-Blaine: Hmmm...\nWe should be able to battle\fon Tuesday evenings!
-Blaine: Oh...how disappointing!
-Blaine: Do we want to exchange\nnumbers? {YESNO 0}
+Blaine: Look what I dug out of\nthe ruins of my old Gym!\rThe heat melted the steel beams,\nbut this plate hasn’t got a\fscratch on it!\rHere! You’ll put it to better use\nthan I ever could!
+Blaine: Well, that’s enough digging\nthrough the past for one day!\rI’d better get back to the Gym!
+
+
+
 Blaine: Oh, it is you!\nSay, do you want to take a picture\fwith me right here? {YESNO 0}
 Blaine: There, stand next to me!\r
 Blaine: Oh, this is a good picture!

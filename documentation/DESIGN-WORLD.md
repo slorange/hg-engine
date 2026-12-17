@@ -290,10 +290,10 @@ The full plan distributes **17 Plates** across Johto and Kanto, including the Pi
 - **Spooky** — Mr. Fuji if lead mon has 220 friendship
 - **Mind** — Copycat quest
 - **Toxic** — Cycling Road Biker Challenge
+- **Flame** — Blaine on Cinnabar Island after earning the Volcano Badge. He returns to the Gym after handing over the Plate and remains available for Gym battles throughout.
 
 ### Proposed Plate locations
 
-- **Flame** — Burned Tower or Seafoam
 - **Sky** — Outside Mt. Silver
 
 ### Held Item Buff

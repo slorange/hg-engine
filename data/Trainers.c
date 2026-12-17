@@ -12676,7 +12676,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "What an impressive collection of Gym\\nBadges. We should battle!\\r",
+                .text = "You’ve come a long way!\\nStill up for a battle?\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -15889,7 +15889,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "This arrogant guy was at\\nCinnabar’s volcano.\\n",
+                .text = "I used to swim to Cinnabar.\\nI barely recognize the coastline\\fsince the eruption.\\n",
             },
         },
     },

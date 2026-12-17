@@ -911,7 +911,11 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 
 **Status (Nov 2026):** shipped in tree. Playtest before calling verified.
 
-**Map IDs:** `MAP_D11R0106` (457) — the burned gym inside the Cinnabar cave, not a `*GYM0101` header. scr_seq **15** (`build/a012/2_015`), level scripts **276**, msg bank **53** (`data/text/053.txt`), zone_event **412**. Blaine is zone **obj 0** (sprite **374**, hide flag **757**), **script 1 = slot 0**. Level scripts **276** reference scripts **9** and **10** (slots **8** and **9**) — leave those vanilla.
+**Map IDs:** `MAP_D11R0106` (457) — the burned gym inside the Cinnabar cave, not a `*GYM0101` header. scr_seq **15** (`build/a012/2_015`), level scripts **276**, msg bank **53** (`data/text/053.txt`), zone_event **412**. Blaine is zone **obj 0** (sprite **374**, hide flag **757**), **script 1 = slot 0**. Level scripts **276** reference scripts **9** and **10** (slots **8** and **9**) — keep the puzzle in slot **8**. Slot **9** now clears hide flag **757** on entry so Blaine is always available.
+
+**Cinnabar visit.** Island script **815** uses slot **3** to show Blaine after the Volcano Badge until flag **1345** records a successful Flame Plate gift. Slot **4** offers his photo on repeat interaction until the player leaves. Slot **2** displays the town sign independently of the initializer. The ferry retains slot **5**.
+
+**Seafoam B4F.** Header **275** calls script **3** of member **14** on entry and script **2** on battle resume. The level 50 Articuno requires ten badges. Flag **364** records capture, **1344** records a knockout and **774** controls visibility. After a knockout, entry respects the existing respawn state.
 
 | What | Where |
 |------|--------|

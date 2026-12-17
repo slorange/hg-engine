@@ -653,7 +653,7 @@ FLAG_HIDE_BUG_CONTESTANT_PICNICKER_CINDY                  equ 633
 FLAG_HIDE_BUG_CONTESTANT_BUG_CATCHER_JOSH                 equ 634
 FLAG_HIDE_BUG_CONTESTANT_YOUNGSTER_SAMUEL                 equ 635
 FLAG_HIDE_BUG_CONTESTANT_SCHOOL_KID_KIPP                  equ 636
-FLAG_UNK_27D                                              equ 637
+FLAG_HIDE_CINNABAR_BLAINE                                 equ 637
 FLAG_HIDE_CAMERON                                         equ 638
 FLAG_UNK_27F                                              equ 639
 FLAG_HIDE_ROCKET_HIDEOUT_B3F_GIOVANNI                     equ 640
@@ -773,7 +773,7 @@ FLAG_UNK_2F1                                              equ 753
 FLAG_UNK_2F2                                              equ 754
 FLAG_UNK_2F3                                              equ 755
 FLAG_UNK_2F4                                              equ 756
-FLAG_UNK_2F5                                              equ 757
+FLAG_HIDE_SEAFOAM_GYM_BLAINE                              equ 757
 FLAG_UNK_2F6                                              equ 758
 FLAG_HIDE_VIRIDIAN_GYM_BLUE                               equ FLAG_UNK_2F6
 FLAG_UNK_2F7                                              equ 759
@@ -1375,8 +1375,8 @@ FLAG_UNK_53C                                              equ 1340
 FLAG_UNK_53D                                              equ 1341
 FLAG_UNK_53E                                              equ 1342
 FLAG_UNK_53F                                              equ 1343
-FLAG_UNK_540                                              equ 1344
-FLAG_UNK_541                                              equ 1345
+FLAG_DEFEATED_ARTICUNO                                    equ 1344
+FLAG_GOT_FLAME_PLATE                                      equ 1345
 FLAG_CELADON_ERIKA_SCENE                                  equ 1346
 FLAG_CELADON_FALKNER_SCENE                                equ 1347
 FLAG_GOT_CELADON_EEVEE                                    equ 1348
