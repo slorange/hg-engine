@@ -83,6 +83,24 @@ Alongside the [item-use rules](DESIGN-ITEMS.md#items-3-evolution-methods-trade--
 - **Route 10 (outside Power Plant):** leveling up there evolves Magneton → Magnezone, Nosepass → Probopass, and Eevee → Jolteon. **Thunder Stone** also works anywhere for all three.
 - **Nosepass → Probopass:** **Metal Coat** also works.
 
+## Later-generation and regional evolutions
+
+- **Eevee → Sylveon** — Use a Shiny Stone or level up with at least 160 friendship while knowing a Fairy-type move.
+- **Stantler → Wyrdeer** — Level up while knowing Psyshield Bash. No Agile Style uses are required.
+- **Ursaring → Ursaluna** — Level up at night while holding a Peat Block. Any moon phase works.
+- **Primeape → Annihilape** — Level up while knowing Rage Fist. No prior uses are required.
+
+The following eight regional evolutions branch directly from the original Gen I–IV forms. Existing evolution paths remain available.
+
+- **Meowth → Perrserker** — Use a Metal Coat directly on Meowth.
+- **Linoone → Obstagoon** — Use a Dusk Stone.
+- **Corsola → Cursola** — Use a Dusk Stone.
+- **Farfetch’d → Sirfetch’d** — Land three critical hits in one battle. Farfetch’d evolves after the battle.
+- **Mr. Mime → Mr. Rime** — Use an Ice Stone.
+- **Qwilfish → Overqwil** — Level up while knowing Barb Barrage.
+- **Sneasel → Sneasler** — Level up during the day while holding a Razor Claw. The same method at night still produces Weavile.
+- **Wooper → Clodsire** — Use a Poison Barb directly on Wooper.
+
 ---
 
 # Data-5. Shop inventories

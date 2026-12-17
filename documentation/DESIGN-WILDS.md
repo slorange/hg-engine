@@ -193,6 +193,8 @@ Count **families**, not species (Poliwag + Poliwrath = 1). Use Pokédex caught f
 
 **Ship scope:** Gen I–IV plus the Volcarona line and Sylveon, Kleavor, Wyrdeer, Ursaluna, Annihilape, Farigiraf, and Dudunsparce. No broad Gen V+ rollout planned.
 
+The release roster also includes [eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions) from existing families, bringing the total to **510 species** without adding regional pre-evolutions.
+
 Evolution methods and item acquisition: [Items-3](DESIGN-ITEMS.md#items-3-evolution-methods-trade--stones).
 
 ---

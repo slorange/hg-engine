@@ -51,8 +51,15 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ## Items ([DESIGN-ITEMS.md](DESIGN-ITEMS.md))
 
+- **Ability Capsule and Ability Patch messages** - Before using either item, name the Ability the Pokémon will lose and the Ability it will gain. After a successful change, repeat the new Ability’s name in the confirmation message.
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
 - **Additional Apricorn tree locations** - Add trees at new locations beyond the existing 60. Then reduce harvest rates from 3-5 to 2-3 Apricorns per harvest.
+
+---
+
+## Pokémon and evolutions
+
+- **[Eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions)** — Implement and test all eight methods on the existing forms. Make Barb Barrage available to Qwilfish, verify the daytime and nighttime Razor Claw branches, preserve existing evolutions, and update the Pokédex to cover all 510 species.
 
 ---
 

@@ -1,11 +1,16 @@
 'use strict';
-const {dex,moves,chart,habitats,wild,babies}=DATA;
+const {dex,chart,habitats,wild,babies}=DATA;
+// Numeric power is the sort key. Hidden Power sorts by its maximum.
+const moves={...DATA.moves,MOVE_HIDDEN_POWER:[
+  'Hidden Power','Variable','Special','100',...DATA.moves.MOVE_HIDDEN_POWER.slice(4,6),
+  'Power rises from 60 to 100 as you catch all 28 Unown forms. IVs determine the type until you set it with an Arceus Plate.'
+]};
 const $=id=>document.getElementById(id);
 const stats=['HP','Attack','Defense','Sp. Atk','Sp. Def','Speed'];
 const types=Object.keys(chart).sort();
 const byId=Object.fromEntries(dex.map(p=>[p.id,p]));
 const key=s=>s.toLowerCase().replace(/[^a-z0-9♀♂]/g,'');
-const num=p=>'#'+String(p.id).padStart(4,'0');
+const num=p=>'#'+String(p.id).padStart(3,'0');
 const badge=t=>`<span class="type ${t}">${t}</span>`;
 const badges=p=>p.types.map(badge).join('');
 const sprite=(p,back=false)=>`<i aria-hidden="true" class="sprite ${back?'back':''}" style="background-position:${-80*(p.index%24)}px ${-80*Math.floor(p.index/24)}px"></i>`;
@@ -26,7 +31,7 @@ function options(id,title,values){
 }
 options('type','All types',types);
 options('second','Additional type',types);
-options('gen','All generations',unique(dex.map(p=>p.gen)).map(n=>[n,'Gen '+n]));
+options('gen','All generations',[1,2,3,4,5].map(n=>[n,n===5?'Gen 5+':'Gen '+n]));
 options('stage','All stages',['First','Middle','Final','Single']);
 options('ability','All abilities',unique(dex.flatMap(p=>p.abilities.map(a=>a[0]))).sort());
 options('learnable','All moves',Object.entries(moves).map(([id,v])=>[id,v[0]]).sort((a,b)=>a[1].localeCompare(b[1])));
@@ -46,7 +51,7 @@ function renderGrid(){
   const q=key(val('query').trim());
   const ts=[val('type'),val('second')].filter(Boolean);
   const list=dex.filter(p=>(!q||key(p.name).includes(q)||p.id===Number(q))&&
-    ts.every(t=>p.types.includes(t))&&(!val('gen')||p.gen===+val('gen'))&&
+    ts.every(t=>p.types.includes(t))&&(!val('gen')||Math.min(p.gen,5)===+val('gen'))&&
     (!val('stage')||p.stage===val('stage'))&&(!val('ability')||p.abilities.some(a=>a[0]===val('ability')))&&
     (!val('learnable')||p.pool.has(val('learnable')))&&changed(p,val('changed')));
   const s=val('sort');
@@ -129,26 +134,65 @@ function learnsets(p){
     }
   }
   if(earlier.length)sets['Before evolution']=earlier;
-  const tabs=Object.keys(sets);
-  $('learn').innerHTML=`<div class="tabs">${tabs.map(t=>`<button>${t} (${sets[t].length})</button>`).join('')}</div><div class="controls"><input type="search" placeholder="Find a move" aria-label="Find a move" id="moveQuery"><select id="moveType" aria-label="Move type"></select><select id="category" aria-label="Damage category"></select></div><div id="rows"></div>`;
-  options('moveType','All types',types);
+  const sources=['Level','Evolution','TM','HM','Egg','Tutor','Before evolution'].filter(t=>sets[t]?.length);
+  const enabled=new Set(['Level']);
+  const columns=['Source','Move','Type','Category','Power','Acc.','PP'];
+  const labels={Level:'Level up'};
+  $('learn').innerHTML=`<div class="tabs" role="group" aria-label="Learning methods"><button id="allMoves">All</button>${sources.map(t=>`<button data-method="${t}">${labels[t]||t} (${sets[t].length})</button>`).join('')}</div>
+    <div class="controls"><input type="search" placeholder="Find a move" aria-label="Find a move" id="moveQuery"><select id="moveType" aria-label="Move type"></select><select id="category" aria-label="Damage category"></select></div>
+    <p id="moveHint"></p><div class="move heading">${columns.map(c=>`<button>${c}</button>`).join('')}</div><div id="rows"></div>`;
+  options('moveType','All types',[...types,'Variable']);
   options('category','All categories',['Physical','Special','Status']);
-  const buttons=[...$('learn').querySelectorAll('button')];
-  let tab=tabs[0];
+  const buttons=[...$('learn').querySelectorAll('[data-method]')];
+  const headers=[...$('learn').querySelectorAll('.heading button')];
+  const collator=new Intl.Collator('en',{numeric:true});
+  let column=0, direction=1;
   function draw(){
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',tabs[i]===tab));
-    const rows=sets[tab].filter(([,m])=>{
-      const [name,t,c]=moves[m];
-      return key(name).includes(key($('moveQuery').value))&&(!$('moveType').value||$('moveType').value===t)&&(!$('category').value||$('category').value===c);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',enabled.has(b.dataset.method)));
+    $('allMoves').setAttribute('aria-pressed',enabled.size===sources.length);
+    headers.forEach((b,i)=>{
+      b.textContent=columns[i]+(column===i?(direction===1?' ↑':' ↓'):'');
+      b.setAttribute('aria-label','Sort by '+columns[i]+(column===i&&direction===1?' descending':' ascending'));
     });
-    $('rows').innerHTML=`<p>Gold stars mark damaging moves with a same-type attack bonus. Select a move for its effect.${tab==='TM'?' TM10 is exclusive to wild Unown.':''}</p>
-    <div class="move heading"><span>${tab==='Level'?'Lv.':'Source'}</span><span>Move</span><span>Type</span><span>Category</span><span>Power</span><span>Acc.</span><span>PP</span></div>`+
-    (rows.map(([source,m])=>{
+    const grouped=new Map(), rank=new Map();
+    for(const method of sources){
+      if(!enabled.has(method))continue;
+      for(const [source,m] of sets[method]){
+        if(!grouped.has(m)){grouped.set(m,[]);rank.set(m,sources.indexOf(method));}
+        grouped.get(m).push(method==='Level'?'Lv. '+source:source);
+      }
+    }
+    const query=key($('moveQuery').value);
+    const rows=[...grouped].filter(([m])=>{
+      const [name,t,c]=moves[m];
+      return key(name).includes(query)&&(!$('moveType').value||$('moveType').value===t)&&(!$('category').value||$('category').value===c);
+    });
+    rows.sort(([a,sa],[b,sb])=>{
+      if(column===0)return direction*(rank.get(a)-rank.get(b)||collator.compare(sa[0],sb[0]));
+      const x=moves[a][column-1],y=moves[b][column-1];
+      if(column>=4&&(!+x||!+y))return Number(!+x)-Number(!+y);
+      return direction*collator.compare(x,y);
+    });
+    $('moveHint').textContent=rows.length+' moves · ★ Same-type attack bonus. Select a move for its effect.'+(enabled.has('TM')?' TM10 is exclusive to wild Unown.':'');
+    $('rows').innerHTML=rows.map(([m,methods])=>{
       const [name,t,c,power,acc,pp,desc]=moves[m];
-      return `<details><summary class="move"><span>${source}</span><strong>${name}${p.types.includes(t)&&c!=='Status'?' <b>★</b>':''}</strong>${badge(t)}<span>${c}</span><span>${+power?power:'—'}</span><span>${+acc?acc+'%':'—'}</span><span>${pp}</span></summary><p>${desc}</p></details>`;
-    }).join('')||'<p>No matching moves in this section.</p>');
+      return `<details><summary class="move"><span>${unique(methods).join('<br>')}</span><strong>${name}${p.types.includes(t)&&c!=='Status'?' <b>★</b>':''}</strong>${badge(t)}<span>${c}</span><span>${m==='MOVE_HIDDEN_POWER'?'60–100':+power?power:'—'}</span><span>${+acc?acc+'%':'—'}</span><span>${pp}</span></summary><p>${desc}</p></details>`;
+    }).join('')||(enabled.size?'<p>No matching moves.</p>':'<p>Choose a learning method or select All.</p>');
   }
-  buttons.forEach((b,i)=>b.onclick=()=>{tab=tabs[i];draw()});
+  buttons.forEach(b=>b.onclick=()=>{
+    const t=b.dataset.method;
+    if(enabled.has(t))enabled.delete(t);else enabled.add(t);
+    draw();
+  });
+  $('allMoves').onclick=()=>{
+    if(enabled.size===sources.length)enabled.clear();else sources.forEach(t=>enabled.add(t));
+    draw();
+  };
+  headers.forEach((b,i)=>b.onclick=()=>{
+    direction=i===column?-direction:i>=4?-1:1;
+    column=i;
+    draw();
+  });
   $('learn').oninput=draw;
   draw();
 }
@@ -167,7 +211,7 @@ function details(p){
   ${panel('Abilities',p.abilities.map(([name,desc,h])=>`<h3>${name} ${h?'<small>Hidden</small>':''}</h3><p>${desc}</p>`).join(''))}
   ${panel('Wandering Heart changes',changes(p)+'<p>Compared with original HeartGold. Learnset changes and the global addition of hidden abilities are excluded.</p>','wide changes')}
   ${panel('Type effectiveness',defense(p))}
-  ${panel('Breeding & training',facts([['Egg groups',p.eggs.join(' / ')],['Gender',gender(p.gender)],['Egg cycles',p.cycles],['Catch rate',p.catchRate],['Base friendship',p.friendship],['Base EXP',p.exp],['Growth',p.growth],['EV yield',yieldText(p.ev)]]))}
+  ${panel('Breeding & training',facts([['Egg groups',p.eggs.join(' / ')],['Gender',gender(p.gender)],['Egg cycles',p.cycles],['Catch rate',p.catchRate],['Starting Friendship',p.friendship],['Base EXP Yield',p.exp],['Growth',p.growth],['EV yield',yieldText(p.ev)]]))}
   ${panel('Evolution family',tree(root,p),'wide')}
   ${panel('Encounters',encounter(p,root))}
   ${panel('Wild held items',held(p))}

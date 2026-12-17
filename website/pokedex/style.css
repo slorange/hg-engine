@@ -84,7 +84,10 @@ dd,.diff span{text-align:right;margin:0}
 .tabs{flex-wrap:wrap;margin-bottom:16px;gap:7px}
 .tabs button{font-size:14px;padding:0 11px}
 #moveQuery{flex:1}
-#rows{margin-top:16px}
+.heading button{background:none;border:0;padding:0;text-align:left;text-transform:inherit;color:inherit;font:inherit;min-height:34px}
+.heading button:hover,.heading button:focus-visible{color:var(--gold)}
+.move.heading{padding:3px 0}
+@media(max-width:560px){.heading button:nth-child(n+5){text-align:center}}
 .move{display:grid;grid-template-columns:1fr 2.1fr 1.2fr 1.2fr .8fr .8fr .5fr;align-items:center;gap:6px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);list-style:none}
 .move::-webkit-details-marker{display:none}
 .move .type{justify-self:start}
@@ -124,8 +127,9 @@ button,select{padding:0 7px;font-size:13px}
 .move strong{grid-column:span 2}
 .move span:nth-child(n+5){text-align:center}
 .heading{font-size:10px;letter-spacing:.5px}
-.heading span:nth-child(2){grid-column:span 2}
+.heading button:nth-child(2){grid-column:span 2}
 .diff{align-items:start}
 .diff strong{min-width:30%}
 }
 .legend{font-size:13px;margin:-8px 0 16px}.legend b{margin-right:4px}.move>*{min-width:0;overflow-wrap:anywhere}.move .type{min-width:0} @media(max-width:380px){nav a{padding-inline:2px}.brand{font-size:15px}.bar{gap:6px}.bar select{max-width:110px}.card strong{font-size:14px}.move{font-size:12px}.heading{font-size:10px}}
+.Variable{--t:#e0c3ff}

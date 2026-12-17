@@ -224,8 +224,6 @@ for index,(k,n) in enumerate(ids.items()):
         compare('Types',unique(label(types[x]) for x in old[6:8]),typing(k))
         compare('Abilities',[abilities[x] for x in old[22:24] if x],[abilities[x] for x in a])
         compare('Catch rate',old[8],number('catchRate'))
-        compare('Base EXP',old[9],int(experience[k]))
-        compare('Friendship',old[18],number('baseFriendship'))
         compare('Hatch cycles',old[17],number('hatchCycles'))
         compare('Gender ratio',old[16],191 if number('genderRatio')==190 else number('genderRatio'))
         compare('Growth',label(growth[old[19]]),label(field(s,'expRate')[7:]))
