@@ -32,17 +32,19 @@ Behavior inherited from HG-Engine.
 ### Travel & world access
 
 - **HMs** — vanilla gym badge requirements removed.
+- **HM progression** — HMs are awarded based on total badge count. Cut (2), Rock Smash (3), Fly (5), Surf (6), Strength (7), Whirlpool (10), Waterfall (12), Rock Climb (14).
 - **HM02 Fly map** — the fly map scrolls to show **both Johto and Kanto** without beating the Elite Four.
+- **Dark Cave and Rock Tunnel** — Require a Pokémon that knows Flash, including boxed Pokémon. Flash activates automatically upon entering and persists between floors.
 - **Magnet Train** — open from the start.
-- **S.S. Aqua** — open from the start, no weekday lockout. First-voyage missing-girl sequence is optional.
+- **S.S. Aqua** — open from the start, no weekday lockout. First-voyage missing-girl quest is optional.
 - **Accelerated day/night** — 30 real minutes equals one in-game day. Applies to Pokégear clock, overworld lighting, and time-based wilds & evolutions.
 - **Ferry NPCs** — NPCs give the player the option to cross sections they normally wouldn't be able to at the start of the game: Olivine to Cianwood, Across Dark Cave, Up Routes 46/45, Across Ice Cave, Pallet/Cinnabar/Seafoam/Fuchsia, up Route 4.
 - West Kanto and Fuchsia’s south beach are reachable from the start.
 - **Route 36** — Sudowoodo roadblock removed.
 - **Route 32** — badge gate south toward Violet removed.
-- **Cut trees removed** — Ilex Forest and Route 35.
+- **Cut trees removed** — Ilex Forest, Route 35, some of Route 2, Celadon and Vermillion Gyms.
 - **Snorlax removed** — Outside Vermilion
-- **Pokémon League Reception Gate** — Route 22 is always open. Route 26 requires 13 Gym Badges, Victory Road requires all 16, and only Pokémon League Champions can take Route 28 to Mt. Silver.
+- **Pokémon League Reception Gate** — Route 22 is always open. Route 26 requires 12 Gym Badges, Victory Road requires all 16, and only Pokémon League Champions can take Route 28 to Mt. Silver.
 
 ### Pokémon Centers
 All Pokémon Centers have the following:
@@ -52,6 +54,13 @@ All Pokémon Centers have the following:
 - **Time Skip** — Rest until Morning, Day, or Night
 - **Fossil restoration**
 - **Pokémon Research Society** — Report Arceus Plates, Unown forms, and Pokédex discoveries to earn tokens and exchange them for Pokémon and items.
+
+### Day Care, Eggs & EV training
+
+- **Johto Day Care** — Deposited Pokémon gain IVs instead of EXP.
+- **Breeding** — Egg production rate increased. Collect up to five at once.
+- **Eggs** — Baby Pokémon no longer require incense. Each Egg inherits at least the parents’ average IV in each stat, rounded down. Hatch speed increased.
+- **Route 5 EV Training Camp** — Train up to five Pokémon at once in one chosen stat.
 
 ### Apricorns & Poké Balls
 
@@ -84,16 +93,22 @@ All Pokémon Centers have the following:
 - **Rod progression** — **Old**, **Good**, and **Super Rod** tiers advance by catching distinct **Water-type evolutionary families** (Pokédex caught flags), not by badges or visit order. **Good Rod** at **5** families; **Super Rod** at **15**. Any guru can hand out the next rod you qualify for.
 - **Rod gurus** — At Route 44, Route 34 (Day-Care), Olivine City, Route 32 Pokémon Center, Route 24, Viridian City, Vermilion City, Fuchsia City, and Route 12.
 
-### Battles & QoL
-
-- **Portable PC** — Tap **PC (X)** or press **X** on the overworld Pokémon screen to open Pokémon Storage.
+### Battles
+- **Trainer AI** — All trainers use expert AI.
 - **Battle PC** — Access PC from the party screen in battle to switch in a boxed Pokémon or replace one that fainted, keeping the limit of six Pokémon allowed to enter per battle.
-- **Badge-based player level cap** — party Pokémon stop gaining levels from EXP at **10 + 4×badges** ( **80** at 16 badges; **100** after becoming Champion). **Rare Candies** can still raise level above the current cap.
-- **Full-party EXP share** — every non-fainted party member receives the **full** EXP for each KO. Those same Pokémon also receive that KO’s **EVs**, including ones already at the level cap.
-- **Full heal after every battle** — HP, PP, and status restored for the party (wild and trainer).
+- **Badge-based level caps** — Player's Pokémon stop gaining levels based on badge count. **Rare Candies** can still raise level above the current cap.
 - **Consumable held items restored after battle** — if a party Pokémon had a held item at the start of the fight, it is restored when the battle ends, including berries.
+
+### Quality of Life
+- **Full heal after every battle** — HP, PP, and status restored for the party (wild and trainer).
+- **Full-party EXP share** — every non-fainted party member receives the **full** EXP for each KO. Those same Pokémon also receive that KO’s **EVs**, including ones already at the level cap.
+- **Portable PC** — Tap **PC** or press **X** on the overworld Pokémon screen to open Pokémon Storage.
 - **HM Moves** — can be replaced when a Pokémon learns a new move, without move deleter.
 - **HM Moves** — when requiring a field HM, any Pokémon in the PC that has the move can be used.
+- **Roamer escape** — Sleeping and frozen roamers stay in battle.
+- **Headbutt** — Encounter rate increased to 75% on eligible trees.
+- **Fishing** — Encounter rates and reaction window increased.
+- **Daisy / Haircut Brothers** — Pokémon grooming available at any time of day. One Haircut brother is available at all times.
 
 ### Shops & items
 
@@ -108,6 +123,7 @@ All Pokémon Centers have the following:
 - **Rock Smash drops** — Increased item chance and reworked loot table.
 - **Ground and hidden pickups** — Items are randomized per save file. Available items are treasures, type boosters, evolution stones, TMs, Pokémon upgrades, and bundles of Balls and Apricorns.
 - **Pickup ability** — Reworked rewards shift from supplies such as Berries, Apricorns, and Balls at lower levels to Pokémon upgrades at level 100.
+- **Gym rewards** — All 16 Leaders give a badge, increase the level cap, and may give an HM based on badge count. The player then chooses a TM from that Leader’s pool, which expands based on badge count. Rematches offer the TM choice again. Gym Leaders will also tell you where to find one Pokémon of their type.
 
 ### Trainers
 
@@ -117,19 +133,18 @@ All Pokémon Centers have the following:
 - **Held items** — generated Pokémon can carry badge-unlocked items chosen to fit their species, moves, or weaknesses.
 - **EVs and IVs** — generated Pokémon gain evenly spread EVs as badge count rises and roll their IVs individually. Teams earn bottlecaps as badges accumulate. Gym Leaders gain EVs faster and get more bottlecaps.
 
-### Gyms & story
+### Story Removals
 
-- **Gym rewards** — All 16 Leaders give a badge, increase the level cap, and may give an HM based on badge count. The player then chooses a TM from that Leader’s pool, which expands based on badge count. Rematches offer the TM choice again. Gym Leaders will also tell you where to find one Pokémon of their type.
-- **Lt. Surge & Erika** — Both leaders reachable without Cut.
+- **Silver** — Removed the starter theft and rival naming sequence.
+- **Trainer phone calls** — Removed 
 - **Jasmine** — Ampharos quest removed.
-- **Clair (Blackthorn)** — Battle Clair with no prior Gym badges or Rocket gates cleared; Dragon’s Den trial not required for the badge.
+- **Clair (Blackthorn)** — Dragon’s Den trial not required for the badge.
 - **Misty (Cerulean)** — Power Plant and Route 25 date chain skipped; Misty in Cerulean Gym from the start.
 - **Blue (Viridian)** — Blue available in Viridian Gym from the start.
-- **Broader story skip** — Azalea/Mahogany Rocket skipped.
+- **Team Rocket** — Removed
 
-### Misc.
-- **Unown quest** — The 28 Unown forms are scattered across Johto and Kanto. Each new form you catch permanently boosts every Unown’s stats and increases Hidden Power’s base power for all Pokémon. Unown has a new ability and moveset.
-- Solve all four Ruins of Alph picture puzzles to release new roamers!?
-- **Roamer escape** — Sleeping and frozen roamers stay in battle.
-- Arceus Plates can be used to change a Pokemon's Hidden Power type, and the plates have been buffed as held items from 20% type boost to 35%.
-- Removed Trainer phone calls
+### Story Additions
+
+- **Gym Order** - Battle any Gym in any order
+- **Unown quest** — The 28 Unown forms are scattered across Johto and Kanto. Each new form you catch permanently boosts every Unown’s stats and increases Hidden Power’s base power for all Pokémon. Unown has a new ability and moveset. Solve all four Ruins of Alph picture puzzles to release new roamers!?
+- **Arceus Plates** — Plates are also scattered across Johto and Kanto. They can be used to change a Pokemon's Hidden Power type, and their held item bonus has been buffed from 20% to 35%.

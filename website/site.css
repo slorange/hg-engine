@@ -14,7 +14,7 @@ h1{font-size:clamp(60px,7.3vw,106px);line-height:.98;letter-spacing:-.065em;marg
 em{font-style:normal}
 small{font:600 13px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.7px}
 p{color:var(--muted);max-width:65ch}
-.hero,.mast{background:url(journey.svg) no-repeat}
+.hero{background:url(journey.svg) no-repeat}
 .hero{background-size:auto 100%;background-position:calc(50% + min(25vw,390px)) center}
 .intro{padding:clamp(64px,6vw,100px) 0;width:48%}
 .intro p,.mast p{font-size:clamp(17px,1.4vw,20px);max-width:43ch}
@@ -45,8 +45,8 @@ button:hover{color:var(--gold);border-color:currentColor}
 .more,.guide p a{font-weight:600;text-decoration:underline;text-underline-offset:4px}
 footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .brand{font-size:16px}
-.mast{padding:66px 0 56px;background-size:auto 100%;background-position:right bottom;border-bottom:1px solid var(--line)}
-.mast h1{font-size:clamp(46px,6vw,78px)}
+.mast{padding:44px 0 34px;background:url(coast.svg) right bottom / 62% auto no-repeat;border-bottom:1px solid var(--line)}
+.mast h1{font-size:clamp(42px,5.4vw,68px)}
 .guide{display:grid;grid-template-columns:25% 1fr;gap:6%;margin:48px 0 80px}
 aside{align-self:start;position:sticky;top:30px}
 aside a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
@@ -61,12 +61,13 @@ aside span{font:14px Consolas,monospace;color:var(--muted);margin-right:16px}
 @media(max-width:1050px){
 .hero{background-size:78% auto;background-position:140% center}
 .intro{width:53%}
-.mast{background-size:48% auto}
+.mast{background-size:58% auto}
 .mast p{max-width:52%}
 .highlights a{padding:0 6%}
 }
 @media(max-width:760px){
-.hero,.mast{background-size:112% auto;background-position:center bottom;padding-bottom:57vw}
+.mast{background-size:100% auto;padding-bottom:30%}
+.hero{background-size:112% auto;background-position:center bottom;padding-bottom:57vw}
 .intro,.mast{padding-top:38px;text-align:center;width:100%}
 .intro{padding-bottom:0}
 .intro p,.mast p{margin:auto;max-width:42ch}
@@ -87,3 +88,11 @@ footer{flex-direction:column;text-align:center}
 .guide svg{width:34px;height:34px}
 }
 @media(max-width:370px){.button{padding:10px 8px;font-size:13px}h1{font-size:50px}aside span{display:none}}
+.release{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.release strong{font-size:13px;color:var(--gold);border:1px solid #897447;background:#ffda8110;padding:3px 11px;border-radius:20px}
+@media(max-width:760px){.release{justify-content:center}.release small{letter-spacing:1px;font-size:12px}}
+@media(max-height:550px){aside{position:static}}
+.guide .release{justify-content:flex-start}
+.mast p{max-width:min(44%,46ch)}
+@media(max-width:760px){.mast p{max-width:42ch}}
+@media(max-height:600px){.guide aside{position:static}}

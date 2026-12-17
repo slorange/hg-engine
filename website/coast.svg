@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 218">
+  <title>Moonrise over the Olivine coast</title>
+  <defs>
+    <radialGradient id="dusk" cx="57%" cy="100%" r="76%">
+      <stop stop-color="#eb987e"/><stop offset=".36" stop-color="#856890"/><stop offset=".73" stop-color="#324268"/><stop offset="1" stop-color="#101a2b"/>
+    </radialGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#55759a"/><stop offset="1" stop-color="#172b46"/>
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffe69b" stop-opacity="0"/><stop offset="1" stop-color="#ffe69b" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="edges">
+      <stop stop-color="#101a2b"/><stop offset=".23" stop-color="#101a2b" stop-opacity="0"/>
+      <stop offset=".94" stop-color="#101a2b" stop-opacity="0"/><stop offset="1" stop-color="#101a2b"/>
+    </linearGradient>
+    <path id="star" d="M0-5 1-1 4 0 1 1 0 5-1 1-4 0-1-1Z"/>
+    <path id="pine" d="M0 0l7-14h-4l6-12h-3l5-10 5 10h-3l6 12h-4l7 14z"/>
+    <g id="house">
+      <path fill="#263955" d="M0 0v-14l10-7 10 7V0z"/>
+      <path fill="#15263e" d="M-3-13 10-23 23-13h-5l-8-6-8 6z"/>
+      <path fill="#ffce83" d="M4-10h4v5H4zm8 0h4v5h-4z"/>
+    </g>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0h780v160H0z"/>
+  <g fill="#ffe8af">
+    <path d="M393 30a29 29 0 1 0 30 43 26 26 0 0 1-30-43"/>
+    <use href="#star" x="262" y="65"/><use href="#star" x="460" y="36"/>
+    <use href="#star" x="692" y="67"/><use href="#star" x="541" y="18"/>
+    <circle cx="327" cy="40" r="1.5"/><circle cx="493" cy="73" r="1.5"/>
+    <circle cx="652" cy="26" r="1.4"/><circle cx="210" cy="92" r="1.3"/>
+  </g>
+  <path fill="#f4b397" opacity=".45" d="M256 100h141l-42-4h-54zm148-13h151l-40-4h-76zm39 24h100l-49-4z"/>
+  <path fill="#52577b" d="M0 148l142-54 42 15 55-25 37 25 19-6 64 30 29-11 45 14 67-34 24 9 30-18 68 36 95-48 63 23v58H0z"/>
+  <path fill="#303f63" d="M0 131l158-33 81 30 50-11 67 23 61 4 74-19 28 3 66-25 38 27 78-19 79-12v60H0z"/>
+  <path fill="url(#water)" d="M0 149h780v69H0z"/>
+  <path stroke="#f4bd92" stroke-width="2" d="M362 151h67m-56 5h41m-51 6h40m-19 6h34m-48 7h29m-10 8h17m-30 7h16"/>
+  <path stroke="#8bb0c9" opacity=".65" stroke-width="2" d="M181 174h68m-8 16h41m31-9h27m-56 17h54m87-33h38m-10 13h49m-85 14h39m7-39h32"/>
+  <!-- Ferry and wake -->
+  <path fill="#bcd4dc" d="M185 166h155l-21 3h-61z"/>
+  <g transform="translate(250 166)">
+    <path fill="#17283f" d="M0-11h94L79 0H9zM20-22h52v11H20zM53-34h2v14h-2z"/>
+    <path fill="#e49370" d="M23-30h12v11H23zM55-34l12 3-12 3z"/>
+    <path fill="#e8d6bd" d="M11-20h66l8 9H11zM44-27h22l4 7H44z"/>
+    <path stroke="#334768" stroke-width="4" stroke-dasharray="5 3" d="M16-15h59m-27-8h16"/>
+    <path stroke="#ed986b" stroke-width="2" d="M6-7h80"/>
+  </g>
+  <!-- Beacon and headland -->
+  <path fill="url(#beam)" d="M605 49 412 91 412 126 605 57z"/>
+  <path fill="#223452" d="M450 185l69-31 19-27 78-6 52-22 112 20v99H449z"/>
+  <g transform="translate(605 52)">
+    <path fill="#f4dbb6" d="M-11 10h22l9 65h-40z"/>
+    <path fill="#d47968" d="M-13 25h26l2 13h-30zm-4 28h34l2 13h-38z"/>
+    <path fill="#192941" opacity=".48" d="M3 10h8l9 65H6z"/>
+    <path fill="#182841" d="M-19 6h38v5h-38zM-13 6v-15h26V6zM-17-9 0-20 17-9zM-1-25h2v10h-2zM-4 14h5v7h-5zm0 29h5v7h-5z"/>
+    <path fill="#ffe39a" d="M-10-7h8V5h-8zM1-7h8V5H1z"/>
+    <circle r="21" fill="#ffdc78" opacity=".12"/>
+  </g>
+  <use href="#house" x="548" y="131"/><use href="#house" x="568" y="128"/>
+  <use href="#house" x="628" y="125"/><use href="#house" x="651" y="115"/>
+  <g fill="#15253d">
+    <path d="M0 139l119-16 80 31 35 28 97 36H0zm358 79 125-27 36-20 51-4 51-25 64-7 95-56v139z"/>
+    <use href="#pine" transform="translate(677 135) scale(1.7)"/><use href="#pine" transform="translate(709 126) scale(2.3)"/>
+  </g>
+  <g fill="#101a2b">
+    <path d="M0 150l165 13 64 34 123 21H0zm463 68 93-27 128-19 96-51v97z"/>
+    <use href="#pine" transform="translate(142 175) scale(1.8)"/><use href="#pine" transform="translate(181 187) scale(1.3)"/>
+    <use href="#pine" transform="translate(207 198) scale(.9)"/><use href="#pine" transform="translate(626 185) scale(1.3)"/>
+    <use href="#pine" transform="translate(657 185) scale(2.1)"/><use href="#pine" transform="translate(704 174) scale(2.9)"/>
+  </g>
+  <path fill="url(#edges)" d="M0 0h780v218H0z"/>
+</svg>
