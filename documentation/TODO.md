@@ -16,6 +16,9 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Vermilion** - Check the Mart and pier dialogue on a Kanto start. Keep the southern house’s distant-town line. Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip.
+- **S.S. Aqua** - Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
+- **Diglett’s Cave** - Check Brock before and after the Boulder Badge at different times. Decline the Bonsly trade for a photo, then trade for Thunder Fang Rhyhorn. Confirm photos still work on reentry, no second trade or phone prompt appears and Brock remains in Pewter Gym.
 - **Copycat** - Return the doll and check that the Mind Plate joke scrolls through "too!" before "Hehe! Just kidding!" appears on its own page.
 - **Silph Co.** - Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
 - **Magnet Train** - On separate saves take the first ride from Saffron and Goldenrod before meeting Copycat. Check normal ticket dialogue, no Power Plant announcement and successful travel both ways. Check the outdoor directions in Saffron on a Kanto start.

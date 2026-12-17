@@ -1256,7 +1256,9 @@ See [Future-7](DESIGN-FUTURE.md#future-7-trainer-party-improvements) for the tra
 
 **Who to talk to:** pier **ticket** seaman only for boarding — Olivine zone_event **240** obj **2** (scriptId **3**); Vermilion **386** obj **1** (scriptId **2**). Other pier sailors use empty or facing-only scripts (no dialogue). After the ticket flow, the **gangplank** sailor (scriptId **1** on ship maps **330** / **387**) walks you aboard.
 
-**Onboard first voyage:** With **235** kept set at embark, ship OnLoad (**156** / related) skips the forced captain announcement / missing-girl **mandatory** flow. **Optional:** vanilla cabin NPCs (engine-room sailor, etc.) may still offer the fetch quest if you talk to them; **disembark warps work without completing it** — acceptable for open-world v1; full quest strip not done.
+**Optional ship events.** `scripts/build/patch_vermilion_story.py` keeps the ticket check and uses the normal passenger roster from both ports. Deck **156** maps fresh and legacy arrival states **0/7** to **1** in **0x40CB**. Boarding and disembarking preserve hide-and-seek **4**, reunion **5** and reward claimed **6**. Captain **157** gives a clue or Plate lore only. Grandfather **161** gives one Ability Patch and allows a Bag-full retry. The B1F duty sailor (event **300**, object **1**) shares flag **538** with the sleeping sailor. Both battle exits in **158** leave the search state alone.
+
+**Diglett’s Cave.** Script **5** keeps the photo return hook, shows Brock after the Boulder Badge and routes his talk directly to the original trade and photo scripts. Flag **357** records the trade. Pewter Gym **752** independently keeps Brock available.
 
 **Pret refs:** `scr_seq_0152_P01R0101.s` (pier), `scr_seq_0153_P01R0102.s` (`scr_seq_P01R0102_000` gangplank), `scr_seq_0154_P01R0103.s`, `scr_seq_0155_P01R0104.s`; msg **256** gangplank block line.
 

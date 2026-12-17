@@ -68,7 +68,7 @@ These include:
 
 ## SS Aqua (Olivine ↔ Vermilion)
 
-Mom grants S.S. Ticket; pier ticket sailors allow boarding **every day of the week**; crossing completes with the vanilla missing-girl arc being optional.
+Mom gives the Trainer the S.S. Ticket. The ship sails both ways every day. Passengers can leave without completing the sailor battle or the granddaughter’s hide-and-seek game. The grandfather gives one Ability Patch for finding her, and the search carries over between voyages. The captain shares a hint about Plates scattered across both regions and gives no items.
 
 ## Abra fast travel
 
@@ -92,6 +92,8 @@ Before [Wilds-1](DESIGN-WILDS.md#wilds-1-starting-city-distance-based-wild-level
 If you don’t qualify, the guard explains the requirement and moves you back one step. Once you qualify, you can walk through without interruption or talk to the guard for confirmation.
 
 **Cerulean Cave** opens to Pokémon League Champions under the same rule as Mt. Silver. Defeating Blue alone does not grant access.
+
+After earning the Boulder Badge, Trainers can meet Brock in Diglett’s Cave at any time. He offers a Thunder Fang Rhyhorn for Bonsly once. Declining the trade or having already traded lets Trainers take a photo with him. Brock remains available at Pewter Gym.
 
 **Route 2** connects Viridian City to Vermilion City through Diglett’s Cave before the second badge. The northern shortcut to Pewter City still requires Cut. Until then, Trainers travel through Viridian Forest.
 

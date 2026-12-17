@@ -16,6 +16,7 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 | [Future-8. Dynamic battle rosters](#future-8-dynamic-battle-rosters) |
 | [Future-10. Living trainers & interactions](#future-10-living-trainers--interactions) |
 | [Future-12. Legendary and Mythical Pokémon](#future-12-legendary-and-mythical-pokémon) |
+| [Future-13. Website](#future-13-website) |
 | [Future-14. Other potential changes](#future-14-other-potential-changes) |
 | [Priority](#priority) |
 
@@ -245,6 +246,14 @@ Cresselia and Darkrai are tied to a moon event. Its timing and encounter details
 
 ---
 
+# Future-13. Website
+
+Create a dedicated static website for Pokémon Wandering Heart, hosted for free through GitHub Pages. The website should include a homepage introducing the game, a list of major features, a changelog, and an integrated browser-based ROM patcher using Rom Patcher JS. Players should be able to patch their ROM directly on the website without downloading additional software.
+
+The website should also include searchable documentation covering Pokémon stats, level-up movesets, evolutions, encounter information, and other modified game mechanics. Wherever possible, documentation data should be generated directly from the game source to keep it accurate and up to date with each release. Keep the website simple, mobile-friendly, and entirely client-side, with no backend or accounts required.
+
+---
+
 # Future-14. Other potential changes
 
 Ideas that do not have their own `Future-*` section yet.
@@ -268,6 +277,7 @@ Ideas that do not have their own `Future-*` section yet.
 - **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
 - **New key items** - reusable Escape Rope, toggleable Repel
 - **More frequent Headbutt & Fishing encounters**
+- For the Vermillion City construction site, we could add a way to gift them fighting types to help, and get rewards.
 
 ## Portable PC in Pokémon selection
 
@@ -298,5 +308,6 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
 | [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | Partially implemented |
 | [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |
+| [Future-13](#future-13-website) Website | 5 | 3 | 4 | 3 | 2 | 2 | — |
 | [Future-4](#future-4-map-editing--world-connectivity-wishlist) Map connectivity | 2 | 4 | 2 | 4 | 1 | 3 | — |
 | [Future-2](#future-2-full-moon-system) Full moon | 1 | 1 | 1 | 2 | 2 | 1 | — |
