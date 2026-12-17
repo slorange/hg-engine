@@ -949,7 +949,7 @@ The first win opens the fences and removes all six collision objects (**0–5**)
 
 **Status:** level band and **species** stage adjust verified in-game (Sep 2026) — e.g. authored Alakazam → Abra/Kadabra at low caps; Gym Leader cap enabled. **Moves at scaled level:** fixed ([KB-16](#kb-16--encounter-moves-not-rebuilt-after-specieslevel-change)). Gym trainers use the ordinary level band and the Gym type filters in [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties).
 
-**Design:** [Battle-2](DESIGN-BATTLES.md#cap-ladder) — badge count → cap `10 + 4×badges` (max **80** at 16 badges). Ordinary trainers: uniform random level in **`[cap−4, cap]`**. Gym Leaders: **every slot at cap exactly**. Trainers never exceed **80** (Champion uncap does not apply to NPCs). Generated parties / dynamic battles: [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties), [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters).
+**Design:** [Battle-2](DESIGN-BATTLES.md#cap-ladder) — `GetTrainerLevelCap` follows the player ladder through 15 badges. At 16 badges the trainer cap is **75** except for Victory Road Silver (264, 268, 272) and League teams (244–247, 418, 701–705), who use **80**. Lance in Dragon’s Den shares the Champion class but uses **75**. Ordinary trainers: uniform random level in **`[cap−4, cap]`**. Gym Leaders: **every slot at cap exactly**. Trainers never exceed **80** (Champion uncap does not apply to NPCs). Generated parties / dynamic battles: [Battle-5](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties), [Future-8](DESIGN-FUTURE.md#future-8-dynamic-battle-rosters).
 
 | Feature | Toggle | Where |
 |---------|--------|--------|

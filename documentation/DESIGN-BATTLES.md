@@ -64,8 +64,8 @@ Level caps follow **badge progression**, not map position ([World-0](DESIGN-WORL
 
 Formula (badges 0–15): `cap = 10 + 4 × badges_earned`
 
-- **16 badges → cap 80** — a **+10** step.
-- **Champion → player cap removed** (progression toward 100). Regular trainers still capped at 80
+- **16 badges → player cap 80**. The trainer cap rises to 75, with level 80 reserved for Silver on Victory Road, the Elite Four and Lance at the League, including League rematches.
+- **Champion → player cap removed** (progression toward 100). Trainer caps stay the same.
 
 | Badges earned | Player cap | Ordinary trainers | Stronger trainers |
 | ------------- | ---------- | ----------------- | ----------- |
@@ -74,7 +74,7 @@ Formula (badges 0–15): `cap = 10 + 4 × badges_earned`
 | 2 | 18 | 14–18 | 18 |
 | … | … (+4) | … (cap−4 to cap) | … (at cap) |
 | 15 | 70 | 66–70 | 70 |
-| 16 | 80 | 76–80 | 80 |
+| 16 | 80 | 71–75 | 75, or 80 for the exceptions above |
 
 Ordinary trainers: uniform random level in **`[cap − 4, cap]`**. Stronger trainers fight at **cap** and use the stronger evolution-stage rules. This includes Gym Leaders and their rematches, Elder Li, the Elite Four, the Champion, the Kimono Girls, Silver, Eusine, and Kiyo.
 

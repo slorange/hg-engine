@@ -75,6 +75,22 @@ enum {
     TRAINER_ID_EUSINE = 498,
 };
 
+static u8 GetTrainerLevelCap(u8 badgeCount, u32 trainerId)
+{
+    if (badgeCount < 16)
+        return GetPlayerLevelCapForBadges(badgeCount);
+
+    // Match specific battles so Silver and Lance still scale normally elsewhere.
+    switch (trainerId) {
+    case 264: case 268: case 272: // Victory Road Silver, all starter variants
+    case 244: case 245: case 246: case 247: case 418: // League
+    case 701: case 702: case 703: case 704: case 705: // League rematches
+        return 80;
+    default:
+        return 75;
+    }
+}
+
 /**
  *  @brief pick a uniform random level in [floor, ceiling] inclusive
  */
@@ -678,7 +694,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             gf_srand(playerId ^ ((u32)bp->trainer_id[num] * 0x9E3779B9u) ^ ((u32)badgeCount * 0x85EBCA6Bu));
         }
 #endif
-        trainerLevelCap = GetPlayerLevelCapForBadges(badgeCount);
+        trainerLevelCap = GetTrainerLevelCap(badgeCount, bp->trainer_id[num]);
         trainerLevelFloor = trainerLevelCap - 4;
 #if defined(STRONGER_TRAINER_CAP_LEVEL)
         usesExactCap = strongerTrainer;
