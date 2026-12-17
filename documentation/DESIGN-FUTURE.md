@@ -9,8 +9,7 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 
 | Section |
 | ------- |
-| [Future-2. Full Moon system](#future-2-full-moon-system) |
-| [Future-3. Unlimited learned moves](#future-3-unlimited-learned-moves) |
+| [Future-1. Pokémon balance](#future-1-pokémon-balance) |
 | [Future-4. Map editing — world connectivity wishlist](#future-4-map-editing--world-connectivity-wishlist) |
 | [Future-7. Trainer party improvements](#future-7-trainer-party-improvements) |
 | [Future-8. Dynamic battle rosters](#future-8-dynamic-battle-rosters) |
@@ -22,46 +21,34 @@ Deferred systems and wishlist items. **Sections are not listed in intended imple
 
 ---
 
-# Future-2. Full Moon system
+# Future-1. Pokémon balance
 
-A full-moon system should be a meaningful world feature — not only a hook for Moon Ball mechanics.
+Aim to give each Pokémon a niche or a stretch of the game where it shines. A single-stage Pokémon can be a great early catch because it starts strong, then fall behind as other Pokémon evolve. A specialist might earn a party slot for one tough Gym. Neither needs to stay competitive through the League.
 
-Possible system:
+Some Pokémon are memorable because of a gimmick or a joke. Keep that identity intact, even if it leaves them weak in most battles.
 
-- full moon every X in-game days;
-- lasts several nights;
-- special encounters;
-- NPC dialogue/world changes;
-- quests/events;
-- potentially special legendary/mythical content;
-- Darkrai/Lunala-related content depending on generation scope;
-- **Ursaring → Ursaluna** (or equivalent full-moon evolution hook for cross-gen lines).
+## Stats and abilities
 
-Do not implement Moon Ball capture rules without this broader system.
+Compare Pokémon that compete for the same role at the [badge level caps](DESIGN-BATTLES.md#battle-2-badge-level-caps) where each is meant to shine. Prioritize Pokémon that struggle even in their intended role. A physical attacker with no good physical moves may need a better learnset. A slow support Pokémon that rarely survives long enough to act may need more bulk or a different ability.
 
-### Moon Ball
+Adjust individual stats, base stat totals and abilities where needed. Preserve distinctive strengths and weaknesses. Check that a species can fulfil its basic role with a regular ability before counting on a hidden ability.
 
-**8×** against every member of an evolutionary family containing a Moon Stone evolution.
+## Moves and learnsets
 
-During a full moon: **8× against all Pokémon** — niche normally, strong general-purpose ball during the event.
+- **Type coverage** — Give every type viable early-, mid- and late-game attacks. Check physical and special options separately, especially for types where most attacks favour one category.
+- **Move balance** — Review weak 20-power attacks for a power increase or a useful secondary effect. Account for multi-hit moves, priority and Technician before increasing damage. Consider whether Grass or Bug better suits Cut and which Pokémon would gain or lose a same-type attack bonus.
+- **Level-up moves** — Give attackers a reliable same-type move that suits their better attacking stat while they’re meant to shine. Check what a newly caught Pokémon actually knows at several levels, including immediately after evolution.
+- **Coverage and utility** — Give families a few ways to handle difficult matchups through coverage, status or support moves. Check whether players can access those options from different starting cities without relying on a particular Gym reward.
 
-### Open design questions
+## Evolution timing
 
-- Full-moon calendar cadence and duration.
-- Which encounters, NPCs, and quests change during the event.
-- Moon Ball crafting source (Apricorn colour TBD).
+Review how long each stage stays useful between [badge level caps](DESIGN-BATTLES.md#battle-2-badge-level-caps). Start with Ponyta, which normally evolves into Rapidash at level 40. Compare an earlier level against the existing [Fire Stone shortcut](DESIGN-ITEMS.md#items-3-evolution-methods-trade--stones) at level 33. Consider whether Ponyta needs an earlier evolution or a better move during the wait. On the flipside, Magikarp may need a higher evolution level. Prefer buffs over nerfs but 540 BST at level 20 (15 with waterstone) is crazy.
 
----
+## Encounter rarity and trainer battles
 
-# Future-3. Unlimited learned moves
+Match [encounter rarity](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle) roughly to the strength of the stage players can catch. A common weak first stage can reward long-term investment even when its final evolution is powerful. Check whether another starting city lets players catch that final stage unusually early.
 
-Long-term desired design:
-
-> **Pokémon retain every move they learn rather than being restricted to four moves.**
-
-Learning a fifth move does not require permanently forgetting a previous one — genuinely more than four stored moves, not merely picking four before each battle from a larger list.
-
-Expected to be technically difficult. Potentially affected: Pokémon data structures, save format, box storage, battle and move-selection UI, AI, move learning, evolution, scripts, and HGSS/HG-Engine assumptions.
+Review the same changes on [generated trainer and Gym teams](DESIGN-BATTLES.md#battle-5-generated-trainer--gym-parties). In particular, check whether an earlier evolution or stronger move gives a common opponent an advantage that few early teams can answer.
 
 ---
 
@@ -85,13 +72,10 @@ Expand caves into a connected underground travel network.
 
 Johto caves should function as a secondary transportation network, not isolated one-off dungeons. Preserve dungeon identity — not one indistinguishable tunnel system.
 
-## New surface / water connections
+## New connections
 
 - Water route: Route 40 / Whirl Islands ↔ Goldenrod Harbor.
 - Route: Olivine ↔ National Park.
-
-## Kanto connections
-
 - Viridian City ↔ Route 16.
 - South of Mt. Moon: Route 3 ↔ Route 4; branch south toward Celadon City.
 - Water route: Route 27 ↔ Route 21.
@@ -262,26 +246,34 @@ The website should also include searchable documentation covering Pokémon stats
 
 Ideas that do not have their own `Future-*` section yet.
 
-- **Viridian Trainer House** — revisit the daily practice battles, Battle Point rewards and Pokéwalker opponents. Consider how the facility could support repeat battles with local Trainers or Silver.
-- **Starting city and starter selection** — move both choices from Mom’s script to Oak’s intro so players make them before waking up.
-- **Portable resting** — consider a tent, sleeping bag, or camping system that lets players rest outside towns to advance time.
-- **Move Tutor** — make special move tutoring available from any Pokémon Center through the [shared hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub).
-- **Specialty Trader** — let players exchange items or currencies for selected rewards through the [shared hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). Inventory and pricing TBD.
-- **Game Corner Coin income** — [prize menus](DESIGN-DATA.md#data-1-game-corner-prize-pools) work today and all prizes cost 50 Coins during playtesting. Players currently earn Coins through **Voltorb Flip**. Potential sources include buying Coins for ¥, trainer payouts, the Amulet Coin, Voltorb Flip changes, and department-store bundles. Exchange rates, UI, and tiered prize pricing are TBD.
-- **Move balance** — every type needs viable early-, mid-, and late-game attacks; consider thematic type changes (e.g. Cut → Grass or Bug) and buffs to weak 20 BP moves.
-- **Pokémon learnsets** — every species should have appropriate STAB through progression plus some coverage options.
-- **Evolution levels** — review evolution levels. Ponyta → Rapidash at level 40 is tragic
-- **Pokémon balance** — every species reasonably viable; encounter rarity roughly reflects power; adjust BST, abilities, and learnsets as needed.
-- **Battle AI** — Complete overhaul
-- **Seperate Blackthorn and Battle Frontier shops** — give each shop its own inventory so Blackthorn’s themed stock can change independently of the Battle Frontier.
-- Other Misc notes in [SCRATCHPAD.txt](SCRATCHPAD.txt)
-- **Precision Ball** — increased catch rate when the target has exactly **1 HP** remaining.
-- **Weather Ball** — increased catch rate during active weather (rain, sun, hail, sandstorm).
-- **Pokédex Ball** — catch rate scales with **Pokédex completion percentage**.
-- **Reversal Ball** — catch multiplier rises as the species' **base catch rate** falls (rarer species easier to catch).
 - **New key items** - reusable Escape Rope, toggleable Repel
-- **More frequent Headbutt & Fishing encounters**
+- Pokedex needs to only show mons that are in the game.
+- **Starting city and starter selection** — move both choices from Mom’s script to Oak’s intro so players make them before waking up.
+- **Game Corner Coin income** — Currently all prizes cost 50 Coins. Players currently earn Coins through **Voltorb Flip**. Add option to buy Coins for ¥. Consider making Amulet Coin (and Payday Move) drop Coins instead of increased ¥.
+- **Move Tutor** — get a complete list of available Move Tutors and make a Pokemon Center guy that teaches all of them for a fee. Current move tutors stay in their vanilla locations as a free option
+- **Specialty/Discount/Daily Trader** — let players exchange items or currencies for selected rewards through the [shared hub](DESIGN-WORLD.md#world-5-shared-pokémon-center-hub). Inventory and pricing TBD.
+- **Battle AI** — Complete overhaul
+- **Portable resting** — consider a tent, sleeping bag, or camping system that lets players rest outside towns to advance time.
 - For the Vermillion City construction site, we could add a way to gift them fighting types to help, and get rewards.
+- **Viridian Trainer House** — revisit the daily practice battles, Battle Point rewards and Pokéwalker opponents. Consider how the facility could support repeat battles with local Trainers or Silver.
+- Other Misc notes in [SCRATCHPAD.txt](SCRATCHPAD.txt)
+
+## Apricorn recipes and new Poké Balls
+
+Expand [Apricorn crafting](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-rebalance) so each Ball requires a distinct combination of Apricorns. Match the ingredients to the Ball’s colours where possible. For example:
+
+- **Dusk Ball** — 2 Black + 1 Green
+- **Dream Ball** — 1 Red + 1 Pink + 1 Purple
+- **Fast Ball** — 2 Red + 1 Yellow
+- **Quick Ball** — 2 Blue + 1 Yellow
+- **Love Ball** — 3 Pink
+
+Choose recipes for the new Balls after reviewing which colours the existing recipes use least.
+
+- **Precision Ball** — Increased catch rate when the target has exactly **1 HP** remaining.
+- **Weather Ball** — Increased catch rate during rain, sun, hail or a sandstorm.
+- **Pokédex Ball** — Catch rate increases with the player’s **Pokédex completion percentage**.
+- **Reversal Ball** — The lower the species’ **base catch rate**, the higher the Ball’s multiplier.
 
 ## Portable PC in Pokémon selection
 
@@ -302,7 +294,7 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | **Score** | Vision + Excitement + Uniqueness + Presence − 2×Difficulty. |
 | **Vision** | How much the road-trip identity needs this. A **5** means the hack is about it. |
 | **Excitement** | How much we want to work on it. |
-| **Difficulty** | Expected effort and risk. Higher is harder. Only unlimited moves is a **5**. Subtracted twice in the total. |
+| **Difficulty** | Expected effort and risk. Higher is harder. Subtracted twice in the total. |
 | **Uniqueness** | How unlike other romhacks this is. A **1** is common hack craft. |
 | **Presence** | How often a player feels it on a normal run. A **1** is a single side track; a **5** shows up every session. |
 
@@ -311,7 +303,6 @@ Working scores for what to build next. [Future-14](#future-14-other-potential-ch
 | [Future-8](#future-8-dynamic-battle-rosters) Dynamic rosters | 10 | 5 | 3 | 4 | 5 | 5 | Partially implemented |
 | [Future-10](#future-10-living-trainers--interactions) Living trainers | 9 | 5 | 4 | 4 | 4 | 4 | — |
 | [Future-7](#future-7-trainer-party-improvements) Trainer party improvements | 7 | 3 | 2 | 1 | 1 | 3 | Partially implemented |
-| [Future-3](#future-3-unlimited-learned-moves) Unlimited moves | 6 | 3 | 3 | 5 | 5 | 5 | — |
 | [Future-13](#future-13-website) Website | 5 | 3 | 4 | 3 | 2 | 2 | — |
+| [Future-1](#future-1-pokémon-balance) Pokémon balance | 4 | 3 | 2 | 3 | 1 | 4 | — |
 | [Future-4](#future-4-map-editing--world-connectivity-wishlist) Map connectivity | 2 | 4 | 2 | 4 | 1 | 3 | — |
-| [Future-2](#future-2-full-moon-system) Full moon | 1 | 1 | 1 | 2 | 2 | 1 | — |

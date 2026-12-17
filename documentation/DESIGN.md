@@ -17,6 +17,7 @@
 | [DESIGN-STORY.md](DESIGN-STORY.md) | `Story-*` | Intro (Story-1/2), script policy (Story-3) |
 | [DESIGN-DATA.md](DESIGN-DATA.md) | `Data-*` | Shop inventories, TM and prize pools, evolution reference lists |
 | [DESIGN-FUTURE.md](DESIGN-FUTURE.md) | `Future-*` | Deferred addons |
+| [DESIGN-ARCHIVE.md](DESIGN-ARCHIVE.md) | `Archive-*` | Shelved design ideas |
 | [CHANGELOG.md](../CHANGELOG.md) | — | Shipped behavior vs vanilla (player-facing; no doc links) |
 | [TODO.md](TODO.md) | — | **Release blockers** — known bugs, vanilla cleanup, Gym gates, intro/home gaps (not Future scope) |
 | [HACK-NOTES.md](HACK-NOTES.md) | — | Implementation recipes (see `.cursor/rules/agents.mdc`) |
@@ -27,6 +28,6 @@
 
 **Initial Release:** Pick a starting city and a starter, then play through a stripped-down HGSS where major story gates and fetch quests are gone or shortened. Wild levels scale with distance from the starting city, and trainer levels scale with your badge progress. Post-battle healing and no items from either side for fair battles, full-party EXP and EVs to reduce grinding, and badge-based level caps to ensure difficulty. HMs awarded by Gym leaders rather than quests. Shops sell renewable TMs and evolution items. The playable dex is Generations I–IV plus a few additions.
 
-**Future Plans:** Expand **wild ecology** to all encounter methods and save persistence ([Wilds-6](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle) grass PoC in release); **generated trainer and Gym parties** and smarter Gym scaling; **living trainers** who move and rematch; **dynamic battles** where you pull from the full PC instead of a fixed party of six; a faster **day/night clock** and **Apricorn crafting** economy; **unlimited moves** and **map connectivity** edits — see [DESIGN-FUTURE.md](DESIGN-FUTURE.md). Release blockers are tracked in **TODO.md** (document map).
+**Future Plans:** Expand **wild ecology** to all encounter methods and save persistence ([Wilds-6](DESIGN-WILDS.md#wilds-6-per-save-wild-ecology-shuffle) grass PoC in release); **generated trainer and Gym parties** and smarter Gym scaling; **living trainers** who move and rematch; **dynamic battles** where you pull from the full PC instead of a fixed party of six; a faster **day/night clock** and **Apricorn crafting** economy; **map connectivity** edits — see [DESIGN-FUTURE.md](DESIGN-FUTURE.md). Release blockers are tracked in **TODO.md** (document map).
 
 ---
