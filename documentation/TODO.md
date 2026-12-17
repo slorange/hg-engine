@@ -17,6 +17,7 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
 - **Routes 11 and 12** - Check the gate guard’s Route 2 directions, both outdoor signs, Cameron and Fisherman Barney’s post-battle line. Enter and leave the fishing house freely. Verify the single indoor guru gives the Old Rod first, counts down to the Good and Super Rods at 5 and 15 Water families, shares progress with other gurus and never duplicates a rod.
+- **Viridian Forest and Azalea Gym** - Enter the forest from both ends before and after earning the Hive Badge. Check Bugsy appears only after the badge, including before becoming Champion, mentions Leafeon and Ilex Forest, and never offers a phone number. On Thursday and another day, verify the Gym puzzle, first battle and rematch remain available.
 - **Cinnabar and Seafoam Gym** - Check Blaine is always in the Gym, including on Tuesday and Thursday, and absent on Cinnabar before the Volcano Badge. Check the six-Trainer puzzle, updated guide, TM choice and rematch. After earning the badge, try the Flame Plate with a full Bag, then retry. Check his farewell, same-visit photo, disappearance after reentry and no duplicate reward. Test the two signs and ferry.
 - **Seafoam B4F and Routes 20–21** - Check Articuno is absent at nine badges and present at ten without Champion status. Verify level 50, fleeing and returning, losing, knockout and Hall of Fame respawn, and permanent absence after capture. Check Lori’s introduction on Route 20 and Tyson’s post-battle line on Route 21.
 - **Celadon Condominiums** - Visit Game Freak with no badges, check for no forced scene and get GB Sounds once. Check the rooftop story by day and at night using the in-game clock, including a full Bag and Spell Tag retry. Walk behind the house to the northeast Poké Ball with six Pokémon, then return with room. Verify a level 10 Eevee joins directly and the ball stays gone after reentry and reload.
@@ -69,7 +70,7 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - Johto has 17 locations, to Kanto's 6 (and one in between)
 
 ### Arceus Plate Locations
-- Finalize and place Flame, and Sky. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- Place the final Plate, Sky, outside Mt. Silver. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
 
 ## Additional Cleanup
 - All references to starting in Newbarktown

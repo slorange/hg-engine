@@ -627,7 +627,7 @@ FLAG_UNK_25F                                              equ 607
 FLAG_UNK_260                                              equ 608
 FLAG_HIDE_ROUTE_11_SNORLAX                                equ 609
 FLAG_UNK_262                                              equ 610
-FLAG_UNK_263                                              equ 611
+FLAG_HIDE_VIRIDIAN_FOREST_BUGSY                           equ 611
 FLAG_HIDE_ROUTE_10_LT_SURGE                               equ 612
 FLAG_UNK_265                                              equ 613
 FLAG_HIDE_FUCHSIA_GYM_LASS_LINDA_REVEALED                 equ 614

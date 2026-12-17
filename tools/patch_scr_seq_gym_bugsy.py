@@ -2,12 +2,13 @@
 """Patch Azalea Gym Bugsy (scr_seq 869): badge-count HM + TM choice.
 
 MAP_T23GYM0102 is the playable Azalea interior. Leader = slot 1 (script 2).
-Level scripts member 642 starts 02 11 00 → on-transition script 17 = slot 16. Leave it vanilla.
+Level scripts member 642 starts 02 11 00 → on-transition script 17 = slot 16. Keep the puzzle setup and always show Bugsy.
 Entrance map T23GYM0101 is scr_seq 868 and has no battle.
 """
 
 from __future__ import annotations
 
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -63,9 +64,16 @@ def main(argv: list[str]) -> int:
     target = Path(argv[1])
     vanilla = load_vanilla_member()
 
+    # Keep the spider puzzle initializer, bypass the weekday and phone schedule.
+    slot = 16 * 4
+    init = slot + 4 + struct.unpack_from("<i", vanilla, slot)[0]
+    if not vanilla.startswith(struct.pack("<4H", 326, 142, 34, 0x4001), init):
+        raise ValueError("Unexpected Azalea Gym initializer")
+    struct.pack_into("<3H", vanilla, init + 2, 31, 746, 2)
+
     if not config_flag("GYM_BADGE_COUNT_FIELD_REWARDS"):
         target.write_bytes(vanilla)
-        print(f"GYM_BADGE_COUNT_FIELD_REWARDS disabled; left vanilla scr_seq in {target}")
+        print(f"GYM_BADGE_COUNT_FIELD_REWARDS disabled; kept vanilla battle in {target}")
         return 0
 
     SLOT_BIN.parent.mkdir(parents=True, exist_ok=True)

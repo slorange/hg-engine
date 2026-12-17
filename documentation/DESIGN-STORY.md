@@ -74,6 +74,8 @@ Oak welcomes Trainers from either region, evaluates the Pokédex and offers phot
 
 The sign outside Red’s house reads “A Trainer’s Home” so it also fits a Pallet start. Daisy grooms one Pokémon per day at any hour. After seven groomings, talk to her again on a day she has groomed a Pokémon to get Blue’s phone number. Blue is available in Viridian Gym from the start, and his challenge assumes no previous meeting on Cinnabar Island or victories in Johto.
 
+After earning the Hive Badge, Trainers can meet Bugsy in Viridian Forest any day. He explains that Eevee can evolve into Leafeon there just as it can in Ilex Forest. Bugsy remains available in Azalea Gym.
+
 ## Route Cut on travel routes — remove
 
 Players should reach cities and gyms without Cut on main through-routes when HMs come from Gym Leaders ([World-3](DESIGN-WORLD.md#world-3-hms-and-field-moves)). Gym-adjacent Cut trees (Surge, Erika) and selected travel paths (Ilex Forest main path, Route 35) are removed. Optional side areas still use Cut.

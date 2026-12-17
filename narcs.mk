@@ -753,6 +753,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_vermilion_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_celadon_story.py
+$(SCR_SEQ_NARC): tools/patch_scr_seq_gym_bugsy.py
 $(SCR_SEQ_NARC): scripts/build/patch_cinnabar_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lavender.py
 $(SCR_SEQ_NARC): scripts/build/patch_saffron.py tools/patch_scr_seq_train.py
