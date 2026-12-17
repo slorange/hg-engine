@@ -284,16 +284,16 @@ The full plan distributes **17 Plates** across Johto and Kanto, including the Pi
 - **Icicle** — Ice Path 1F, where Waterfall used to be
 - **Draco** — the elder in Dragon’s Den
 - **Dread** — the man in Dark Cave
-- **Earth** — beside the broken radio in the hidden room behind Tohjo Falls. The Plate can be collected independently of Celebi’s time-travel event.
-- **Stone** — in the western of the two item balls reached by Rock Climb on Rock Tunnel B1F.
-- **Zap** — the Power Plant Manager gives it once after the Trainer catches or defeats Zapdos. Before ten badges he describes intermittent trouble with the generator. At ten badges he tells the Trainer the Pokémon is outside. Trainers can battle Zapdos before speaking to him.
-- **Spooky** — Mr. Fuji in Lavender Town’s House of Memories gives the Plate once when the first conscious Pokémon in the party has at least 220 friendship.
-- **Mind** — Copycat in Saffron asks the Trainer to retrieve her Clefairy doll from the Vermilion Pokémon Fan Club. Returning the doll earns the Mind Plate once. The quest is independent of the Magnet Train Pass, Steven and the roaming Pokémon.
+- **Earth** — Hidden room behind Tohjo Falls
+- **Stone** — Rock Climb gated in Rock Tunnel
+- **Zap** — Power Plant Manager after Zapdos is caught/defeated
+- **Spooky** — Mr. Fuji if lead mon has 220 friendship
+- **Mind** — Copycat quest
+- **Toxic** — Cycling Road Biker Challenge
 
 ### Proposed Plate locations
 
 - **Flame** — Burned Tower or Seafoam
-- **Toxic** — Route 13/14
 - **Sky** — Outside Mt. Silver
 
 ### Held Item Buff

@@ -13382,7 +13382,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "We’re fearless highway stars!\\r",
+                .text = "Are you here to take on the\\nCycling Road Biker Challenge?\\r",
             },
             {
                 .type = TRMSG_LOSE,

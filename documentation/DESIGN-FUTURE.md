@@ -177,6 +177,8 @@ Give opponents a collection larger than their committed roster and have the AI c
 
 Ordinary Pokémon trainers should not primarily exist as static NPCs permanently staring at a single tile waiting for the player.
 
+Keep the 11 Bikers on Route 17 and Charles on Route 18 as permanent opponents for the [Cycling Road Biker Challenge](DESIGN-WORLD.md#plate-research). Their parties still use the Biker class’s Poison and Steel pool. Preserve each rider’s defeat record so earlier wins count.
+
 Trainers are intended to create the illusion of a population travelling through Johto and Kanto on Pokémon journeys of their own.
 
 They can:

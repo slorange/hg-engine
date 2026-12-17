@@ -6,6 +6,10 @@
 .include "armips/include/soundeffects.s"
 .include "armips/include/vars.s"
 
+.equ BIKER_CHARLES, 312
+.equ ITEM_TOXIC_PLATE, 304
+.equ ROUTE_18_MESSAGES, 358
+
 .create "build/a012/2_953", 0
 
 /* Trainer   0 */ scrdef scr_seq_0953_normalTrainer
@@ -801,6 +805,8 @@ _0C2F:
 	compare VAR_SPECIAL_RESULT, 1
 	call_if_eq _0DCF
 	settrainerflag VAR_TEMP_x4012
+	compare VAR_TEMP_x4012, BIKER_CHARLES
+	goto_if_eq CyclingRoadChallenge
 	releaseall
 	end
 
@@ -814,6 +820,8 @@ _0C7F:
 	end
 
 _0C9C:
+	compare VAR_SPECIAL_x8004, BIKER_CHARLES
+	goto_if_eq CyclingRoadChallenge
 	compare VAR_TEMP_x4010, 255
 	goto_if_eq _0CE0
 	get_phone_book_rematch VAR_TEMP_x4010, VAR_SPECIAL_RESULT
@@ -1013,6 +1021,8 @@ _0F0A:
 	copyvar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	settrainerflag VAR_SPECIAL_x8004
 	scrcmd_317 0
+	compare VAR_SPECIAL_x8004, BIKER_CHARLES
+	goto_if_eq CyclingRoadChallenge
 	call _0D9F
 	compare VAR_SPECIAL_RESULT, 1
 	call_if_eq _0DCF
@@ -1130,6 +1140,61 @@ _1161:
 
 _1176:
 	white_out
+	releaseall
+	end
+
+// All three entries require a win over Charles. Count the eleven Route 17
+// trainers from their existing defeat flags, including wins on older saves.
+CyclingRoadChallenge:
+	goto_if_set FLAG_GOT_CYCLING_ROAD_TOXIC_PLATE, _0CE0
+	setvar VAR_SPECIAL_x8000, 0
+	call_if_not_defeated 313, CountBiker // Reese
+	call_if_not_defeated 314, CountBiker // Joel
+	call_if_not_defeated 315, CountBiker // Glenn
+	call_if_not_defeated 572, CountBiker // Dale
+	call_if_not_defeated 573, CountBiker // Jacob
+	call_if_not_defeated 574, CountBiker // Aiden
+	call_if_not_defeated 575, CountBiker // Dan
+	call_if_not_defeated 576, CountBiker // Theron
+	call_if_not_defeated 577, CountBiker // Markey
+	call_if_not_defeated 578, CountBiker // Teddy
+	call_if_not_defeated 579, CountBiker // Ernest
+	compare VAR_SPECIAL_x8000, 0
+	goto_if_eq BikerReward
+	compare VAR_SPECIAL_x8000, 1
+	goto_if_eq OneBikerLeft
+	TextNumber 0, VAR_SPECIAL_x8000
+	msgbox_extern ROUTE_18_MESSAGES, 1
+	goto BikerFinish
+
+CountBiker:
+	addvar VAR_SPECIAL_x8000, 1
+	return
+
+OneBikerLeft:
+	msgbox_extern ROUTE_18_MESSAGES, 2
+	goto BikerFinish
+
+BikerReward:
+	goto_if_no_item_space_2 ITEM_TOXIC_PLATE, 1, BikerBagFull
+	msgbox_extern ROUTE_18_MESSAGES, 3
+	wait_button
+	closemsg
+	giveitem_no_check ITEM_TOXIC_PLATE, 1
+	setflag FLAG_GOT_CYCLING_ROAD_TOXIC_PLATE
+	closemsg
+	releaseall
+	end
+
+BikerBagFull:
+	callstd std_bag_is_full
+	closemsg
+	releaseall
+	end
+
+BikerFinish:
+	wait_button
+	closemsg
 	releaseall
 	end
 

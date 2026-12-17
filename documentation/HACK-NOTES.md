@@ -1260,6 +1260,8 @@ See [Future-7](DESIGN-FUTURE.md#future-7-trainer-party-improvements) for the tra
 
 **Diglett’s Cave.** Script **5** keeps the photo return hook, shows Brock after the Boulder Badge and routes his talk directly to the original trade and photo scripts. Flag **357** records the trade. Pewter Gym **752** independently keeps Brock available.
 
+**Cycling Road Biker Challenge.** Trainer script **953** routes Charles (**312**, Route 18) to the challenge after a win by direct talk or line of sight and on repeat conversations. Count undefeated Route 17 trainers **313-315** and **572-579** from the normal trainer flags. Flag **1349** marks the Toxic Plate grant only after the Bag check and item handoff. Route 18 bank **358** supplies progress and prize text. Fuchsia bank **517** provides the hint.
+
 **Pret refs:** `scr_seq_0152_P01R0101.s` (pier), `scr_seq_0153_P01R0102.s` (`scr_seq_P01R0102_000` gangplank), `scr_seq_0154_P01R0103.s`, `scr_seq_0155_P01R0104.s`; msg **256** gangplank block line.
 
 **Verify (after `make`):**

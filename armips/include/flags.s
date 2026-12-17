@@ -1380,7 +1380,7 @@ FLAG_UNK_541                                              equ 1345
 FLAG_UNK_542                                              equ 1346
 FLAG_UNK_543                                              equ 1347
 FLAG_UNK_544                                              equ 1348
-FLAG_UNK_545                                              equ 1349
+FLAG_GOT_CYCLING_ROAD_TOXIC_PLATE                         equ 1349
 FLAG_GOT_COPYCAT_MIND_PLATE                                equ 1350
 FLAG_GOT_FUJI_SPOOKY_PLATE                                equ 1351
 FLAG_HIDE_ROCK_TUNNEL_STONE_PLATE                         equ 1352

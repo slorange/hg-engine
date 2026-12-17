@@ -1,0 +1,4 @@
+Rt. 18\nEast to Fuchsia City
+There are 12 of us in the crew,\ncounting me!\rYou’ve still got {STRVAR_1 52, 0, 0} Bikers to beat\non Cycling Road.\rCome see me when you’ve beaten\nthe whole crew!
+Just one Biker left on Cycling Road!\rBeat ’em and come back here.\nI’ve got something for you!
+You beat all 12 of us!\nThis Toxic Plate is yours!\rWe found it in a ditch at the foot\nof Cycling Road.\rHow’d I spot it going that fast?\nWell... I was already in the ditch!
