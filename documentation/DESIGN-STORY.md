@@ -27,7 +27,7 @@ Each eligible city has a designated home building. Its front door leads to Mom�
 - **Starting in New Bark Town.** Mom’s house keeps its original front door in New Bark Town.
 - **Starting anywhere else.** The chosen city’s designated building becomes the entrance to Mom’s house. The interior that originally belonged to that building is now accessible through the original New Bark player-house door. Leaving that interior puts the player back outside the New Bark door.
 
-The designated buildings in all other cities keep their original entrances and interiors.
+The designated buildings in all other cities keep their original entrances and interiors. The New Bark house sign shows the player’s name only when they start there. Otherwise it reads “A Trainer’s Home.”
 
 ---
 

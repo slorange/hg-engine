@@ -17,6 +17,8 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
+- **Starting city dialogue** - Check the original house sign in New Bark shows your name on a New Bark start and “A Trainer’s Home” on another start. Verify the neighboring sign still names the neighbor. Decline Clair’s rematch, speak to the spectator upstairs in Viridian’s Trainer House and check Palmer’s first Battle Tower greeting for hometown assumptions.
+
 - **Cycling Road — Toxic Plate** - Check the hint in southwestern Fuchsia. Confirm Charles names the challenge before battle without a Yes/No prompt and finishes the ditch joke before handing over the Plate. Beat Charles first on Route 18 and verify he reports 11 left. Check the count after reloading, with one left and after beating all 11 Route 17 Bikers. Also try Charles last by talking and by walking into his sight. Check a loss, a full Bag and retry, prior wins on an older save, and no duplicate Plate after reentry. Confirm other trainers still use their usual dialogue.
 - **S.S. Aqua** - Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip. Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
 - **Silph Co.** - Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
@@ -33,7 +35,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
 - **[Eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions)** - Implement and test all eight methods on the existing forms. Make Barb Barrage available to Qwilfish, verify the daytime and nighttime Razor Claw branches, preserve existing evolutions, and update the Pokédex to cover all 510 species.
 - **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
-- Any remaining dialog references to starting in Newbarktown
 - All methods to acquire gym leader phone numbers. Look into these one at a time, we like gym leaders being out in the world, but we don't need the phone numbers for rematch. We also don't like having them missing from their gyms, so even if they're out there we want them available in the gym.
 
 ---
