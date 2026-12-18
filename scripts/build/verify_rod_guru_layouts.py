@@ -27,8 +27,14 @@ if __name__ == "__main__":
     directory = Path(sys.argv[1])
     if (directory / "2_199").read_bytes() != (directory.parent / "a012_vanilla/2_199").read_bytes():
         raise ValueError("Route 12 outdoors should retain the original script bank")
-    for member in (215, 216, 232, 237, 257, 741, 776, 807, 911):
+    if (directory / "2_918").read_bytes() != (directory / "2_200").read_bytes():
+        raise ValueError("Olivine and Route 12 fishing house scripts differ")
+    city = (directory / "2_911").read_bytes()
+    original = (directory.parent / "a012_vanilla/2_911").read_bytes()
+    if find_scrdef_end(city) != find_scrdef_end(original):
+        raise ValueError("Unexpected Olivine outdoor script table")
+    for member in (215, 216, 232, 237, 257, 741, 776, 807):
         name = f"2_{member}"
         verify((directory.parent / "a012_vanilla" / name).read_bytes(),
                (directory / name).read_bytes(), member)
-    print("Fishing Guru layouts verified on nine outdoor maps and the Route 12 exterior")
+    print("Fishing Guru layouts verified on eight outdoor maps and both fishing houses")

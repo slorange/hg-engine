@@ -29,7 +29,6 @@ Python helpers for hg-engine. See `.cursor/rules/agents.mdc` § **Scripts layout
 | `patch_underground_path.py` | `narcs.mk` removes the Route 5 and Route 6 entrance blockers |
 | `patch_saffron.py` | `narcs.mk` installs Copycat’s Mind Plate quest, the Route 7 and Silph hints and Sabrina’s permanent Gym presence |
 | `verify_r44_rod_guru_patch.py` | `narcs.mk` |
-| `verify_olivine_rod_guru_scr_seq.py` | `narcs.mk` |
 | `rod_guru_patch_checks.py` | imported by rod guru patcher + verify script |
 | `gen_wild_level_caps.py` | `narcs.mk` → `src/field/wild_level_caps_data.c` |
 | `gen_ecology_compatibility.py` | `data/codetables.mk` → `build/ecology/ecology_compat.bin` (NARC **9_19**) + host tables under `tools/source/ecologygen/` |

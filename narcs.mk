@@ -802,8 +802,8 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_daycare_egg_pickup.s
 	$(ARMIPS) $(SCR_SEQ_DEPENDENCIES_DIR)/scr_seq_ev_camp.s
 	$(PYTHON) -m scripts.build.patch_route34_story scripts $(SCR_SEQ_DIR)
-	$(PYTHON) tools/patch_scr_seq_olivine_rod_guru.py $(SCR_SEQ_DIR)/2_911
-	$(PYTHON) scripts/build/verify_olivine_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_911
+	# Both fishing houses have one NPC and identical dialogue indices.
+	cp $(SCR_SEQ_DIR)/2_200 $(SCR_SEQ_DIR)/2_918
 	$(PYTHON) tools/patch_scr_seq_viridian_rod_guru.py $(SCR_SEQ_DIR)/2_741
 	$(PYTHON) scripts/build/verify_viridian_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_741
 	$(PYTHON) tools/patch_scr_seq_vermilion_rod_guru.py $(SCR_SEQ_DIR)/2_776
@@ -957,8 +957,6 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) -m scripts.build.patch_route34_story events $(ZONE_EVENT_DIR)
 	$(PYTHON) scripts/dev/verify_r34_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_035
 	$(PYTHON) tools/patch_zone_event_t30_ferry.py $(ZONE_EVENT_DIR)/2_086
-	$(PYTHON) tools/patch_zone_event_olivine_rod_guru.py $(ZONE_EVENT_DIR)/2_074
-	$(PYTHON) scripts/dev/verify_olivine_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_074
 	$(PYTHON) tools/patch_zone_event_viridian_rod_guru.py $(ZONE_EVENT_DIR)/2_047
 	$(PYTHON) scripts/dev/verify_viridian_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_047
 	$(PYTHON) tools/patch_zone_event_vermilion_rod_guru.py $(ZONE_EVENT_DIR)/2_051
@@ -976,6 +974,7 @@ $(ZONE_EVENT_NARC): $(ZONE_EVENT_DEPENDENCIES)
 	$(PYTHON) scripts/build/patch_center_abra.py events $(ZONE_EVENT_DIR)/2_163
 	$(PYTHON) scripts/build/patch_center_researchers.py events $(ZONE_EVENT_DIR)/2_163
 	$(PYTHON) tools/patch_zone_event_olivine_gym_story.py $(ZONE_EVENT_DIR)/2_074
+	$(PYTHON) scripts/dev/verify_olivine_rod_guru_zone_event.py $(ZONE_EVENT_DIR)/2_216
 	$(PYTHON) tools/patch_zone_event_w40_surf_gate.py $(ZONE_EVENT_DIR)
 	$(PYTHON) tools/patch_zone_event_w40_ferry.py $(ZONE_EVENT_DIR)/2_091
 	$(PYTHON) tools/patch_zone_event_t24_ferry.py $(ZONE_EVENT_DIR)/2_072

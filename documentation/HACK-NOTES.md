@@ -1939,7 +1939,9 @@ International HGSS prize menus are **hardcoded scr_seq** (not the unused `sDPPlG
 
 ### Pokémon prize levels and script safety
 
-**Celadon Condominiums.** The Sound Designer gives GB Sounds on first contact. The rooftop Poké Ball at (13, 2) gives a level 10 Eevee and sets flag 1348 only after the party grows. The Spell Tag story checks the scaled clock through command 40. Flags 1346 and 1347 record the Erika/Jasmine and Falkner/Janine conversations independently of phone contacts. Each requires both participants’ badges and leaves the first leader available for photos.
+**Bill’s Goldenrod house.** Header **665** runs script 4 of member **892** on entry to reproduce the Ecruteak Center state. It clears hide flag **574** and sets **0x410D** to 1 for the family. Gift flag **149** stays independent of the rooftop Eevee. The full-party branch uses command 41 and skips the party nickname screen. Command 41 calls GiveMonWithStorage and returns 0 for failure, 1 for party delivery or 2 for PC delivery.
+
+**Celadon Condominiums.** The Sound Designer gives GB Sounds on first contact. The rooftop Poké Ball at (15, 1) beside the east railing gives a level 10 Eevee and sets flag 1348 only after command 41 confirms party or PC delivery. The Spell Tag story checks the scaled clock through command 40. Flags 1346 and 1347 record the Erika/Jasmine and Falkner/Janine conversations independently of phone contacts. Each requires both participants’ badges and leaves the first leader available for photos.
 
 **Prize level:** all Pokémon prizes at both clerks arrive at **level 10** (`PRIZE_LEVEL` in `tools/patch_scr_seq_game_corner.py`). Each clerk assigns the selected species to variable **0x4002**, then calls one shared **GiveMon** command (**137**): offset **2744** in Goldenrod member **910**, **2359** in Celadon member **804**. The level argument is the `u16` at command offset **+4**; vanilla was **15**.
 
@@ -2584,7 +2586,7 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 
 **Design:** [Wilds-4](DESIGN-WILDS.md#wilds-4-fishing-rod-progression).
 
-**Ship status (Nov 2026):** **Ten** outdoor/matrix guru sites patched. Build hooks in `narcs.mk`, text in `data/text/*.txt`, `scripts/build/check_rod_guru_text.py`. **Route 32** guru **obj 19** @ world **(466, 419)** beside the Center entrance (shared rod progression, no Yes/No); the interior fisherman is removed. Tier logic is global (`src/fishing_rod.c`, flags 117/189, Super = `hasitem`).
+**Ship status (Nov 2026):** Eight outdoor map entries and two fishing houses use shared rod progression. Build hooks in `narcs.mk`, text in `data/text/*.txt`, `scripts/build/check_rod_guru_text.py`. **Route 32** guru **obj 19** @ world **(466, 419)** beside the Center entrance (shared rod progression, no Yes/No); the interior fisherman is removed. Tier logic is global (`src/fishing_rod.c`, flags 117/189, Super = `hasitem`).
 
 **Goal:** One shared fisherman script gives Old → Good → Super Rod based on Pokédex caught Water-type evolutionary families (any catch source). Dialogue is region-agnostic for reuse across gurus.
 
@@ -2594,7 +2596,7 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 |----------|------------|---------|-----|--------------|
 | Route 44 | `2_043` | `2_257` | 404 | `r44_rod_guru` |
 | Route 34 | `2_035` | `2_237` | 384 | `r34_rod_guru` |
-| Olivine | `2_074` | `2_911` | 604 | `olivine_rod_guru` |
+| Olivine fishing house | `2_216` | `2_918` | 610 | `r12_rod_guru` |
 | Viridian | `2_047` | `2_741` | 452 | `viridian_rod_guru` |
 | Vermilion | `2_051` | `2_776` | 483 | `vermilion_rod_guru` |
 | Route 12 fishing house | `2_485` | `2_200` | 349 | `r12_rod_guru` |
@@ -2606,7 +2608,7 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 **Guru coordinates:** Outdoor coordinates are world `(x, z)`; Route 32 Pokémon Center uses interior local coordinates.
 
 - Route 44: world **(568, 183)**.
-- Olivine City: world **(273, 248)**.
+- Olivine fishing house: keep the original fisherman at **(5, 5)** and the exterior tile **(273, 248)** clear. The build copies the Route 12 fishing house script to member **918** in place of the Good Rod giveaway.
 - Route 34 (Day-Care): world **(358, 409)**.
 - Route 32 Pokémon Center: local **(4, 15)** (classic Fishing Brother spot).
 - Route 24 / 25 border: world **(1320, 65)**; duplicate on zone_event **025** and **026** at the map seam.
@@ -2627,7 +2629,7 @@ After Docker `make test.nds -j24`, run `python scripts/dev/verify_center_relearn
 
 **Text buffers:** Progress line uses `{STRVAR_1 52, 0, 0}` + script `TextNumber 0, var`. Do **not** use STRVAR type **50** (shows “GOLD” / points UI) or **51** (item names — “Good Rod” when buffer stale).
 
-**Preserving map scripts.** Use `append_preserving_layout` in `tools/append_scr_seq_script.py` to grow the entry table and move the complete script body together. Entries can point backwards or share code. Slicing from one entry to the next broke signs, photography and story events on Route 12, Route 34, Olivine, Vermilion and Fuchsia. Route 44 appends the guru first and ferry second. After all patches, `python3 -m scripts.build.verify_rod_guru_layouts build/a012` checks the original entry offsets and the start of the guru script against the vanilla banks for the nine appended scripts and verifies that Route 12 outdoors remains unchanged. The house has its own script and doorway checks.
+**Preserving map scripts.** Use `append_preserving_layout` in `tools/append_scr_seq_script.py` to grow the entry table and move the complete script body together. Entries can point backwards or share code. Slicing from one entry to the next broke signs, photography and story events on Route 12, Route 34, Olivine, Vermilion and Fuchsia. Route 44 appends the guru first and ferry second. After all patches, `python3 -m scripts.build.verify_rod_guru_layouts build/a012` checks the original entry offsets and the start of the guru script against the vanilla banks for the eight appended scripts. It checks the Olivine outdoor entry table, the unchanged Route 12 exterior and identical indoor scripts. Both houses have doorway checks.
 
 **Recipe (appended gurus):** shared `scr_seq_*_rod_guru.s` → `tools/patch_scr_seq_<prefix>_rod_guru.py` on the inventory **scr_seq** member; `tools/patch_zone_event_*_rod_guru.py` on **zone_event**; append guru lines to the inventory **msg** bank. **`type=0`** + map `scriptId` for talk NPCs; **`type=1`** + 3000-range script for vanilla bridge fishermen (not your guru). After `make`: `python3 scripts/build/verify_<prefix>_rod_guru_scr_seq.py build/a012/2_<NNN>` and matching `scripts/dev/verify_*_zone_event.py` — see [`scripts/README.md`](../scripts/README.md) rod-guru list.
 

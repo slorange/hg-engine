@@ -4,7 +4,7 @@ import struct
 import sys
 from pathlib import Path
 
-from tools.append_scr_seq_script import script_offset
+from tools.append_scr_seq_script import append_preserving_layout, script_offset
 
 
 def write_at(data: bytearray, offset: int, expected: bytes, replacement: bytes) -> None:
@@ -40,7 +40,7 @@ def main() -> None:
     directory = Path(sys.argv[1])
     maps = {
         member: bytearray((directory / f"2_{member:03}").read_bytes())
-        for member in (29, 93, 94, 96, 885, 890, 896, 905)
+        for member in (29, 93, 94, 96, 665, 885, 890, 892, 896, 905)
     }
 
     for member, slot, prefix in (
@@ -92,6 +92,30 @@ def main() -> None:
     # Open the older brother's counter on Mondays, then run the bargain shop's
     # existing hours check. The normal rotation stays in place on other days.
     shops.extend(struct.pack("<2HHi", 31, 434, 22, monday_original - (monday_barber + 10)))
+
+    # The shared Center bypasses Bill's Ecruteak scene. Restore its state
+    # on house entry, preserving the separate one-time gift flag (149).
+    if maps[665] != bytes(4):
+        raise ValueError("Unexpected Bill house triggers")
+    maps[665] = bytes.fromhex("02 04 00 00 00 00 00 00")
+    home = struct.pack("<6H", 30, 453, 31, 574, 30, 2422) + set_var(0x410D, 1) + end
+    maps[892] = append_preserving_layout(maps[892], home, 3)
+
+    # Redirect only the full-party branch. The native nickname screen
+    # expects a party slot, so a boxed gift goes straight to the PC message.
+    bill = bytearray(maps[892])
+    check = struct.pack("<5H", 332, 0x8005, 17, 0x8005, 6)
+    branch = bill.index(check, script_offset(bill, 0)) + len(check)
+    full = branch + 7 + struct.unpack_from("<i", bill, branch + 3)[0]
+    if bill[branch:branch+3] != bytes.fromhex("1c 00 01") or bill[full:full+3] != bytes.fromhex("2d 00 04"):
+        raise ValueError("Unexpected Bill party check")
+    struct.pack_into("<i", bill, branch + 3, len(bill) - branch - 7)
+    bill.extend(struct.pack("<HBH", 208, 41, 5))  # Gift Eevee, level 5
+    bill.extend(struct.pack("<3H", 17, 0x800C, 0))
+    bill.extend(struct.pack("<HBi", 28, 1, full - len(bill) - 7))
+    bill.extend(struct.pack("<4H", 30, 149, 78, 1187))  # Claimed, Pokémon fanfare
+    bill.extend(struct.pack("<HB5H", 45, 16, 79, 50, 53, 97, 2))
+    maps[892] = bill
 
     bike = maps[890]
     write_at(bike, script_offset(bike, 0), bytes.fromhex("49 00 dc 05 60 00 68 00 20 00 89 00"),

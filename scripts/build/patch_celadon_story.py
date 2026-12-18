@@ -75,7 +75,8 @@ def patch_roof(path):
     bgs, objects, warps, coords = parse_zone_event(path.read_bytes())
     if len(objects) != 1:
         raise ValueError("Unexpected Celadon rooftop objects")
-    objects.append(pack_object([1, 87, 0, 0, 1348, 3, 0, 0, 0, 0, 0, 0, 13, 2], 0))
+    # Land 331 has a 0x1234 header before the tiles. The east aisle is x=15.
+    objects.append(pack_object([1, 87, 0, 0, 1348, 3, 0, 0, 0, 0, 0, 0, 15, 1], 0))
     path.write_bytes(rebuild(bgs, objects, warps, coords))
 
 

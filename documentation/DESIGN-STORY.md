@@ -68,6 +68,10 @@ Open-world intro replaces the vanilla opening: [Story-1](DESIGN-STORY.md#story-1
 
 **Dex and species scope:** **Completing the Pokédex** remains a **primary goal**. Release scope is **every Gen I–IV species obtainable**, plus evolutions of those that were added in later-generation, as well as the Volcarona line ([Wilds-5](DESIGN-WILDS.md#wilds-5-pokémon-generations--content-scope)); **additional legendary** stories may be added to fill that goal. Broader generations stay [Future-14](DESIGN-FUTURE.md#future-14-other-potential-changes).
 
+## Bill’s Eevee
+
+Bill is home in Goldenrod from the start. His one-time level 5 Eevee gift is independent of the level 10 Eevee on the Celadon Condominiums roof. Both gifts go to the PC if the party is full. If the PC is also full, the player can return for the gift.
+
 ## Pallet Town and Viridian City
 
 Oak welcomes Trainers from either region, evaluates the Pokédex and offers photos. He no longer gives a Kanto starter or Rock Climb. The [14th Gym badge](DESIGN-WORLD.md#badge--field-abilities) grants Rock Climb, and becoming Champion opens the [route to Mt. Silver](DESIGN-WORLD.md#world-2-routes-and-content-gating). Neither requires Oak’s permission.

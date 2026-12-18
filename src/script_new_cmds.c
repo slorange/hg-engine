@@ -50,6 +50,7 @@
 #define SCRIPT_NEW_CMD_DAYCARE_NAMES                38
 #define SCRIPT_NEW_CMD_EV_CAMP                      39
 #define SCRIPT_NEW_CMD_IS_NIGHT                    40
+#define SCRIPT_NEW_CMD_GIFT_EEVEE                  41
 #define SCRIPT_NEW_CMD_MAX 256
 #define FOSSIL_RESTORATION_FEE             500
 
@@ -390,6 +391,11 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     }
 
     switch (sw) {
+    case SCRIPT_NEW_CMD_GIFT_EEVEE:
+        // 0 = no room, 1 = party, 2 = PC.
+        SetScriptVar(0x800C, GiveMonWithStorage(HEAPID_WORLD, ctx->fsys->savedata,
+                                              SPECIES_EEVEE, arg0, ITEM_POKE_BALL, 0));
+        break;
     case SCRIPT_NEW_CMD_IS_NIGHT:
         SetScriptVar(0x800C, IsNighttime());
         break;

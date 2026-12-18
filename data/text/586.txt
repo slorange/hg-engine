@@ -1,0 +1,17 @@
+Bill: Hi! I’m Bill. I built the\nPokémon Storage System.\rThis EEVEE came over while I was\ntesting a transfer.\rI spend most of my time indoors,\nbut this little one loves to play\foutside!\rWould you take EEVEE with you? {YESNO 0}
+Bill: Thanks! I’m counting on you.\nTake good care of it!\r
+{STRVAR_1 3, 0, 0} received\nthe EEVEE!
+Bill: Did you know EEVEE can\nevolve into eight different kinds\fof Pokémon?
+Your party and PC Boxes are full.\rMake room for EEVEE and come back!
+Oh... Now what to do?
+Bill: I used to do experiments on\ntransferring things.\rBoth the GTS and Nintendo Wi-Fi\nConnection were inspired by\fmy machine that transfers things!
+Give a nickname to\nthe EEVEE you received? {YESNO 0}
+
+Oh, you collect Pokémon?\nMy son Bill is an expert.\rHe just got called to the Pokémon\nCenter in Ecruteak City.
+Whatever happens, it makes me happy\nto see my own son.
+My big brother Bill made the\nPokémon Storage System.
+Are you a Trainer?\rI’ve got a useful phone number\nfor you. {YESNO 0}
+{STRVAR_1 3, 0, 0} registered Bill\nin the Pokégear!
+My brother made the\nPokémon Storage System.\rI was going to give you Bill’s number...
+When you call my brother, he can tell\nyou about the PC Boxes where you\fstore your Pokémon!
+EEVEE was sent to your PC!

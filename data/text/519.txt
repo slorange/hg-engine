@@ -8,8 +8,8 @@ Blue: All right!\r
 Blue: Thanks for the nice picture!
 Blue: Oh, well...
 Your Photo Album is full.\rAccess your PC and delete\nsome pictures.
-Blaine: Look what I dug out of\nthe ruins of my old Gym!\rThe heat melted the steel beams,\nbut this plate hasn’t got a\fscratch on it!\rHere! You’ll put it to better use\nthan I ever could!
-Blaine: Well, that’s enough digging\nthrough the past for one day!\rI’d better get back to the Gym!
+Blaine: After our battle, I was so\nfired up, I decided to rebuild my\fGym right here on Cinnabar Island!\rAnd look what I dug out of the\nruins of my old Gym!\rThe heat melted the steel beams,\nbut this plate hasn’t got a\fscratch on it!\rHere, take it! It’s my way of\nthanking you for rekindling that\fold spark in me!
+Blaine: It’ll take some time to\nget the new Gym up and running.\rUntil then, I’ll keep the fires\nburning over at Seafoam!
 
 
 

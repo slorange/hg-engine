@@ -31,17 +31,19 @@ eevee:
     goto_if_set FLAG_GOT_CELADON_EEVEE, done
     npc_msg 1
     wait_button
-    get_party_count VAR_SPECIAL_x8000
-    compare VAR_SPECIAL_x8000, 6
-    goto_if_ge full
-    give_mon 133, 10, 0, 0, 0, VAR_SPECIAL_RESULT
-    get_party_count VAR_SPECIAL_x8001
-    compare VAR_SPECIAL_x8001, VAR_SPECIAL_x8000
-    goto_if_le full
+    RunNewCommand 41, 10
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq full
     setflag FLAG_GOT_CELADON_EEVEE
     hide_person 1
     play_fanfare SEQ_ME_POKEGET
+    compare VAR_SPECIAL_RESULT, 2
+    goto_if_eq boxed
     npc_msg 3
+    goto received
+boxed:
+    npc_msg 4
+received:
     wait_fanfare
     goto finish
 full:
