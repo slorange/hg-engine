@@ -18,7 +18,6 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
 - **Starting city dialogue** - Check the original house sign in New Bark shows your name on a New Bark start and “A Trainer’s Home” on another start. Verify the neighboring sign still names the neighbor. Decline Clair’s rematch, speak to the spectator upstairs in Viridian’s Trainer House and check Palmer’s first Battle Tower greeting for hometown assumptions.
-
 - **Cycling Road — Toxic Plate** - Check the hint in southwestern Fuchsia. Confirm Charles names the challenge before battle without a Yes/No prompt and finishes the ditch joke before handing over the Plate. Beat Charles first on Route 18 and verify he reports 11 left. Check the count after reloading, with one left and after beating all 11 Route 17 Bikers. Also try Charles last by talking and by walking into his sight. Check a loss, a full Bag and retry, prior wins on an older save, and no duplicate Plate after reentry. Confirm other trainers still use their usual dialogue.
 - **S.S. Aqua** - Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip. Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
 - **Silph Co.** - Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
@@ -29,9 +28,13 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ## Remaining Features
 
+- **New key items** - reusable Escape Rope, toggleable Repel
+- **Starting city and starter selection** — move both choices from Mom’s script to Oak’s intro so players make them before waking up.
+- **Game Corner Coin income** — Currently all prizes cost 50 Coins. Players currently earn Coins through **Voltorb Flip**. Add option to buy Coins for ¥. Consider making Amulet Coin (and Payday Move) drop Coins instead of increased ¥.
+- **Move Tutor** — get a complete list of available Move Tutors and make a Pokemon Center guy that teaches all of them for a fee. Current move tutors stay in their vanilla locations as a free option
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
+- Pokedex needs to only show mons that are in the game.
 - Add a shiny icon to Pokémon in PC.
-- **Ability Capsule and Ability Patch messages** - Before using either item, name the Ability the Pokémon will lose and the Ability it will gain. After a successful change, repeat the new Ability’s name in the confirmation message.
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
 - **[Eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions)** - Implement and test all eight methods on the existing forms. Make Barb Barrage available to Qwilfish, verify the daytime and nighttime Razor Claw branches, preserve existing evolutions, and update the Pokédex to cover all 510 species.
 - **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.

@@ -16,6 +16,7 @@
 #include "bag.h"
 #include "battle.h"
 #include "overlay.h"
+#include "message.h"
 #include "party_menu.h"
 #include "pokemon.h"
 #include "rtc.h"
@@ -30,8 +31,6 @@ u32 UseItemMonAttrChangeCheck(struct PartyMenu *wk, void *dat);
 BOOL CanUseRevealGlass(struct PartyPokemon *pp);
 BOOL CanUseNectar(struct PartyPokemon *pp, u16 nectar);
 u32 CanUseDNASplicersGrabSplicerPos(struct PartyPokemon *pp, struct Party *party);
-u32 CanUseAbilityCapsule(struct PartyPokemon *pp);
-u32 CanUseAbilityPatch(struct PartyPokemon *pp);
 BOOL CanUseRotomCatalog(struct PartyPokemon *pp);
 void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu);
 
@@ -117,7 +116,7 @@ static void PartyMenu_CloseBottleCapMenu(struct PartyMenu *menu)
 static int PartyMenu_CancelBottleCap_Internal(struct PartyMenu *menu)
 {
     PartyMenu_CloseBottleCapMenu(menu);
-    return PartyMenu_ReturnToBottleCapPicker(menu);
+    return PartyMenu_ReturnToItemPicker(menu);
 }
 
 // The vanilla item-use path uses these routines to reload and redraw a party slot.
@@ -146,7 +145,7 @@ static int PartyMenu_ApplyBottleCap_Internal(struct PartyMenu *menu)
         }
     }
 
-    menu->itemUseCallback = PartyMenu_WaitForBottleCapRetry;
+    menu->itemUseCallback = PartyMenu_WaitForItemRetry;
     if (canImprove) {
         message = 102; // It won't have any effect.
         if (Bag_TakeItem(menu->args->bag, menu->args->itemId, 1, HEAP_ID_PARTY_MENU)) {
@@ -165,12 +164,100 @@ static int PartyMenu_ApplyBottleCap_Internal(struct PartyMenu *menu)
     return PARTY_MENU_STATE_ITEM_USE_CB;
 }
 
+enum {
+    ABILITY_BANK = 720,
+    ABILITY_RESULT = 193,
+    ABILITY_PROMPT = 265,
+};
+
+static BOOL IsAbilityItem(u16 item)
+{
+    return item == ITEM_ABILITY_CAPSULE || item == ITEM_ABILITY_PATCH;
+}
+
+// Resolve the same regular slot as SetBoxMonAbility, even when a Patch
+// restores a slot previously selected with a Capsule.
+static u16 AbilityAfterItem(struct PartyPokemon *mon, u16 item)
+{
+    if (GetMonData(mon, MON_DATA_IS_EGG, NULL))
+        return 0;
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u16 form = GetMonData(mon, MON_DATA_FORM, NULL);
+    BOOL hidden = GET_MON_HIDDEN_ABILITY_BIT(mon) != 0;
+    BOOL swap = GET_MON_SWAP_ABILITY_SLOT_BIT(mon) != 0;
+    if (item == ITEM_ABILITY_PATCH) {
+        u16 ability = GetMonHiddenAbility(species, form);
+        if (!ability || !hidden)
+            return ability;
+    } else {
+        if (hidden)
+            return 0;
+        swap = !swap;
+    }
+    u16 first = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_1);
+    u16 second = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_2);
+    if (item == ITEM_ABILITY_CAPSULE && (!second || first == second))
+        return 0;
+    return second && ((GetMonData(mon, MON_DATA_PERSONALITY, NULL) & 1) ^ swap) ? second : first;
+}
+
+static int NoItemEffect(struct PartyMenu *menu)
+{
+    PartyMenu_PrintMessageOnWindow34(menu, 102, TRUE);
+    menu->itemUseCallback = PartyMenu_WaitForItemRetry;
+    return PARTY_MENU_STATE_ITEM_USE_CB;
+}
+
+static int HandleAbilityItem(struct PartyMenu *menu, BOOL apply)
+{
+    u16 item = menu->args->itemId;
+    struct PartyPokemon *mon = Party_GetMonByIndex(menu->args->party, menu->partyMonIndex);
+    u16 next = AbilityAfterItem(mon, item);
+    u16 current = GetMonData(mon, MON_DATA_ABILITY, NULL);
+    if (!next || current == next)
+        return NoItemEffect(menu);
+
+    MsgData *names = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, ABILITY_BANK, HEAP_ID_PARTY_MENU);
+    if (!names)
+        return NoItemEffect(menu);
+    // Window 34 accepts a preformatted string with message ID -1.
+    if (apply) {
+        BufferBoxMonNickname(menu->msgFormat, 0, &mon->box);
+    } else {
+        ReadMsgDataIntoString(names, current, menu->unformattedStrBuf);
+        SetStringAsPlaceholder(menu->msgFormat, 0, menu->unformattedStrBuf, NULL);
+    }
+    ReadMsgDataIntoString(names, next, menu->unformattedStrBuf);
+    DestroyMsgData(names);
+    SetStringAsPlaceholder(menu->msgFormat, 1, menu->unformattedStrBuf, NULL);
+    ReadMsgDataIntoString(menu->msgData, apply ? ABILITY_RESULT : ABILITY_PROMPT, menu->unformattedStrBuf);
+    StringExpandPlaceholders(menu->msgFormat, menu->formattedStrBuf, menu->unformattedStrBuf);
+    if (!apply) {
+        PartyMenu_PrintMessageOnWindow34(menu, -1, TRUE);
+        menu->yesCallback = PartyMenu_ConfirmAbility;
+        menu->noCallback = PartyMenu_ReturnToItemPicker;
+        menu->afterTextPrinterState = PARTY_MENU_STATE_YES_NO_INIT;
+        return PARTY_MENU_STATE_WAIT_TEXT_PRINTER;
+    }
+    if (!Bag_TakeItem(menu->args->bag, item, 1, HEAP_ID_PARTY_MENU))
+        return NoItemEffect(menu);
+    if (item == ITEM_ABILITY_CAPSULE) {
+        TOGGLE_MON_SWAP_ABILITY_SLOT_BIT(mon)
+    } else {
+        TOGGLE_MON_HIDDEN_ABILITY_BIT(mon)
+    }
+    SetMonData(mon, MON_DATA_ABILITY, &next);
+    PartyMenu_PrintMessageOnWindow34(menu, -1, TRUE);
+    menu->itemUseCallback = PartyMenu_WaitForItemResult;
+    return PARTY_MENU_STATE_ITEM_USE_CB;
+}
+
 static int PartyMenu_OpenBottleCapMenu(struct PartyMenu *menu)
 {
     struct PartyPokemon *mon = Party_GetMonByIndex(menu->args->party, menu->partyMonIndex);
     if (GetMonData(mon, MON_DATA_IS_EGG, NULL)) {
         PartyMenu_PrintMessageOnWindow34(menu, 102, TRUE);
-        menu->itemUseCallback = PartyMenu_WaitForBottleCapRetry;
+        menu->itemUseCallback = PartyMenu_WaitForItemRetry;
         return PARTY_MENU_STATE_ITEM_USE_CB;
     }
 
@@ -256,6 +343,8 @@ int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(stru
     }
 
     u16 item = partyMenu->args->itemId;
+    if (IsAbilityItem(item))
+        return HandleAbilityItem(partyMenu, action == PARTY_ITEM_WORKER_APPLY_ABILITY);
     if (item == ITEM_BOTTLE_CAP || item == ITEM_GOLD_BOTTLE_CAP) {
         return PartyMenu_OpenBottleCapMenu(partyMenu);
     }
@@ -436,34 +525,6 @@ u32 UseItemMonAttrChangeCheck(struct PartyMenu *wk, void *dat)
 //     }
 // #endif
 
-    // handle ability capsule
-
-    if (wk->args->itemId == ITEM_ABILITY_CAPSULE && CanUseAbilityCapsule(pp) == TRUE) {
-        void *bag = Sav2_Bag_get(SaveBlock2_get());
-        partyMenuSignal = 193; // signal to change the message to this index
-        wk->args->species = GetMonData(pp, MON_DATA_FORM, NULL); // no form change
-        sys_FreeMemoryEz(dat);
-        PokeList_FormDemoOverlayLoad(wk);
-        TOGGLE_MON_SWAP_ABILITY_SLOT_BIT(pp)
-        ResetPartyPokemonAbility(pp);
-        Bag_TakeItem(bag, ITEM_ABILITY_CAPSULE, 1, 11);
-        return TRUE;
-    }
-
-    // handle ability patch
-
-    if (wk->args->itemId == ITEM_ABILITY_PATCH && CanUseAbilityPatch(pp) == TRUE) {
-        void *bag = Sav2_Bag_get(SaveBlock2_get());
-        partyMenuSignal = 193; // signal to change the message to this index
-        wk->args->species = GetMonData(pp, MON_DATA_FORM, NULL); // no form change
-        sys_FreeMemoryEz(dat);
-        PokeList_FormDemoOverlayLoad(wk);
-        TOGGLE_MON_HIDDEN_ABILITY_BIT(pp)
-        ResetPartyPokemonAbility(pp);
-        Bag_TakeItem(bag, wk->args->itemId, 1, 11);
-        return TRUE;
-    }
-
     // handle nature mints
 
     if (IS_ITEM_NATURE_MINT(wk->args->itemId)) {
@@ -554,31 +615,6 @@ u32 UseItemMonAttrChangeCheck(struct PartyMenu *wk, void *dat)
 //     }
 //     return 6;
 // }
-
-u32 CanUseAbilityCapsule(struct PartyPokemon *pp)
-{
-    u32 species = GetMonData(pp, MON_DATA_SPECIES, NULL);
-    u32 form = GetMonData(pp, MON_DATA_FORM, NULL);
-    u32 hidden_ability = GET_MON_HIDDEN_ABILITY_BIT(pp);
-    u32 ability1 = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_1);
-    u32 ability2 = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_2);
-
-    if (hidden_ability) {
-        return FALSE;
-    }
-
-    // ability capsule can only be used if ability2 is nonzero and is not equal to ability1
-    return ability2 != 0 && ability1 != ability2;
-}
-
-u32 CanUseAbilityPatch(struct PartyPokemon *pp)
-{
-    u32 species = GetMonData(pp, MON_DATA_SPECIES, NULL);
-    u32 form = GetMonData(pp, MON_DATA_FORM, NULL);
-    u32 hidden_ability = GetMonHiddenAbility(species, form);
-
-    return hidden_ability != 0;
-}
 
 void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu)
 {

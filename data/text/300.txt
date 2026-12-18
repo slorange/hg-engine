@@ -191,7 +191,7 @@ You must use the same kind\nof Pokémon.\r
 The {STRVAR_1 8, 0, 0} cannot be\ngiven here.\r
 Pokémon holding a Soul Dew cannot be\nentered in the GS Cup.\r
 
-{STRVAR_1 0, 0, 0}’s ability changed!\r
+{STRVAR_1 0, 0, 0}’s Ability changed\nto {STRVAR_1 0, 1, 0}!
 {STRVAR_1 0, 0, 0}’s stats may have changed due\nto the effects of the Hardy Mint!\r
 {STRVAR_1 0, 0, 0}’s stats may have changed due\nto the effects of the Lonely Mint!\r
 {STRVAR_1 0, 0, 0}’s stats may have changed due\nto the effects of the Brave Mint!\r
@@ -263,3 +263,4 @@ All six IVs are already 31.
 Cancel
 PC (X)
 SELECT
+Change {STRVAR_1 0, 0, 0}\nto {STRVAR_1 0, 1, 0}?

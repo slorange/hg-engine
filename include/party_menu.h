@@ -416,6 +416,7 @@ enum PartyItemWorkerAction {
     PARTY_ITEM_WORKER_USE_ITEM,
     PARTY_ITEM_WORKER_APPLY_CAP,
     PARTY_ITEM_WORKER_CANCEL_CAP,
+    PARTY_ITEM_WORKER_APPLY_ABILITY,
 };
 
 typedef int (*PartyItemWorkerEntry)(struct PartyMenu *menu, enum PartyItemWorkerAction action);
@@ -429,10 +430,11 @@ enum {
     GOLD_CAP_CANCEL_BUTTON_ID = 7,
 };
 
+int LONG_CALL PartyMenu_ConfirmAbility(struct PartyMenu *menu);
 BOOL LONG_CALL PartyMenu_IsGoldCapPreview(const struct PartyMenu *menu);
 
-int LONG_CALL PartyMenu_ReturnToBottleCapPicker(struct PartyMenu *menu);
-int LONG_CALL PartyMenu_WaitForBottleCapRetry(struct PartyMenu *menu);
+int LONG_CALL PartyMenu_ReturnToItemPicker(struct PartyMenu *menu);
+int LONG_CALL PartyMenu_WaitForItemRetry(struct PartyMenu *menu);
 void LONG_CALL PartyMenu_ApplyBottleCap(struct PartyMenu *menu, int *state);
 void LONG_CALL PartyMenu_CancelBottleCap(struct PartyMenu *menu, int *state);
 

@@ -333,19 +333,19 @@ void LONG_CALL PartyMenu_OpenItemContextMenu(struct PartyMenu *menu, int numItem
     sub_0207E358(menu, &contextMenu, numItems, 0, 0);
 }
 
-int LONG_CALL PartyMenu_ReturnToBottleCapPicker(struct PartyMenu *menu)
+int LONG_CALL PartyMenu_ReturnToItemPicker(struct PartyMenu *menu)
 {
     ClearFrameAndWindow2(&menu->windows[PARTY_MENU_WINDOW_ID_34], TRUE);
     PartyMenu_PrintMessageOnWindow32(menu, 33, TRUE);
     return PARTY_MENU_STATE_USE_ITEM_SELECT_MON;
 }
 
-int LONG_CALL PartyMenu_WaitForBottleCapRetry(struct PartyMenu *menu)
+int LONG_CALL PartyMenu_WaitForItemRetry(struct PartyMenu *menu)
 {
     if (TextPrinterCheckActive(menu->textPrinterId) || !(gSystem.newKeys & PAD_BUTTON_A)) {
         return PARTY_MENU_STATE_ITEM_USE_CB;
     }
-    return PartyMenu_ReturnToBottleCapPicker(menu);
+    return PartyMenu_ReturnToItemPicker(menu);
 }
 
 static int PartyMenu_RunItemWorker(struct PartyMenu *menu, enum PartyItemWorkerAction action, int fallbackState)
@@ -362,6 +362,12 @@ static int PartyMenu_RunItemWorker(struct PartyMenu *menu, enum PartyItemWorkerA
         UnloadOverlayByID(overlayId);
     }
     return state;
+}
+
+// The native Yes/No handler runs after the item worker has unloaded.
+int LONG_CALL PartyMenu_ConfirmAbility(struct PartyMenu *menu)
+{
+    return PartyMenu_RunItemWorker(menu, PARTY_ITEM_WORKER_APPLY_ABILITY, PARTY_MENU_STATE_BEGIN_EXIT);
 }
 
 void LONG_CALL PartyMenu_ApplyBottleCap(struct PartyMenu *menu, int *state)

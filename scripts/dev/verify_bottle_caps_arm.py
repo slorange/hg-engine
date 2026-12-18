@@ -105,7 +105,7 @@ def main():
     m = BottleCapMachine()
     apply = m.symbols['PartyMenu_ApplyBottleCap']
     cancel = m.symbols['PartyMenu_CancelBottleCap']
-    retry = m.symbols['PartyMenu_WaitForBottleCapRetry']
+    retry = m.symbols['PartyMenu_WaitForItemRetry']
     success = m.symbols['PartyMenu_WaitForItemResult']
 
     assert m.open(BOTTLE_CAP) == CONTEXT_INPUT and not m.loaded
