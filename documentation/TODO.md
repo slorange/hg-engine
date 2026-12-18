@@ -25,43 +25,15 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## World ([DESIGN-WORLD.md](DESIGN-WORLD.md))
+## Remaining Features
 
 - **Post-battle party heal timing** - Healing currently waits for the first overworld step to avoid battle-overlay crashes. Move recovery to the end of battle when returning to the field.
 - Add a shiny icon to Pokémon in PC.
-
----
-
-## Items ([DESIGN-ITEMS.md](DESIGN-ITEMS.md))
-
 - **Ability Capsule and Ability Patch messages** - Before using either item, name the Ability the Pokémon will lose and the Ability it will gain. After a successful change, repeat the new Ability’s name in the confirmation message.
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
-
----
-
-## Other
-
-- **[Eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions)** — Implement and test all eight methods on the existing forms. Make Barb Barrage available to Qwilfish, verify the daytime and nighttime Razor Claw branches, preserve existing evolutions, and update the Pokédex to cover all 510 species.
-- Don't show stat popup on level up
-
----
-
-## Kanto Pass
-
-### Story Cleanup ([DESIGN-STORY.md](DESIGN-STORY.md))
-
-- S.S. Ticket story (partial) - Check the displaced interior scripts ([Story-1](DESIGN-STORY.md#story-1-starting-city-and-home)).
-- Steven (Gen 3 Champion) scenes - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
-- Any dialog references to Team rocket/Power Plant quest or coming from Johto
-
-### Rival Fights
+- **[Eight regional evolutions](DESIGN-DATA.md#later-generation-and-regional-evolutions)** - Implement and test all eight methods on the existing forms. Make Barb Barrage available to Qwilfish, verify the daytime and nighttime Razor Claw branches, preserve existing evolutions, and update the Pokédex to cover all 510 species.
 - **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
-
-### Arceus Plate Locations
-- Place the final Plate, Sky, outside Mt. Silver. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
-
-## Additional Cleanup
-- All references to starting in Newbarktown
+- Any remaining dialog references to starting in Newbarktown
 - All methods to acquire gym leader phone numbers. Look into these one at a time, we like gym leaders being out in the world, but we don't need the phone numbers for rematch. We also don't like having them missing from their gyms, so even if they're out there we want them available in the gym.
 
 ---
@@ -74,12 +46,10 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ---
 
-## Lategame
-
+## Lategame and Postgame
 - Rival Victory Road, Indigo Plateau - The intro sets Silver's hide flags at these locations. Verify which triggers still run and update the dialogue.
-
-## Postgame
-
+- Place the final Plate, Sky, outside Mt. Silver. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).
+- Steven (Gen 3 Champion) scenes, Latios etc. - https://chatgpt.com/c/6b06fca4-b518-83ea-bfc7-d409947410ea
 - **Battle Frontier prizes** - See [Items-1](DESIGN-ITEMS.md#bug-catching-contest-pokéathlon-and-battle-frontier).
 - **Separate Blackthorn and Battle Frontier shops** - Give each shop its own inventory so Blackthorn’s themed stock can change independently of the Battle Frontier.
 - **Azure Flute reward and Arceus encounter** - Award the Azure Flute for registering all 17 Plates and connect the Ruins of Alph to the Arceus encounter at the Sinjoh Ruins. See [World-7 completion rewards](DESIGN-WORLD.md#planned-completion-rewards).

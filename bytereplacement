@@ -42,6 +42,12 @@ arm9 0203D350 01 F0 68 FD
 # including Pokémon at or above the badge cap. Two thumb nops (mov r8, r8).
 0012 02245B3A C0 46 C0 46
 
+# Task_DistributeExp state 7: after the level-up message, clear the learnset
+# cursor (movs r0, #0 / str r0, [r4, #0x38]) and branch to 0x02245FBA.
+# Skip both stat pages and their input waits, but free the pre-level stats
+# snapshot before entering state 15 (move learning).
+0012 02245D38 00 20 A0 63 3D E1
+
 #ifdef ALLOW_SAVE_CHANGES
 #ifdef ITEM_POCKET_EXPANSION
 
