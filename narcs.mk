@@ -753,6 +753,7 @@ $(SCR_SEQ_NARC): scripts/build/patch_dark_cave_reward.py
 $(SCR_SEQ_NARC): scripts/build/patch_power_plant.py
 $(SCR_SEQ_NARC): scripts/build/patch_vermilion_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_celadon_story.py
+$(SCR_SEQ_NARC): scripts/build/patch_route25_prize.py
 $(SCR_SEQ_NARC): tools/patch_scr_seq_gym_bugsy.py
 $(SCR_SEQ_NARC): scripts/build/patch_cinnabar_story.py
 $(SCR_SEQ_NARC): scripts/build/patch_lavender.py
@@ -815,6 +816,7 @@ $(SCR_SEQ_NARC): $(SCR_SEQ_DEPENDENCIES) $(SCR_SEQ_PATCH_ONLY) $(SCR_SEQ_ALPH_NO
 	$(PYTHON) tools/patch_scr_seq_r24_rod_guru.py $(SCR_SEQ_DIR)/2_215
 	$(PYTHON) scripts/build/verify_r24_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_215
 	$(PYTHON) tools/patch_scr_seq_r25_rod_guru.py $(SCR_SEQ_DIR)/2_216
+	$(PYTHON) scripts/build/patch_route25_prize.py $(SCR_SEQ_DIR)/2_216
 	$(PYTHON) -m scripts.build.patch_cerulean_story fan $(SCR_SEQ_DIR)/2_758
 	$(PYTHON) -m scripts.build.patch_cerulean_story photo $(SCR_SEQ_DIR)/2_216
 	$(PYTHON) scripts/build/verify_r25_rod_guru_scr_seq.py $(SCR_SEQ_DIR)/2_216

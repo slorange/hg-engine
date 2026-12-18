@@ -174,7 +174,7 @@ def main():
                 assert not m.capacity_checks and not m.roll_calls
             else:
                 item = APRICORN_ITEMS[colour]
-                quantity = 3 + roll % 3
+                quantity = 2 + roll % 2
                 assert m.roll_calls == 1 and m.capacity_checks == [(item, quantity, 11)]
                 assert m.r32(m.VARS + 5 * 4) == quantity
                 assert m.r32(m.VARS + 4 * 4) == item

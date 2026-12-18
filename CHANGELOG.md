@@ -64,8 +64,8 @@ All Pokémon Centers have the following:
 
 ### Apricorns & Poké Balls
 
-- **Harvesting** — trees yield **3–5 Apricorns** per harvest and put them directly in the Bag. The Apricorn Box has been removed.
-- **Tree locations and colors** — 29 additional trees bring the total to **60** across Johto and Kanto. Tree colors are shuffled per save.
+- **Harvesting** — trees yield **2–3 Apricorns** per harvest and put them directly in the Bag. The Apricorn Box has been removed.
+- **Tree locations and colors** — 54 additional trees bring the total to **85** across Johto and Kanto. Tree colors are shuffled per save.
 - **Ball shops and crafting** — Purple and Grey Apricorns are new, and crafting recipes have changed. Which balls are available in shops vs apricorn only has also changed.
 - **Reworked/buffed ball effects** — Fast, Heavy, Love, Friend, and Dusk Balls.
 

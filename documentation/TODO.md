@@ -9,6 +9,7 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 | ID | Symptom | Notes |
 | -- | ------- | ----- |
 | **KB-26** | The post-battle evolution check skips a Pokémon that leveled up on the bench and was sent to the PC. | Let a party Pokémon gain enough shared EXP to evolve without entering battle. Replace it with a Pokémon from the PC and leave it in the PC until the battle ends. The original Pokémon should still get its evolution check. |
+| **KB-27** | Visual glitches on the field screen that eventually lead to a blackout | Menu is still fine so I can save and restart so I've been ignoring this but it's been a bug since very early on in the romhack. Though it may be getting worse, hard to say. |
 
 ---
 
@@ -17,12 +18,9 @@ Work that must ship before **initial release**. [DESIGN-FUTURE.md](DESIGN-FUTURE
 Implemented or suspected-fixed items that still need an in-game playtest before they can be removed.
 
 - **Cycling Road — Toxic Plate** - Check the hint in southwestern Fuchsia. Confirm Charles names the challenge before battle without a Yes/No prompt and finishes the ditch joke before handing over the Plate. Beat Charles first on Route 18 and verify he reports 11 left. Check the count after reloading, with one left and after beating all 11 Route 17 Bikers. Also try Charles last by talking and by walking into his sight. Check a loss, a full Bag and retry, prior wins on an older save, and no duplicate Plate after reentry. Confirm other trainers still use their usual dialogue.
-- **Vermilion** - Check the Mart and pier dialogue on a Kanto start. Keep the southern house’s distant-town line. Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip.
-- **S.S. Aqua** - Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
+- **S.S. Aqua** - Confirm the captain mentions Plates without giving an item before or after Blue, including on a repeat trip. Sail both directions without doing either quest. Start hide-and-seek, leave, return, find the girl on B1F and receive one Ability Patch. Test a full Bag and retry, a previous crossing on an older save, and the sailor battle before and after the search. Check that the reunion never announces the wrong port and the reward cannot repeat.
 - **Silph Co.** - Test the elevator without Rotom and with Rotom leading, then check the appliance room and return trip.
-- **Magnet Train** - On separate saves take the first ride from Saffron and Goldenrod before meeting Copycat. Check normal ticket dialogue, no Power Plant announcement and successful travel both ways. Check the outdoor directions in Saffron on a Kanto start.
 - **Pallet Town — after Red** - Verify no starter scene or Poké Balls appear and Mr. Pokémon offers the Orb directly. Try an older save awaiting a starter by visiting Oak’s lab first. Confirm rematching Red leaves quest progress intact and Oak still gives the Jade Orb when eligible.
-- **Route 29 ↔ Route 46 gatehouse** - With zero badges, walk through in both directions. Verify that neither crossing triggers a warning or forces a step back, and that both NPCs still give their usual advice.
 - **Pickup ability** - After battles, verify that Pickup can grant one held item to a Pokémon with an empty slot and preserves any item already held. Check the reward cutoffs at levels 40 and 80 and verify that level 100 yields only Pokémon upgrades.
 
 ---
@@ -38,7 +36,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 - **Ability Capsule and Ability Patch messages** - Before using either item, name the Ability the Pokémon will lose and the Ability it will gain. After a successful change, repeat the new Ability’s name in the confirmation message.
 - **Pokéathlon prizes** - Update the prize exchange to stock the planned Pokéathlon rewards.
-- **Additional Apricorn tree locations** - Add trees at new locations beyond the existing 60. Then reduce harvest rates from 3-5 to 2-3 Apricorns per harvest.
 
 ---
 
@@ -59,9 +56,6 @@ Implemented or suspected-fixed items that still need an in-game playtest before 
 
 ### Rival Fights
 - **Kanto rival encounters** - Choose three Silver battles from the following — Route 22, Nugget Bridge, Lavender Town, S.S. Aqua, and the existing Mt. Moon. Consider their proximity when choosing.
-
-### Apricorn locations
-- Johto has 17 locations, to Kanto's 6 (and one in between)
 
 ### Arceus Plate Locations
 - Place the final Plate, Sky, outside Mt. Silver. See [World-7 Plate research](DESIGN-WORLD.md#plate-research).

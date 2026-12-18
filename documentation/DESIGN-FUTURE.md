@@ -276,12 +276,14 @@ Expand [Apricorn crafting](DESIGN-ITEMS.md#items-6-apricorn-economy--poké-ball-
 - **Quick Ball** — 2 Blue + 1 Yellow
 - **Love Ball** — 3 Pink
 
-Choose recipes for the new Balls after reviewing which colours the existing recipes use least.
+Move Lure, Repeat, and Timer balls from shop to Apricorn crafting. Choose recipes for the new Balls after reviewing which colours the existing recipes use least.
 
 - **Precision Ball** — Increased catch rate when the target has exactly **1 HP** remaining.
 - **Weather Ball** — Increased catch rate during rain, sun, hail or a sandstorm.
 - **Pokédex Ball** — Catch rate increases with the player’s **Pokédex completion percentage**.
 - **Reversal Ball** — The lower the species’ **base catch rate**, the higher the Ball’s multiplier.
+
+When making this change, bring Apricorn Tree havest rates back up to 3-5.
 
 ## Portable PC in Pokémon selection
 

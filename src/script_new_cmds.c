@@ -367,7 +367,7 @@ static void CheckApricornHarvest(FieldSystem *field)
     else if (colour == APRICORN_TYPE_GREY - 1)
         item = ITEM_GREY_APRICORN;
     *GetVarPointer(field, 0x8004) = item;
-    u16 quantity = 3 + gf_rand() % 3;
+    u16 quantity = 2 + gf_rand() % 2;
     *GetVarPointer(field, 0x8005) = quantity;
     *result = Bag_HasSpaceForItem(Sav2_Bag_get(field->savedata), item, quantity, HEAPID_WORLD) ? 1 : 2;
 }

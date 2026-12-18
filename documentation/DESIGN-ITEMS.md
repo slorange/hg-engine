@@ -243,11 +243,12 @@ Mom intro grants **Berry Pots** and **5× each** basic berry **Cheri through Per
 
 ## Apricorn economy
 
-Apricorns go directly into the Bag and become a renewable crafting resource tied to the accelerated game clock.
+Harvested Apricorns go directly into the Bag for crafting.
 
-- Trees refresh once per in-game day (Not implemented)
-- Each successful harvest yields **3–5 Apricorns**
-- 29 additional Apricorn trees grow near the original locations across Kanto and Johto, bringing the total to 60. More locations are also planned (Not implemented)
+- Trees refresh daily using the real-time clock. Whether to use the accelerated in-game clock remains open.
+- Each successful harvest yields **2–3 Apricorns**
+- An additional 54 Apricorn trees have been added, bringing the total up to 85. 
+- Existing locations now have more Apricorn trees, and new locations in Kanto bring the two regions to a nearly even split.
 - Colors are randomized per save file
 
 The player does not need to repeatedly return to Azalea Town to craft Apricorn Balls. There is a new NPC in the Pokémon Center that will craft Apricorn Balls for a small fee.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add Apricorn tree objects beside the original trees."""
+"""Add Apricorn trees beside existing trees and at new locations."""
 
 import struct
 import sys
@@ -12,7 +12,7 @@ TREE_SCRIPT = 2800
 FIRST_NEW_SLOT = 31
 OBJECT = struct.Struct("<14HI")
 
-# Zone event member, original tree slot, and (right, up) tile offsets.
+# Zone member, original tree slot and (right, up) offsets, or None and world (X, Z).
 PLACEMENTS = (
     (30, 5, ((2, -1), (4, 0))),     # Route 29
     (45, 25, ((0, 1), (1, 0))),     # Route 46, yellow
@@ -37,6 +37,13 @@ PLACEMENTS = (
     (13, 2, ((-2, 0), (2, 0))),     # Route 8
     (16, 3, ((1, 0),)),             # Route 11
     (53, 28, ((2, 0), (4, 0))),     # Fuchsia City
+    (9, None, ((1257, 107), (1259, 107), (1261, 107))),  # Route 4, east of the pickup
+    (26, None, ((1326, 41), (1328, 41))),  # Route 25, flanking the hidden item
+    (14, None, ((1425, 156), (1427, 156))),  # Route 9, north of Route 10 Pokémon Center
+    (11, None, ((1287, 260), (1289, 260), (1291, 260))),  # Route 6, northwest ledge
+    (12, None, ((1258, 235), (1259, 235), (1260, 235), (1261, 235))),  # Route 7, west of tall grass
+    (19, None, tuple((1360, z) for z in range(388, 425, 6))),  # Route 14, alternating with windmills
+    (24, None, ((967, 280), (970, 280), (980, 262), (982, 262))),  # Route 22, pond and ledge
 )
 
 
@@ -46,10 +53,14 @@ def patch_trees(directory: Path) -> None:
         path = directory / f"2_{member:03}"
         bgs, objects, warps, coords = parse_zone_event(path.read_bytes())
         fields = [OBJECT.unpack(obj) for obj in objects]
-        anchors = [obj for obj in fields if obj[5] == TREE_SCRIPT and obj[7] == anchor_slot]
-        if len(anchors) != 1:
-            raise ValueError(f"{path}: expected one tree at slot {anchor_slot}")
-        anchor = anchors[0]
+        if anchor_slot is None:
+            # Standard stationary tree, sprite 262, no flag or elevation.
+            anchor = (0, 262, 0, 0, 0, TREE_SCRIPT, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+        else:
+            anchors = [obj for obj in fields if obj[5] == TREE_SCRIPT and obj[7] == anchor_slot]
+            if len(anchors) != 1:
+                raise ValueError(f"{path}: expected one tree at slot {anchor_slot}")
+            anchor = anchors[0]
         occupied = {obj[12:14] for obj in fields}
         occupied.update(bg[2:4] for bg in struct.iter_unpack("<HHIIII", bgs))
         occupied.update(warp[:2] for warp in struct.iter_unpack("<HHHHI", warps))
@@ -57,7 +68,7 @@ def patch_trees(directory: Path) -> None:
 
         for dx, up in offsets:
             # The ROM's world Z increases southward.
-            x, z = anchor[12] + dx, anchor[13] - up
+            x, z = (dx, up) if anchor_slot is None else (anchor[12] + dx, anchor[13] - up)
             if (x, z) in occupied:
                 raise ValueError(f"{path}: tree target ({x}, {z}) is occupied")
             obj = list(anchor)
